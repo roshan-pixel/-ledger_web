@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Invoice Generator — Nexus Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>@keyframes fadeInSPA { from{opacity:0} to{opacity:1} }@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }*, *::before, *::after { box-sizing: border-box; }:root {
+            --bg:        #0b0f19;
+            --surface:   rgba(255,255,255,0.04);
+            --surface2:  rgba(255,255,255,0.07);
+            --border:    rgba(255,255,255,0.09);
+            --primary:   #6366f1;
+            --primary-g: rgba(99,102,241,0.3);
+            --green:     #10b981;
+            --yellow:    #f59e0b;
+            --red:       #ef4444;
+            --text:      #ffffff;
+            --muted:     #94a3b8;
+            --blur:      blur(16px);
+        }body {
+            margin:0; padding:0;
+            font-family:'Outfit',sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(99,102,241,.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236,72,153,.15),  transparent 25%);
+            background-attachment:fixed;
+            color:var(--text);
+            min-height:100vh;
+            display:flex;
+            animation:fadeInSPA .3s ease-out forwards;
+        }/* ── AUTOCOMPLETE ────────────────── */
+        .autocomplete-wrapper { position: relative; width: 100%; display: flex; align-items: center; }.autocomplete-list {
+            position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--surface); border: 1px solid var(--border);
+            max-height: 250px; overflow-y: auto; z-index: 999;
+            border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            display: none; backdrop-filter: var(--blur); margin-top: 4px;
+        }        .ac-item { 
+            padding: 0.75rem 1rem; cursor: pointer; border-bottom: 1px solid var(--border); 
+            font-size: 0.9rem; color: var(--text);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .ac-item:hover { background: rgba(255,255,255,0.1); }
+        .ac-item:last-child { border-bottom: none; }
+        .ac-item.oos { opacity: 0.7; background: rgba(239, 68, 68, 0.05); }
+        .ac-item.oos:hover { opacity: 0.95; background: rgba(239, 68, 68, 0.12); }
+        .stock-badge-oos {
+            font-size: 0.68rem; font-weight: 700; color: #ef4444;
+            background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35);
+            padding: 2px 7px; border-radius: 4px; white-space: nowrap; text-transform: uppercase;
+        }
+        .stock-badge-low {
+            font-size: 0.68rem; font-weight: 600; color: #f59e0b;
+            background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+        }
+        .autocomplete-arrow {
+            position: absolute; right: 8px; color: var(--muted); cursor: pointer; padding: 5px; font-size: 0.75rem;
+        }/* ── MAIN ────────────────────────── */
+        .main { flex:1; padding:2.5rem; overflow-y:auto; }/* ── INVOICE CARD ────────────────── */
+        .card {
+            max-width:980px; margin:0 auto;
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:24px; backdrop-filter:var(--blur);
+            padding:2.5rem; display:flex; flex-direction:column; gap:2rem;
+        }/* ── HEADER ──────────────────────── */
+        .inv-header { display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; flex-wrap:wrap; }.inv-title h1 {
+            margin:0; font-size:3rem; font-weight:700; letter-spacing:-2px;
+            background:linear-gradient(135deg,var(--primary),#ec4899);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            line-height: 1.2;
+            padding-bottom: 0.05em;
+        }.inv-title p { margin:.3rem 0 0; color:var(--muted); font-size:1rem; }.inv-meta { display:flex; flex-direction:column; gap:.75rem; }/* ── FIELD ───────────────────────── */
+        .field { display:flex; flex-direction:column; gap:.4rem; }.field label {
+            font-size:.75rem; font-weight:600;
+            text-transform:uppercase; letter-spacing:1px; color:var(--muted);
+        }.glass-input {
+            background:rgba(255,255,255,.06); border:1px solid var(--border);
+            border-radius:10px; padding:.7rem 1rem;
+            color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.95rem; outline:none; width:100%;
+            transition:border-color .2s, box-shadow .2s;
+        }.glass-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-g); }.glass-input[readonly] {
+            opacity:.7; cursor:default;
+            background:rgba(255,255,255,.03);
+        }/* ── BILLING GRID ────────────────── */
+        .billing-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+        @media(max-width:640px){.billing-grid {grid-template-columns:1fr;} }/* ── DS LOOKUP ───────────────────── */
+        .ds-lookup-row { display:flex; gap:.75rem; align-items:flex-end; }.ds-lookup-row .glass-input { flex:0 0 200px; }.lookup-btn {
+            padding:.7rem 1.4rem; border-radius:10px;
+            background:var(--primary); color:#fff;
+            border:none; font-family:'Outfit',sans-serif;
+            font-size:.9rem; font-weight:600; cursor:pointer;
+            transition:all .2s; white-space:nowrap;
+        }.lookup-btn:hover { background:#4f46e5; transform:translateY(-1px); }.lookup-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }.ds-status {
+            font-size:.82rem; font-weight:500; padding:.2rem .75rem;
+            border-radius:20px; display:inline-block; margin-top:.4rem;
+        }.ds-status.found { background:rgba(16,185,129,.15); color:var(--green); }.ds-status.notfound { background:rgba(239,68,68,.15);  color:var(--red);   }.ds-status.loading { animation:pulse 1.2s infinite; background:rgba(255,255,255,.08); color:var(--muted); }/* customer info box */
+        .cust-box {
+            margin-top:.75rem;
+            background:var(--surface2); border:1px solid var(--border);
+            border-radius:12px; padding:1rem 1.2rem;
+            display:none; flex-direction:column; gap:.3rem;
+        }.cust-box.visible { display:flex; }.cust-row { display:flex; gap:.5rem; font-size:.9rem; }.cust-label { color:var(--muted); min-width:110px; font-weight:500; }.cust-val { color:var(--text); }/* ── TABLE ───────────────────────── */
+        .table-wrap { overflow-x:auto; }table { width:100%; border-collapse:separate; border-spacing:0 .45rem; }thead th {
+            text-align:left; padding:.5rem .75rem;
+            color:var(--muted); font-size:.78rem; font-weight:600;
+            text-transform:uppercase; letter-spacing:1px;
+            border-bottom:1px solid var(--border);
+        }tbody tr { background:var(--surface2); transition:background .2s; }tbody tr:hover { background:rgba(255,255,255,.1); }tbody td { padding:.4rem .5rem; }tbody td:first-child { border-radius:10px 0 0 10px; padding-left:.75rem; }tbody td:last-child { border-radius:0 10px 10px 0; padding-right:.75rem; }.item-input {
+            background:transparent; border:none;
+            border-bottom:1px solid var(--border);
+            color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.92rem; outline:none; padding:.35rem .5rem; width:100%;
+            transition:border-color .2s;
+        }.item-input:focus { border-color:var(--primary); }.item-input[readonly] { color:var(--green); font-weight:600; cursor:default; }select option {
+            background-color: var(--surface);
+            color: var(--text);
+        }.remove-btn {
+            background:transparent; border:none; color:var(--red);
+            font-size:1.3rem; cursor:pointer; padding:0 .5rem;
+            border-radius:6px; transition:background .2s; line-height:1;
+        }.remove-btn:hover { background:rgba(239,68,68,.15); }/* ── ADD ROW ─────────────────────── */
+        .add-row-btn {
+            background:var(--surface2); border:1px dashed var(--border);
+            border-radius:10px; color:var(--muted);
+            padding:.6rem 1.2rem; cursor:pointer;
+            font-family:'Outfit',sans-serif; font-size:.9rem; font-weight:500;
+            transition:all .2s; display:inline-flex; align-items:center; gap:.5rem; margin-top:.5rem;
+        }.add-row-btn:hover { border-color:var(--primary); color:var(--primary); background:rgba(99,102,241,.08); }/* ── TOTALS ──────────────────────── */
+        .totals { display:flex; flex-direction:column; align-items:flex-end; gap:.7rem; padding-top:1.5rem; border-top:1px solid var(--border); }.total-row { display:flex; justify-content:space-between; align-items:center; width:340px; font-size:1rem; color:var(--muted); }.total-row span:last-child { color:var(--text); font-weight:600; }.tax-badge {
+            background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.25);
+            color:var(--green); border-radius:20px;
+            padding:.25rem .9rem; font-size:.82rem; font-weight:600;
+            letter-spacing:.3px;
+        }.total-row.grand {
+            border-top:1px solid var(--border); padding-top:.75rem; margin-top:.25rem;
+            font-size:1.4rem; font-weight:700;
+        }.total-row.grand span:last-child {
+            background:linear-gradient(135deg,var(--primary),#ec4899);
+            -webkit-background-clip:text;
+            background-clip:text;
+            -webkit-text-fill-color:transparent;
+            color:transparent;
+            display:inline-block;
+            line-height: 1.2;
+            padding-bottom: 0.05em;
+        }/* ── ACTIONS ─────────────────────── */
+        .actions { display:flex; justify-content:flex-end; gap:1rem; flex-wrap:wrap; }.btn {
+            padding:.75rem 1.75rem; border-radius:12px;
+            font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:600;
+            cursor:pointer; border:none; transition:all .25s;
+            display:inline-flex; align-items:center; gap:.5rem;
+        }.btn-ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }.btn-ghost:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); }.btn-primary {
+            background:linear-gradient(135deg,var(--primary),#8b5cf6);
+            color:#fff; box-shadow:0 4px 20px rgba(99,102,241,.4);
+        }.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 25px rgba(99,102,241,.5); }/* ── TOAST ───────────────────────── */
+        #toast {
+            position:fixed; bottom:2rem; right:2rem;
+            padding:1rem 1.75rem; border-radius:12px;
+            font-weight:600; color:#fff; z-index:9999;
+            opacity:0; transform:translateY(16px);
+            transition:all .3s; pointer-events:none;
+        }#toast.show { opacity:1; transform:translateY(0); }#toast.success { background:linear-gradient(135deg,#10b981,#059669); }#toast.error { background:linear-gradient(135deg,#ef4444,#dc2626); }/* ── HISTORY STATUS & BTNS ───────── */
+        .status {
+            font-size:.75rem; font-weight:600; padding:.25rem .6rem;
+            border-radius:20px; display:inline-block; letter-spacing:.5px; text-transform:uppercase;
+        }.status.active { background:rgba(16,185,129,.15); color:var(--green); border:1px solid rgba(16,185,129,.3); }.status.cancelled { background:rgba(239,68,68,.15); color:var(--red); border:1px solid rgba(239,68,68,.3); }.btn-cancel {
+            background:rgba(239,68,68,.1); color:var(--red); border:1px solid rgba(239,68,68,.3);
+            padding:.4rem .8rem; border-radius:8px; font-family:'Outfit',sans-serif;
+            font-size:.8rem; font-weight:600; cursor:pointer; transition:all .2s;
+        }.btn-cancel:hover { background:var(--red); color:#fff; }.btn-cancel:disabled { opacity:.4; cursor:not-allowed; background:rgba(239,68,68,.1); color:var(--red); }
+        /* ── COMPLIMENTARY STYLES ───────── */
+        tbody tr.complimentary-row {
+            background: rgba(16, 185, 129, 0.12) !important;
+            border-left: 4px solid #10b981 !important;
+        }
+        tbody tr.complimentary-row:hover {
+            background: rgba(16, 185, 129, 0.18) !important;
+        }
+        tbody tr.complimentary-row .item-desc,
+        tbody tr.complimentary-row .item-input {
+            color: #10b981 !important;
+            font-weight: 600 !important;
+        }
+        tbody tr.complimentary-row .item-total {
+            color: #34d399 !important;
+            font-weight: 700 !important;
+        }
+        .comp-badge {
+            position: absolute;
+            right: 28px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 2px 7px;
+            border-radius: 4px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        /* ── PRINT ───────────────────────── */
+        @media print {
+            body { background:#fff; color:#000; animation:none; }
+            .sidebar,.actions,.add-row-btn,.remove-btn,.no-print,.lookup-btn,.ds-lookup-row button { display:none!important; }
+            .main { padding:0; }
+            .card { border:none; background:transparent; backdrop-filter:none; box-shadow:none; }
+            .glass-input,.item-input { border:none!important; background:transparent!important; color:#000!important; box-shadow:none!important; }
+            .inv-title h1, .total-row.grand span:last-child { -webkit-text-fill-color:#000; }
+            .cust-box { background:transparent; border:1px solid #ccc; }
+            .cust-label,.cust-val { color:#000; }
+            tbody tr { background:transparent; }
+            tbody tr.complimentary-row {
+                background-color: #ecfdf5 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border-left: 4px solid #10b981 !important;
+            }
+            tbody tr.complimentary-row td, tbody tr.complimentary-row input {
+                color: #047857 !important;
+                font-weight: 700 !important;
+            }
+            .comp-badge {
+                color: #047857 !important;
+                border-color: #047857 !important;
+                background: #d1fae5 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .tax-badge { color:#059669; border-color:#059669; }
+            .totals { border-top:1px solid #ccc; }
+            .total-row { color:#333; }
+            .total-row span:last-child { color:#000; }
+        }/* ── MOBILE OPTIMIZATION ───────────────── */
+        @media(max-width: 768px) {
+            /* Structural Fixes */
+            body { flex-direction: column !important; }
+            .sidebar { width: 100% !important; height: auto !important; position: relative !important; padding: 1rem !important; border-right: none !important; border-bottom: 1px solid var(--border) !important; flex-shrink: 0; gap: 1rem !important; }
+            
+            /* Top Navigation Conversion */
+            .nav-menu { flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; padding-bottom: 0.5rem; -webkit-overflow-scrolling: touch; }
+            .nav-item { padding: 0.8rem 1.2rem !important; font-size: 1rem !important; gap: 0.5rem !important; min-height: 44px; flex-shrink: 0; }
+            
+            /* Container Padding Fixes (covers all classes) */
+            .main, .main-content { padding: 1rem !important; width: 100% !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+            .card, .glass-panel, .sync-card, .results-card, .auto-card, .kpi-card { padding: 1rem !important; border-radius: 16px !important; box-sizing: border-box !important; width: 100% !important; }
+            
+            /* Header & Layout Fixes */
+            .inv-header, .header-actions, .header { flex-direction: column !important; align-items: flex-start !important; gap: 1rem !important; }
+            .inv-title h1, h1 { font-size: 2rem !important; }
+            
+            .total-row { width: 100% !important; }
+            .total-row.grand span:last-child {
+                background: none !important;
+                -webkit-text-fill-color: var(--primary) !important;
+                color: var(--primary) !important;
+            }
+            
+            /* Forms, Inputs & iOS Zoom Fix */
+            .ds-lookup-row, .filters { flex-direction: column !important; align-items: stretch !important; gap: 1rem !important; }
+            .ds-lookup-row .glass-input, .filter-input, .filter-select, .glass-input { flex: 1 !important; width: 100% !important; box-sizing: border-box !important; }
+            input, select, textarea { font-size: 16px !important; } /* Prevents iOS Keyboard Zoom */
+            
+            #orderType { max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; }
+            
+            /* Grid & Table Breakpoints */
+            .billing-grid, .kpi-grid { grid-template-columns: 1fr !important; }
+            .table-wrap, .table-container { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; padding-bottom: 1rem; }
+            table { white-space: nowrap !important; }
+            thead th { font-size: 0.85rem !important; }
+            /* .total-row width removed for layout fix */
+            
+            /* Touch Target Accessibility (Min 44px) */
+            .btn, .lookup-btn, .sync-btn { min-height: 44px; padding: 0.8rem 1.5rem !important; width: 100%; text-align: center; justify-content: center; }
+            .btn-cancel, .remove-btn, .preset-btn, .filter-btn, .refresh-btn { min-height: 44px; padding: 0.8rem 1.2rem !important; font-size: 1rem !important; }
+            
+            /* Fixed Elements */
+            #saveIndicator { bottom: 5rem !important; right: 1rem !important; padding: 0.8rem 1.2rem !important; }
+            
+            /* Contrast Fixes */
+            .log-card { overflow-x: auto; color: #cbd5e1 !important; background: rgba(0,0,0,0.6) !important; }
+            label, thead th { color: #cbd5e1 !important; }
+            .glass-input { border-color: rgba(255,255,255,0.2) !important; }
+        }
+
+
+
+        /* Unified Premium Sidebar Styles */
+        .sidebar {
+            width: 280px !important;
+            flex-shrink: 0 !important;
+            background: #0b0f19 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 2rem 1.5rem !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(255,255,255,0.1) transparent !important;
+            z-index: 100 !important;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-radius: 4px !important;
+        }
+
+        .sidebar .logo {
+            text-align: center !important;
+            padding: 0.5rem 0 1.5rem 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .sidebar .logo img {
+            max-width: 85% !important;
+            height: auto !important;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(220,225,235,1) 100%) !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15), inset 0 0 0 1px rgba(255,255,255,0.5) !important;
+            display: inline-block !important;
+        }
+
+        .nav-menu {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.4rem !important;
+        }
+
+        .nav-item {
+            padding: 0.85rem 1.1rem !important;
+            border-radius: 12px !important;
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.85rem !important;
+            font-size: 0.92rem !important;
+            text-decoration: none !important;
+            user-select: none !important;
+        }
+
+        .nav-item svg {
+            flex-shrink: 0 !important;
+            width: 20px !important;
+            height: 20px !important;
+            transition: stroke 0.25s ease !important;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            transform: translateX(4px) !important;
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #818cf8 !important;
+            font-weight: 600 !important;
+            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.25) !important;
+        }
+
+        .nav-item.active svg {
+            stroke: #818cf8 !important;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column !important;
+            }
+            .sidebar {
+                width: 100% !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0 !important;
+                padding: 0.75rem 1rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                gap: 0.75rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                overflow-y: visible !important;
+                overflow-x: visible !important;
+                background: #0b0f19 !important;
+            }
+            .sidebar .logo {
+                padding: 0 !important;
+                margin: 0 !important;
+                border-bottom: none !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .sidebar .logo img {
+                max-width: 120px !important;
+                padding: 6px 8px !important;
+                border-radius: 8px !important;
+            }
+            .nav-menu {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                gap: 0.5rem !important;
+                flex: 1 !important;
+                padding-bottom: 0.2rem !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+            .nav-menu::-webkit-scrollbar {
+                display: none !important;
+            }
+            .nav-item {
+                padding: 0.6rem 0.9rem !important;
+                font-size: 0.88rem !important;
+                gap: 0.5rem !important;
+                min-height: 38px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            .nav-item svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+            .nav-item:hover {
+                transform: none !important;
+            }
+        }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────────── -->
+<aside class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Asclepius Wellness">
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/') : window.location.href='/'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Dashboard</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory') : window.location.href='/inventory'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            <span>Inventory Stock</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory_master') : window.location.href='/inventory_master'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Inventory Master</span>
+        </li>
+        <li class="nav-item active" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice') : window.location.href='/invoice'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Invoice Generator</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice_history') : window.location.href='/invoice_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Recent Invoices</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/disease_guide') : window.location.href='/disease_guide'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Disease Guide</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/mizoram_bronze') : window.location.href='/mizoram_bronze'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Mizoram Bonanza</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/stock_point_order') : window.location.href='/stock_point_order'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Stock Point Order</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/purchase_history') : window.location.href='/purchase_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Purchase History</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/ledger_report') : window.location.href='/ledger_report'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Ledger Report</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/portal_sync') : window.location.href='/portal_sync'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Portal Sync</span>
+        </li>
+    </ul>
+</aside>
+
+<!-- ── MAIN ────────────────────────────────── -->
+<main class="main">
+<div class="card">
+
+    <!-- HEADER -->
+    <div class="inv-header">
+        <div class="inv-title">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="DSR 7 Wellness Centre" style="max-height: 80px; margin-bottom: 10px;">
+            <h1>INVOICE</h1>
+            <p>DSR 7 WELLNESS CENTRE</p>
+        </div>
+        <div class="inv-meta">
+            <div class="field">
+                <label>Invoice No. <span id="complimentaryStarBadge" style="display:none; color:#10b981; font-weight:700; font-size:0.82rem; margin-left:6px;">⭐ (Complimentary)</span></label>
+                <input type="text" class="glass-input" id="invoiceNo" value="INV-2026-001" style="width:200px;">
+            </div>
+            <div class="field">
+                <label>Date</label>
+                <input type="date" class="glass-input" id="invoiceDate" style="width:190px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- BILLING -->
+    <div class="billing-grid">
+
+        <!-- BILL FROM — fixed, read-only -->
+        <div class="field">
+            <label>Bill From (Fixed)</label>
+            <div style="background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.4rem; display:flex; flex-direction:column; gap:.35rem;">
+                <div style="font-weight:700; font-size:1.05rem; letter-spacing:.3px;">DSR 7 WELLNESS CENTRE</div>
+                <div style="color:var(--muted); font-size:.88rem; line-height:1.6;">
+                    Phone No.: <span style="color:var(--text);">9549477444</span><br>
+                    PAN NO.: <span style="color:var(--text);">AAZFD8117G</span><br>
+                    GST No: <span style="color:var(--text);">15AAZFD8117G1Z3</span><br>
+                    FSSAI NO.: <span style="color:var(--text);">21826103000666</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BILL TO — DS ID lookup -->
+        <div class="field">
+            <label>Bill To — Enter DS Code</label>
+            <div class="ds-lookup-row">
+                <input type="text" class="glass-input" id="dsCodeInput"
+                    placeholder="e.g. 52B025F5"
+                    style="flex:1; text-transform:uppercase; letter-spacing:1px;"
+                    onkeydown="if(event.key==='Enter') lookupDS()">
+                <button class="lookup-btn" id="lookupBtn" onclick="lookupDS()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:4px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Lookup
+                </button>
+            </div>
+            <span id="dsStatus" class="ds-status" style="display:none;"></span>
+            <div class="cust-box" id="custBox">
+                <div class="cust-row"><span class="cust-label">DS Code</span><span class="cust-val" id="cDS"></span></div>
+                <div class="cust-row"><span class="cust-label">DS Name</span><span class="cust-val" id="cName"></span></div>
+                <div class="cust-row"><span class="cust-label">Mobile</span><span class="cust-val" id="cMobile"></span></div>
+                <div class="cust-row"><span class="cust-label">Address</span><span class="cust-val" id="cAddress"></span></div>
+                <div class="cust-row"><span class="cust-label">Ship Address</span><span class="cust-val" id="cShip"></span></div>
+                <div class="cust-row"><span class="cust-label">Last Invoice</span><span class="cust-val" id="cLastInv"></span></div>
+                <div class="cust-row" id="orderTypeRow" style="border-top:1px dashed var(--border); padding-top:8px; margin-top:5px; align-items:center;">
+                    <span class="cust-label">Order Action</span>
+                    <select id="orderType" class="glass-input" style="padding:.3rem .5rem; font-size:.85rem; width:180px; background:var(--surface2);">
+                        <option value="sao">Repurchase (SAO)</option>
+                        <option value="sgo">Repurchase (SGO)</option>
+                        <option value="approve">Approve First Purchase</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ITEMS TABLE -->
+    <div class="table-wrap">
+        <table id="itemsTable" style="min-width: 600px;">
+            <thead>
+                <tr>
+                    <th style="width:36%">Item Description</th>
+                    <th style="width:8%">Qty</th>
+                    <th style="width:17%">Price (₹)</th>
+                    <th style="width:15%">Total SP</th>
+                    <th style="width:19%">Total (₹)</th>
+                    <th style="width:5%" class="no-print"></th>
+                </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+        </table>
+    </div>
+    <div>
+        <button class="add-row-btn no-print" onclick="addRow()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Item
+        </button>
+    </div>
+
+    <!-- TOTALS -->
+    <div class="totals">
+        <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotalAmt">₹0.00</span>
+        </div>
+        <div class="total-row">
+            <span>Tax</span>
+            <span class="tax-badge">✓ Tax Included</span>
+        </div>
+        <div class="total-row grand" style="margin-top:-0.3rem;">
+            <span>Total SP</span>
+            <span id="grandTotalSP">0.00</span>
+        </div>
+        <div class="total-row grand">
+            <span>Total Due</span>
+            <span id="grandTotal">₹0.00</span>
+        </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions no-print">
+        <button class="btn btn-ghost" onclick="clearInvoice()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+            Clear
+        </button>
+        <button class="btn btn-ghost" onclick="saveInvoice()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save
+        </button>
+        <button class="btn btn-primary" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / PDF
+    </div>
+</div><!-- /card -->
+</main>
+
+<div id="toast"></div>
+
+<script>
+    // ── Init ───────────────────────────────────────────
+    document.getElementById('invoiceDate').valueAsDate = new Date();
+    let inventoryData = [];
+    let customerFound = false;
+
+    // ── Load inventory for autocomplete ───────────────
+    async function loadInventory() {
+        try {
+            const res  = await fetch('/api/inventory');
+            const json = await res.json();
+            inventoryData = Array.isArray(json) ? json : (json.data || []);
+        } catch(e) { console.error('Inventory load failed', e); }
+    }
+    loadInventory();
+
+    // ── Custom Autocomplete Logic ───────────────
+    const globalAcList = document.createElement('div');
+    globalAcList.className = 'autocomplete-list';
+    document.body.appendChild(globalAcList);
+    let activeAcInput = null;
+
+    function renderAutocompleteList(val, showAll) {
+        if (!activeAcInput) return;
+        globalAcList.innerHTML = '';
+        let count = 0;
+        const search = val ? val.toLowerCase().trim() : '';
+        const searchNorm = search.replace(/hight/g, 'height');
+        for (let i = 0; i < inventoryData.length; i++) {
+            const item = inventoryData[i];
+            const name = item['Product Name'] || item.Product || item['Item Name'] || '';
+            if (!name) continue;
+            const nameLower = name.toLowerCase();
+            const matchesJeeveda = (search.includes('jeev') || searchNorm.includes('jeev')) && (nameLower.includes('rice bran') || nameLower.includes('161') || nameLower.includes('162'));
+            if (showAll || search === '' || nameLower.includes(search) || nameLower.includes(searchNorm) || matchesJeeveda) {
+                const rawStock = item['Remaining Qty'] !== undefined ? item['Remaining Qty'] : (item.Stock !== undefined ? item.Stock : 0);
+                const stock = parseFloat(String(rawStock).replace(/,/g, '') || 0);
+                const isOos = stock <= 0;
+                const isLow = stock > 0 && stock <= 3;
+                const isComp = isComplimentaryProduct(name);
+
+                const div = document.createElement('div');
+                div.className = 'ac-item' + (isOos ? ' oos' : '') + (isComp ? ' is-comp' : '');
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = name;
+                nameSpan.style.flex = '1';
+                div.appendChild(nameSpan);
+
+                if (isOos) {
+                    const badge = document.createElement('span');
+                    badge.className = 'stock-badge-oos';
+                    badge.textContent = 'OUT OF STOCK';
+                    div.appendChild(badge);
+                } else if (isComp) {
+                    const badge = document.createElement('span');
+                    badge.style.cssText = 'font-size:0.68rem; font-weight:700; color:#10b981; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.35); padding:2px 7px; border-radius:4px; white-space:nowrap;';
+                    badge.textContent = '🎁 COMPLIMENTARY';
+                    div.appendChild(badge);
+                } else if (isLow) {
+                    const badge = document.createElement('span');
+                    badge.className = 'stock-badge-low';
+                    badge.textContent = `${stock} left`;
+                    div.appendChild(badge);
+                }
+
+                div.onmousedown = function(e) {
+                    e.preventDefault(); 
+                    if (isOos) {
+                        showToast(`"${name}" is OUT OF STOCK (0 remaining). Cannot bill this item!`, 'error');
+                        return;
+                    }
+                    activeAcInput.value = name;
+                    globalAcList.style.display = 'none';
+                    handleProductSelect(activeAcInput);
+                };
+                globalAcList.appendChild(div);
+                count++;
+                if (count > 400) break;
+            }
+        }
+        if (count > 0) {
+            positionAutocompleteList(activeAcInput);
+            globalAcList.style.display = 'block';
+        } else {
+            globalAcList.style.display = 'none';
+        }
+    }
+
+    function positionAutocompleteList(input) {
+        const rect = input.getBoundingClientRect();
+        globalAcList.style.top = (rect.bottom + window.scrollY) + 'px';
+        globalAcList.style.left = (rect.left + window.scrollX) + 'px';
+        globalAcList.style.width = rect.width + 'px';
+    }
+
+    function showAutocomplete(input) {
+        activeAcInput = input;
+        renderAutocompleteList(input.value, true);
+    }
+
+    function filterAutocomplete(input) {
+        activeAcInput = input;
+        renderAutocompleteList(input.value, false);
+    }
+
+    function toggleAutocomplete(arrow) {
+        const input = arrow.parentElement.querySelector('.item-desc');
+        if (activeAcInput === input && globalAcList.style.display === 'block') {
+            globalAcList.style.display = 'none';
+        } else {
+            activeAcInput = input;
+            input.focus();
+            renderAutocompleteList(input.value, true);
+        }
+    }
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.autocomplete-wrapper') && e.target !== globalAcList && !globalAcList.contains(e.target)) {
+            globalAcList.style.display = 'none';
+        }
+    });
+
+    window.addEventListener('scroll', () => {
+        if (activeAcInput && globalAcList.style.display === 'block') {
+            positionAutocompleteList(activeAcInput);
+        }
+    }, true);
+
+    // ── Complimentary Check Logic ────────────────
+    function isComplimentaryProduct(desc) {
+        if (!desc) return false;
+        const d = String(desc).trim().toUpperCase();
+        if (d.includes('COMPLIMENTARY') || d.includes('COMPLEMENTARY')) return true;
+        if (d.includes('HEIGHTDOC') || d.includes('HEIGHT DOC') || /\[494\]|\b494\b/.test(d)) return true;
+        if (d.includes('THUNDERBLAST') || d.includes('THUNDER BLAST') || /\[41\]|\b41\b/.test(d)) return true;
+        return false;
+    }
+
+    function checkComplimentaryState() {
+        let hasComplimentary = false;
+        const rows = document.querySelectorAll('#itemsBody tr');
+        rows.forEach(row => {
+            const descInput = row.querySelector('.item-desc');
+            const desc = descInput ? descInput.value : '';
+            if (isComplimentaryProduct(desc)) {
+                hasComplimentary = true;
+                row.classList.add('complimentary-row');
+                let badge = row.querySelector('.comp-badge');
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'comp-badge';
+                    badge.textContent = '🎁 Complimentary';
+                    const wrapper = row.querySelector('.autocomplete-wrapper');
+                    if (wrapper) wrapper.appendChild(badge);
+                }
+            } else {
+                row.classList.remove('complimentary-row');
+                const badge = row.querySelector('.comp-badge');
+                if (badge) badge.remove();
+            }
+        });
+
+        const invInput = document.getElementById('invoiceNo');
+        const starBadge = document.getElementById('complimentaryStarBadge');
+        if (invInput) {
+            let currentNo = invInput.value.trim();
+            if (hasComplimentary) {
+                if (!currentNo.endsWith('*')) {
+                    invInput.value = currentNo + '*';
+                }
+                invInput.style.borderColor = '#10b981';
+                invInput.style.color = '#10b981';
+                invInput.style.fontWeight = '700';
+            } else {
+                if (currentNo.endsWith('*')) {
+                    invInput.value = currentNo.replace(/\*+$/, '');
+                }
+                invInput.style.borderColor = '';
+                invInput.style.color = '';
+                invInput.style.fontWeight = '';
+            }
+        }
+        if (starBadge) {
+            starBadge.style.display = hasComplimentary ? 'inline' : 'none';
+        }
+    }
+
+    // ── Fetch next invoice number ────────────────
+    async function fetchNextInvoiceNo() {
+        try {
+            const res = await fetch('/api/invoice/next_no', { cache: 'no-store' });
+            const data = await res.json();
+            if (data.next_no) {
+                document.getElementById('invoiceNo').value = data.next_no;
+                checkComplimentaryState();
+            }
+        } catch(e) {
+            console.error('Failed to fetch next invoice number', e);
+        }
+    }
+    fetchNextInvoiceNo();
+
+    // ── DS Lookup ────────────────────────────────
+    async function lookupDS() {
+        const code = document.getElementById('dsCodeInput').value.trim().toUpperCase();
+        if (!code) { showToast('Enter a DS Code first', 'error'); return; }
+
+        const btn    = document.getElementById('lookupBtn');
+        const status = document.getElementById('dsStatus');
+        const box    = document.getElementById('custBox');
+
+        btn.disabled = true;
+        status.style.display = 'inline-block';
+        status.className = 'ds-status loading';
+        status.textContent = 'Looking up...';
+        box.classList.remove('visible');
+
+        const timer = setTimeout(() => {
+            if (btn.disabled) status.textContent = 'Connecting to AWPL Portal...';
+        }, 1500);
+
+        try {
+            const res  = await fetch(`/api/customer?ds_code=${encodeURIComponent(code)}`);
+            clearTimeout(timer);
+            const data = await res.json();
+
+            if (res.ok && !data.error) {
+                customerFound = true;
+                status.className = 'ds-status found';
+                status.textContent = '✓ Customer found';
+
+                document.getElementById('cDS').textContent      = data.ds_code   || '—';
+                document.getElementById('cName').textContent    = data.ds_name   || '—';
+                document.getElementById('cMobile').textContent  = data.mobile    || '—';
+                document.getElementById('cAddress').textContent = data.address   || '—';
+                document.getElementById('cShip').textContent    = data.shipping_address || '—';
+                document.getElementById('cLastInv').textContent = data.last_invoice    || '—';
+                box.classList.add('visible');
+            } else {
+                customerFound = false;
+                status.className = 'ds-status notfound';
+                status.textContent = '❌ DS Code not found — please check and try again';
+                box.classList.remove('visible');
+            }
+        } catch(e) {
+            customerFound = false;
+            status.className = 'ds-status notfound';
+            status.textContent = '❌ Network error';
+        }
+        btn.disabled = false;
+    }
+
+    // ── Auto-fill price when product selected ─────────
+    function handleProductSelect(input) {
+        const name = input.value.trim();
+        
+        // Prevent duplicate items
+        const allInputs = document.querySelectorAll('.item-desc');
+        for (let i = 0; i < allInputs.length; i++) {
+            if (allInputs[i] !== input && allInputs[i].value.trim() === name) {
+                alert('ITEM ALREADY ADDED PLEASE INCREASE THE QTY THERE ONLY !');
+                input.value = '';
+                return;
+            }
+        }
+
+        const product = inventoryData.find(p =>
+            (p['Product Name'] || p.Product || p['Item Name'] || '') === name
+        );
+        if (product) {
+            const rawStock = product['Remaining Qty'] !== undefined ? product['Remaining Qty'] : (product.Stock !== undefined ? product.Stock : 0);
+            const stock = parseFloat(String(rawStock).replace(/,/g, '') || 0);
+            if (stock <= 0) {
+                showToast(`Cannot add "${name}" — OUT OF STOCK (0 remaining)!`, 'error');
+                input.value = '';
+                const row = input.closest('tr');
+                row.querySelector('.item-price').value = '0.00';
+                row.querySelector('.item-sp').value = '0.00';
+                row.querySelector('.item-sp').dataset.unitSp = '0';
+                row.querySelector('.item-total').value = '0.00';
+                recalcTotals();
+                return;
+            }
+            const row   = input.closest('tr');
+            const price = parseFloat(
+                product['Price/Pc (Rs.)'] || product.Price || product.price ||
+                product.Rate || product['Selling Price'] || 0
+            );
+            const sp = parseFloat(product['SP/Pc'] || product.sp || 0);
+            
+            const qtyInput = row.querySelector('.item-qty');
+            qtyInput.dataset.maxStock = stock;
+            qtyInput.max = stock;
+            qtyInput.title = `Max Stock: ${stock}`;
+            
+            row.querySelector('.item-price').value = price.toFixed(2);
+            row.querySelector('.item-sp').dataset.unitSp = sp;
+            calculateRow(row);
+        }
+        checkComplimentaryState();
+    }
+
+    // ── Row math ───────────────────────────────────────
+    function calculateRow(row) {
+        let qtyInput = row.querySelector('.item-qty');
+        let qty   = parseFloat(qtyInput.value)   || 0;
+        
+        // Cap at max stock if applicable
+        const maxStock = qtyInput.dataset.maxStock;
+        if (maxStock !== undefined) {
+            const max = parseFloat(maxStock);
+            if (qty > max) {
+                qty = max;
+                qtyInput.value = qty;
+                showToast(`Only ${max} in stock!`, 'error');
+            }
+        }
+        
+        const price = parseFloat(row.querySelector('.item-price').value) || 0;
+        const unitSp = parseFloat(row.querySelector('.item-sp').dataset.unitSp) || 0;
+        row.querySelector('.item-total').value = (qty * price).toFixed(2);
+        row.querySelector('.item-sp').value = (qty * unitSp).toFixed(2);
+        recalcTotals();
+    }
+
+    function recalcTotals() {
+        let sub = 0;
+        let totalSp = 0;
+        document.querySelectorAll('.item-total').forEach(el => sub += parseFloat(el.value) || 0);
+        document.querySelectorAll('.item-sp').forEach(el => totalSp += parseFloat(el.value) || 0);
+        document.getElementById('subtotalAmt').textContent = '₹' + fmt(sub);
+        document.getElementById('grandTotal').textContent  = '₹' + fmt(sub);
+        document.getElementById('grandTotalSP').textContent  = fmt(totalSp);
+        checkComplimentaryState();
+    }
+
+    function fmt(n) {
+        return n.toLocaleString('en-IN', { minimumFractionDigits:2, maximumFractionDigits:2 });
+    }
+
+    // ── Add / Remove rows ──────────────────────────────
+    function makeRow() {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>
+                <div class="autocomplete-wrapper">
+                    <input type="text" class="item-input item-desc" placeholder="Search product..." autocomplete="off" onfocus="showAutocomplete(this)" oninput="filterAutocomplete(this); checkComplimentaryState();" onchange="handleProductSelect(this); checkComplimentaryState();">
+                    <div class="autocomplete-arrow" onclick="toggleAutocomplete(this)">▼</div>
+                </div>
+            </td>
+            <td><input type="number" class="item-input item-qty" value="1" min="1"
+                oninput="calculateRow(this.closest('tr'))"></td>
+            <td><input type="number" class="item-input item-price" value="0.00" min="0" step="0.01"
+                oninput="calculateRow(this.closest('tr'))"></td>
+            <td><input type="text" class="item-input item-sp" value="0.00" data-unit-sp="0" readonly style="color:var(--muted)"></td>
+            <td><input type="text" class="item-input item-total" value="0.00" readonly></td>
+            <td class="no-print">
+                <button class="remove-btn" onclick="removeRow(this)" style="display:flex;align-items:center;justify-content:center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </td>
+        `;
+        return tr;
+    }
+
+    function addRow() {
+        document.getElementById('itemsBody').appendChild(makeRow());
+        recalcTotals();
+    }
+
+    function removeRow(btn) {
+        const tbody = document.getElementById('itemsBody');
+        if (tbody.rows.length > 1) { btn.closest('tr').remove(); recalcTotals(); }
+        else {
+            const row = btn.closest('tr');
+            row.querySelector('.item-desc').value  = '';
+            row.querySelector('.item-qty').value   = '1';
+            row.querySelector('.item-price').value = '0.00';
+            row.querySelector('.item-sp').dataset.unitSp = '0';
+            row.querySelector('.item-sp').value = '0.00';
+            row.querySelector('.item-total').value = '0.00';
+            recalcTotals();
+        }
+        checkComplimentaryState();
+    }
+
+    addRow(); // initial row
+
+    // ── Clear ──────────────────────────────────────
+    function clearInvoice() {
+        document.getElementById('dsCodeInput').value = '';
+        fetchNextInvoiceNo();
+        document.getElementById('invoiceDate').valueAsDate = new Date();
+        document.getElementById('dsStatus').style.display = 'none';
+        document.getElementById('custBox').classList.remove('visible');
+        customerFound = false;
+        const tbody = document.getElementById('itemsBody');
+        tbody.innerHTML = '';
+        addRow();
+        recalcTotals();
+        checkComplimentaryState();
+        showToast('Invoice cleared', 'success');
+    }
+
+    document.getElementById('invoiceNo').addEventListener('input', checkComplimentaryState);
+    document.getElementById('invoiceNo').addEventListener('blur', checkComplimentaryState);
+
+    // ── Save ───────────────────────────────────────────
+    let isSaving = false;
+    async function saveInvoice() {
+        if (isSaving) return;
+        if (!customerFound) {
+            showToast('Please lookup and verify Customer before saving', 'error');
+            return;
+        }
+        
+        isSaving = true;
+        const saveBtn = document.querySelector('button[onclick="saveInvoice()"]');
+        if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.style.opacity = '0.5';
+        }
+        
+        const items = [];
+        document.querySelectorAll('#itemsBody tr').forEach(row => {
+            const desc = row.querySelector('.item-desc').value;
+            if (desc) items.push({
+                description: desc,
+                qty:   row.querySelector('.item-qty').value,
+                price: row.querySelector('.item-price').value,
+                unit_sp: row.querySelector('.item-sp').dataset.unitSp,
+                total_sp: row.querySelector('.item-sp').value,
+                total: row.querySelector('.item-total').value,
+            });
+        });
+        const payload = {
+            invoiceNo:  document.getElementById('invoiceNo').value,
+            date:       document.getElementById('invoiceDate').value,
+            billedFrom: 'DSR 7 WELLNESS CENTRE',
+            dsCode:     document.getElementById('dsCodeInput').value,
+            billedTo:   document.getElementById('cName').textContent,
+            items,
+            subtotal:   document.getElementById('subtotalAmt').textContent,
+            orderType:  document.getElementById('orderType').value,
+            taxNote:    'Tax Included',
+            grandTotal: document.getElementById('grandTotal').textContent,
+            grandTotalSP: document.getElementById('grandTotalSP').textContent,
+        };
+        try {
+            const res = await fetch('/api/invoice/create', {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(payload),
+            });
+            if (res.ok) {
+                showToast('Invoice created! Syncing to portal in background. If not saved, use 🔄 Resubmit in Recent Invoices.', 'success');
+                clearInvoice(); // Clear form
+            } else {
+                const errData = await res.json().catch(() => ({}));
+                showToast(errData.error || 'Save failed', 'error');
+            }
+        } catch(e) { 
+            showToast('Network error', 'error'); 
+        } finally {
+            isSaving = false;
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.style.opacity = '1';
+            }
+        }
+    }
+
+    // ── Toast ──────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg, type='success') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className   = `show ${type}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.className = ''; }, 3200);
+    }
+
+    // ── SPA nav ───────────────────────────────────────
+    function navigateTo(url) {
+        document.body.style.opacity    = '0';
+        document.body.style.transition = 'opacity .25s ease-out';
+        setTimeout(() => { window.location.href = url; }, 260);
+    }
+</script>
+</body>
+</html>
+
+

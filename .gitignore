@@ -1,0 +1,30 @@
+# Python & virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+*.env
+
+# Database & backups
+*.db.bak
+ledger_head*.db
+
+# Secrets & Service Account Keys
+credentials.json*
+*.pem
+*.key
+
+# Temporary, scratch & debug dumps
+scratch/
+resubmit_*.py
+debug_*.png
+debug_*.html
+*.log
+test_output.txt
+review_check.py
+static_review.py
+godown_*.png
+godown_*.txt
+*.bak

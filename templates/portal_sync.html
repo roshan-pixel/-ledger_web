@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal Sync — Nexus Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>@keyframes fadeInSPA { from{opacity:0} to{opacity:1} }@keyframes spin { to{transform:rotate(360deg)} }@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }@keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(99,102,241,.4)} 50%{box-shadow:0 0 40px rgba(99,102,241,.8)} }*, *::before, *::after { box-sizing:border-box; }:root {
+            --bg:      #0b0f19;
+            --surface: rgba(255,255,255,0.04);
+            --surface2:rgba(255,255,255,0.07);
+            --border:  rgba(255,255,255,0.09);
+            --primary: #6366f1;
+            --pglow:   rgba(99,102,241,0.3);
+            --green:   #10b981;
+            --yellow:  #f59e0b;
+            --red:     #ef4444;
+            --text:    #ffffff;
+            --muted:   #94a3b8;
+            --blur:    blur(16px);
+        }body {
+            margin:0; padding:0;
+            font-family:'Outfit',sans-serif;
+            background-color:var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(99,102,241,.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236,72,153,.15),  transparent 25%);
+            background-attachment:fixed;
+            color:var(--text); min-height:100vh;
+            display:flex;
+            animation:fadeInSPA .3s ease-out forwards;
+        }/* ── MAIN ────────────────────────── */
+        .main { flex:1; padding:2.5rem; overflow-y:auto; display:flex; flex-direction:column; gap:2rem; }/* ── PAGE HEADER ─────────────────── */
+        .page-header h1 { margin:0; font-size:2rem; font-weight:700; letter-spacing:-.5px; }.page-header p { margin:.3rem 0 0; color:var(--muted); }/* ── STATUS BANNER ───────────────── */
+        .status-banner {
+            display:flex; align-items:center; gap:.75rem;
+            padding:.85rem 1.25rem; border-radius:14px;
+            border:1px solid; font-size:.9rem; font-weight:500;
+        }.banner-connected { background:rgba(16,185,129,.08); border-color:rgba(16,185,129,.3); color:var(--green); }.banner-idle { background:rgba(99,102,241,.08);  border-color:rgba(99,102,241,.3); color:var(--primary); }.banner-syncing { background:rgba(245,158,11,.08);  border-color:rgba(245,158,11,.3); color:var(--yellow); animation:glow 1.5s infinite; }.banner-error { background:rgba(239,68,68,.08);   border-color:rgba(239,68,68,.3);  color:var(--red); }.banner-dot { width:10px; height:10px; border-radius:50%; background:currentColor; flex-shrink:0; }.banner-dot.pulse { animation:pulse 1.2s infinite; }/* ── SYNC CARD ───────────────────── */
+        .sync-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:20px; backdrop-filter:var(--blur);
+            padding:2rem; display:flex; flex-direction:column; gap:1.5rem;
+        }.sync-card h2 { margin:0; font-size:1.1rem; font-weight:600; }/* date inputs */
+        .date-row { display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; }.date-field { display:flex; flex-direction:column; gap:.4rem; flex:1; min-width:160px; }.date-field label { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }.glass-input {
+            background:rgba(255,255,255,.06); border:1px solid var(--border);
+            border-radius:10px; padding:.7rem 1rem;
+            color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.92rem; outline:none; width:100%;
+            transition:border-color .2s, box-shadow .2s;
+        }.glass-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--pglow); }/* quick presets */
+        .presets { display:flex; gap:.5rem; flex-wrap:wrap; }.preset-btn {
+            padding:.4rem .9rem; border-radius:8px; border:1px solid var(--border);
+            background:var(--surface2); color:var(--muted); font-family:'Outfit',sans-serif;
+            font-size:.8rem; font-weight:500; cursor:pointer; transition:all .2s;
+        }.preset-btn:hover { border-color:var(--primary); color:var(--primary); background:rgba(99,102,241,.1); }/* sync button */
+        .sync-btn {
+            padding:.8rem 2rem; border-radius:12px; border:none;
+            background:linear-gradient(135deg,var(--primary),#8b5cf6);
+            color:#fff; font-family:'Outfit',sans-serif;
+            font-size:1rem; font-weight:700; cursor:pointer;
+            display:flex; align-items:center; gap:.6rem;
+            box-shadow:0 4px 20px rgba(99,102,241,.4);
+            transition:all .25s; align-self:flex-start;
+        }.sync-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 28px rgba(99,102,241,.5); }.sync-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }.spinner { width:18px; height:18px; border:2.5px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; display:none; }/* ── RESULTS CARD ────────────────── */
+        .results-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:20px; backdrop-filter:var(--blur);
+            padding:2rem; display:none; flex-direction:column; gap:1.25rem;
+        }.results-card.visible { display:flex; animation:slideUp .4s ease-out; }.results-card h2 { margin:0; font-size:1.1rem; font-weight:600; }/* stat grid */
+        .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; }.stat-item {
+            background:var(--surface2); border:1px solid var(--border);
+            border-radius:14px; padding:1.2rem; text-align:center;
+        }.stat-num { font-size:2.2rem; font-weight:700; line-height:1; }.stat-label { font-size:.78rem; color:var(--muted); margin-top:.4rem; font-weight:500; text-transform:uppercase; letter-spacing:.5px; }.green { color:var(--green); }.yellow { color:var(--yellow); }.red { color:var(--red); }.blue { color:var(--primary); }/* not-found list */
+        .not-found-box {
+            background:rgba(239,68,68,.06); border:1px solid rgba(239,68,68,.2);
+            border-radius:12px; padding:1rem 1.2rem;
+        }.not-found-box h3 { margin:0 0 .5rem; font-size:.9rem; color:var(--red); }.not-found-box ul { margin:0; padding-left:1.25rem; color:var(--muted); font-size:.85rem; line-height:1.8; }/* ── LOG CARD ────────────────────── */
+        .log-card {
+            background:rgba(0,0,0,.3); border:1px solid var(--border);
+            border-radius:16px; padding:1.25rem;
+            font-family:'Courier New', monospace; font-size:.82rem;
+            line-height:1.6; color:#64748b;
+            max-height:280px; overflow-y:auto;
+            display:none;
+        }.log-card.visible { display:block; animation:slideUp .4s ease-out; }.log-line { padding:.1rem 0; border-bottom:1px solid rgba(255,255,255,.03); }.log-ok { color:var(--green); }.log-warn { color:var(--yellow); }.log-err { color:var(--red); }.log-info { color:var(--primary); }/* ── AUTO SYNC TOGGLE ─────────────── */
+        .auto-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:20px; backdrop-filter:var(--blur);
+            padding:1.75rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+        }.auto-info h3 { margin:0 0 .25rem; font-size:1rem; font-weight:600; }.auto-info p { margin:0; color:var(--muted); font-size:.88rem; }.toggle-wrap { display:flex; align-items:center; gap:.75rem; }.toggle-label { font-size:.88rem; color:var(--muted); font-weight:500; }.toggle {
+            position:relative; width:52px; height:28px; cursor:pointer;
+        }.toggle input { opacity:0; width:0; height:0; }.toggle-slider {
+            position:absolute; inset:0; background:rgba(255,255,255,.1);
+            border:1px solid var(--border); border-radius:28px; transition:.3s;
+        }.toggle-slider::before {
+            content:''; position:absolute; height:20px; width:20px;
+            left:3px; top:3px; border-radius:50%;
+            background:#fff; transition:.3s; box-shadow:0 2px 4px rgba(0,0,0,.3);
+        }input:checked + .toggle-slider { background:var(--primary); border-color:var(--primary); }input:checked + .toggle-slider::before { transform:translateX(24px); }#autoInterval { font-size:.82rem; color:var(--muted); }/* ── MOBILE OPTIMIZATION ───────────────── */
+        @media(max-width: 768px) {
+            /* Structural Fixes */
+            body { flex-direction: column !important; }
+            .sidebar { width: 100% !important; height: auto !important; position: relative !important; padding: 1rem !important; border-right: none !important; border-bottom: 1px solid var(--border) !important; flex-shrink: 0; gap: 1rem !important; }
+            
+            /* Top Navigation Conversion */
+            .nav-menu { flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; padding-bottom: 0.5rem; -webkit-overflow-scrolling: touch; }
+            .nav-item { padding: 0.8rem 1.2rem !important; font-size: 1rem !important; gap: 0.5rem !important; min-height: 44px; flex-shrink: 0; }
+            
+            /* Container Padding Fixes (covers all classes) */
+            .main, .main-content { padding: 1rem !important; width: 100% !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+            .card, .glass-panel, .sync-card, .results-card, .auto-card, .kpi-card { padding: 1rem !important; border-radius: 16px !important; box-sizing: border-box !important; width: 100% !important; }
+            
+            /* Header & Layout Fixes */
+            .inv-header, .header-actions, .header { flex-direction: column !important; align-items: flex-start !important; gap: 1rem !important; }
+            .inv-title h1, h1 { font-size: 2rem !important; }
+            
+            /* Forms, Inputs & iOS Zoom Fix */
+            .ds-lookup-row, .filters { flex-direction: column !important; align-items: stretch !important; gap: 1rem !important; }
+            .ds-lookup-row .glass-input, .filter-input, .filter-select, .glass-input { flex: 1 !important; width: 100% !important; box-sizing: border-box !important; }
+            input, select, textarea { font-size: 16px !important; } /* Prevents iOS Keyboard Zoom */
+            
+            /* Grid & Table Breakpoints */
+            .billing-grid, .kpi-grid { grid-template-columns: 1fr !important; }
+            .table-wrap, .table-container { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; padding-bottom: 1rem; }
+            table { white-space: nowrap !important; }
+            thead th { font-size: 0.85rem !important; }
+            /* .total-row width removed for layout fix */
+            
+            /* Touch Target Accessibility (Min 44px) */
+            .btn, .lookup-btn, .sync-btn { min-height: 44px; padding: 0.8rem 1.5rem !important; width: 100%; text-align: center; justify-content: center; }
+            .btn-cancel, .remove-btn, .preset-btn, .filter-btn, .refresh-btn { min-height: 44px; padding: 0.8rem 1.2rem !important; font-size: 1rem !important; }
+            
+            /* Fixed Elements */
+            #saveIndicator { bottom: 5rem !important; right: 1rem !important; padding: 0.8rem 1.2rem !important; }
+            
+            /* Contrast Fixes */
+            .log-card { overflow-x: auto; color: #cbd5e1 !important; background: rgba(0,0,0,0.6) !important; }
+            label, thead th { color: #cbd5e1 !important; }
+            .glass-input { border-color: rgba(255,255,255,0.2) !important; }
+        }
+
+
+
+        /* Unified Premium Sidebar Styles */
+        .sidebar {
+            width: 280px !important;
+            flex-shrink: 0 !important;
+            background: #0b0f19 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 2rem 1.5rem !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(255,255,255,0.1) transparent !important;
+            z-index: 100 !important;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-radius: 4px !important;
+        }
+
+        .sidebar .logo {
+            text-align: center !important;
+            padding: 0.5rem 0 1.5rem 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .sidebar .logo img {
+            max-width: 85% !important;
+            height: auto !important;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(220,225,235,1) 100%) !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15), inset 0 0 0 1px rgba(255,255,255,0.5) !important;
+            display: inline-block !important;
+        }
+
+        .nav-menu {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.4rem !important;
+        }
+
+        .nav-item {
+            padding: 0.85rem 1.1rem !important;
+            border-radius: 12px !important;
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.85rem !important;
+            font-size: 0.92rem !important;
+            text-decoration: none !important;
+            user-select: none !important;
+        }
+
+        .nav-item svg {
+            flex-shrink: 0 !important;
+            width: 20px !important;
+            height: 20px !important;
+            transition: stroke 0.25s ease !important;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            transform: translateX(4px) !important;
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #818cf8 !important;
+            font-weight: 600 !important;
+            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.25) !important;
+        }
+
+        .nav-item.active svg {
+            stroke: #818cf8 !important;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column !important;
+            }
+            .sidebar {
+                width: 100% !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0 !important;
+                padding: 0.75rem 1rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                gap: 0.75rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                overflow-y: visible !important;
+                overflow-x: visible !important;
+                background: #0b0f19 !important;
+            }
+            .sidebar .logo {
+                padding: 0 !important;
+                margin: 0 !important;
+                border-bottom: none !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .sidebar .logo img {
+                max-width: 120px !important;
+                padding: 6px 8px !important;
+                border-radius: 8px !important;
+            }
+            .nav-menu {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                gap: 0.5rem !important;
+                flex: 1 !important;
+                padding-bottom: 0.2rem !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+            .nav-menu::-webkit-scrollbar {
+                display: none !important;
+            }
+            .nav-item {
+                padding: 0.6rem 0.9rem !important;
+                font-size: 0.88rem !important;
+                gap: 0.5rem !important;
+                min-height: 38px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            .nav-item svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+            .nav-item:hover {
+                transform: none !important;
+            }
+        }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────── -->
+<aside class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Asclepius Wellness">
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/') : window.location.href='/'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Dashboard</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory') : window.location.href='/inventory'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            <span>Inventory Stock</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory_master') : window.location.href='/inventory_master'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Inventory Master</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice') : window.location.href='/invoice'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Invoice Generator</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice_history') : window.location.href='/invoice_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Recent Invoices</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/disease_guide') : window.location.href='/disease_guide'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Disease Guide</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/mizoram_bronze') : window.location.href='/mizoram_bronze'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Mizoram Bonanza</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/stock_point_order') : window.location.href='/stock_point_order'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Stock Point Order</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/purchase_history') : window.location.href='/purchase_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Purchase History</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/ledger_report') : window.location.href='/ledger_report'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Ledger Report</span>
+        </li>
+        <li class="nav-item active" onclick="typeof navigateTo === 'function' ? navigateTo('/portal_sync') : window.location.href='/portal_sync'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Portal Sync</span>
+        </li>
+    </ul>
+</aside>
+
+<!-- ── MAIN ─────────────────────────────────── -->
+<main class="main">
+
+    <div class="page-header">
+        <h1>ðŸ”„ Portal Sync</h1>
+        <p>Pull approved orders from Asclepius C&amp;F Portal → update Inventory Master automatically</p>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="status-banner banner-idle" id="statusBanner">
+        <div class="banner-dot" id="bannerDot"></div>
+        <span id="bannerText">Ready to sync — select a date range and click Sync Now</span>
+    </div>
+
+    <!-- Sync Control Card -->
+    <div class="sync-card">
+        <h2>ðŸ“… Select Date Range</h2>
+
+        <div class="presets">
+            <button class="preset-btn" onclick="setPreset(0)">Today</button>
+            <button class="preset-btn" onclick="setPreset(1)">Yesterday</button>
+            <button class="preset-btn" onclick="setPreset(7)">Last 7 Days</button>
+            <button class="preset-btn" onclick="setPreset(14)">Last 14 Days</button>
+            <button class="preset-btn" onclick="setPreset(30)">Last 30 Days</button>
+        </div>
+
+        <div class="date-row">
+            <div class="date-field">
+                <label>From Date</label>
+                <input type="date" class="glass-input" id="fromDate">
+            </div>
+            <div class="date-field">
+                <label>To Date</label>
+                <input type="date" class="glass-input" id="toDate">
+            </div>
+        </div>
+
+        <button class="sync-btn" id="syncBtn" onclick="runSync()">
+            <div class="spinner" id="syncSpinner"></div>
+            <svg id="syncIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+            <span id="syncBtnText">Sync Now</span>
+        </button>
+    </div>
+
+    <!-- Auto Sync Card -->
+    <div class="auto-card">
+        <div class="auto-info">
+            <h3>⚡ Auto Sync</h3>
+            <p>Automatically sync approved orders every <strong id="autoInterval">15 minutes</strong> in the background</p>
+        </div>
+        <div class="toggle-wrap">
+            <span class="toggle-label" id="autoLabel">Off</span>
+            <label class="toggle">
+                <input type="checkbox" id="autoToggle" onchange="toggleAuto()">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="results-card" id="resultsCard">
+        <h2>ðŸ“Š Sync Results</h2>
+        <div class="stat-grid">
+            <div class="stat-item">
+                <div class="stat-num green" id="rUpdated">0</div>
+                <div class="stat-label">Products Updated</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num yellow" id="rSkipped">0</div>
+                <div class="stat-label">Rows Skipped</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num red" id="rNotFound">0</div>
+                <div class="stat-label">Not Matched</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num blue" id="rTime">—</div>
+                <div class="stat-label">Time Taken</div>
+            </div>
+        </div>
+        <div class="not-found-box" id="notFoundBox" style="display:none;">
+            <h3>⚠️ Products Not Matched in Inventory</h3>
+            <ul id="notFoundList"></ul>
+        </div>
+    </div>
+
+    <!-- Log Card -->
+    <div class="log-card" id="logCard"></div>
+
+</main>
+
+<script>
+    // ── Init dates ────────────────────────────────────────
+    const today = new Date();
+    document.getElementById('fromDate').value = today.toISOString().split('T')[0];
+    document.getElementById('toDate').value   = today.toISOString().split('T')[0];
+
+    function setPreset(days) {
+        const t = new Date();
+        const f = new Date();
+        if (days === 1) f.setDate(t.getDate() - 1);
+        else f.setDate(t.getDate() - days);
+        document.getElementById('fromDate').value = f.toISOString().split('T')[0];
+        document.getElementById('toDate').value   = t.toISOString().split('T')[0];
+    }
+
+    // ── Format date YYYY-MM-DD → DD/MM/YYYY ──────────────
+    function fmtPortal(iso) {
+        const [y, m, d] = iso.split('-');
+        return `${d}/${m}/${y}`;
+    }
+
+    // ── Logging ───────────────────────────────────────────
+    const logEl = document.getElementById('logCard');
+    function log(msg, type='') {
+        logEl.classList.add('visible');
+        const line = document.createElement('div');
+        line.className = 'log-line ' + (type ? 'log-'+type : '');
+        line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        logEl.prepend(line);
+    }
+
+    // ── Banner ────────────────────────────────────────────
+    function setBanner(state, text) {
+        const el  = document.getElementById('statusBanner');
+        const dot = document.getElementById('bannerDot');
+        el.className = 'status-banner banner-' + state;
+        dot.className = 'banner-dot' + (state === 'syncing' ? ' pulse' : '');
+        document.getElementById('bannerText').textContent = text;
+    }
+
+    // ── Main sync function ────────────────────────────────
+    let syncRunning = false;
+    async function runSync() {
+        if (syncRunning) return;
+        const from = document.getElementById('fromDate').value;
+        const to   = document.getElementById('toDate').value;
+        if (!from || !to) { alert('Please select dates'); return; }
+
+        syncRunning = true;
+        const btn  = document.getElementById('syncBtn');
+        btn.disabled = true;
+        document.getElementById('syncSpinner').style.display = 'block';
+        document.getElementById('syncIcon').style.display    = 'none';
+        document.getElementById('syncBtnText').textContent   = 'Syncing...';
+        setBanner('syncing', `Connecting to Asclepius portal & syncing ${fmtPortal(from)} → ${fmtPortal(to)}...`);
+        log(`Starting sync: ${fmtPortal(from)} → ${fmtPortal(to)}`, 'info');
+
+        const startTime = Date.now();
+        try {
+            const res  = await fetch('/api/portal_sync', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ from_date: fmtPortal(from), to_date: fmtPortal(to) })
+            });
+            const data = await res.json();
+            const elapsed = ((Date.now() - startTime) / 1000).toFixed(1) + 's';
+
+            if (data.error) {
+                setBanner('error', '❌ Sync failed: ' + data.error);
+                log('Error: ' + data.error, 'err');
+            } else {
+                setBanner('connected', `✓ Sync complete — ${data.updated} products updated in Excel`);
+                log(`Sync done: ${data.updated} updated, ${data.skipped} skipped, ${(data.not_found||[]).length} unmatched`, 'ok');
+
+                // Show results
+                document.getElementById('rUpdated').textContent  = data.updated  || 0;
+                document.getElementById('rSkipped').textContent  = data.skipped  || 0;
+                document.getElementById('rNotFound').textContent = (data.not_found||[]).length;
+                document.getElementById('rTime').textContent     = elapsed;
+                document.getElementById('resultsCard').classList.add('visible');
+
+                // Not found list
+                const nf = data.not_found || [];
+                const nfBox = document.getElementById('notFoundBox');
+                if (nf.length > 0) {
+                    nfBox.style.display = 'block';
+                    document.getElementById('notFoundList').innerHTML =
+                        nf.map(n => `<li>${n}</li>`).join('');
+                } else {
+                    nfBox.style.display = 'none';
+                }
+            }
+        } catch(e) {
+            setBanner('error', '❌ Network error: ' + e.message);
+            log('Network error: ' + e.message, 'err');
+        }
+
+        syncRunning = false;
+        btn.disabled = false;
+        document.getElementById('syncSpinner').style.display = 'none';
+        document.getElementById('syncIcon').style.display    = 'block';
+        document.getElementById('syncBtnText').textContent   = 'Sync Now';
+    }
+
+    // ── Auto sync ─────────────────────────────────────────
+    let autoTimer = null;
+    const AUTO_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+
+    function toggleAuto() {
+        const on = document.getElementById('autoToggle').checked;
+        document.getElementById('autoLabel').textContent = on ? 'On' : 'Off';
+        if (on) {
+            log('Auto-sync enabled every 15 minutes', 'info');
+            setBanner('idle', '⚡ Auto-sync active — will sync today every 15 minutes');
+            autoTimer = setInterval(() => {
+                // Always sync today for auto mode
+                const t = new Date().toISOString().split('T')[0];
+                document.getElementById('fromDate').value = t;
+                document.getElementById('toDate').value   = t;
+                log('Auto-sync triggered', 'info');
+                runSync();
+            }, AUTO_INTERVAL_MS);
+        } else {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            log('Auto-sync disabled', 'warn');
+            setBanner('idle', 'Ready to sync');
+        }
+    }
+
+    // ── SPA nav ───────────────────────────────────────────
+    function navigateTo(url) {
+        clearInterval(autoTimer);
+        document.body.style.opacity    = '0';
+        document.body.style.transition = 'opacity .25s ease-out';
+        setTimeout(() => { window.location.href = url; }, 260);
+    }
+</script>
+</body>
+</html>
+

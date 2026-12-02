@@ -1,0 +1,16 @@
+[21:24:26] =================================================================
+[21:24:26]   PARALLEL SUBMIT — 4 workers
+[21:24:26]   Unticked: 1  |  Valid: 1  |  No-items skipped: 0
+[21:24:26] =================================================================
+[21:24:26]   [  1] DSR/000477/26-27      DS:02F041B03     LIANKHUMI                       3 item(s)
+[21:24:26] [AUTH] Logging in to AWPL portal...
+[21:24:52] [AUTH] ✅ Logged in. Session saved.
+[21:24:52] Launching 4 parallel workers for 1 invoices...
+[21:25:00] [DSR/000477/26-27|02F041B03] DS found: LIANKHUMI
+[21:25:16] [DSR/000477/26-27|02F041B03] ❌ Grid row count did not increase for GYNEDOC RAS [46] -. Aborting order!
+[21:25:16] Progress: 1/1 done  |  ✅ 0  ❌ 1
+[21:25:16] =================================================================
+[21:25:16] DONE in 24s  |  ✅ 0 succeeded  |  ❌ 1 failed
+[21:25:16] Failed:
+[21:25:16]   ❌ DSR/000477/26-27: grid add failed for GYNEDOC RAS [46] -
+[21:25:16] =================================================================

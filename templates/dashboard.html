@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Franchise Overview — Asclepius Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <meta name="view-transition" content="same-origin">
+    
+    <!-- Google Fonts for crisp typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Claude Warm Minimalist Palette */
+            --bg-base: #141413;
+            --bg-subtle: #191817;
+            --surface-card: #1c1b1a;
+            --surface-hover: #242321;
+            --surface-active: #2a2926;
+            --border-subtle: rgba(255, 255, 255, 0.07);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --border-card: rgba(255, 255, 255, 0.09);
+            
+            /* Claude Signature Accents */
+            --terracotta: #cc785c;
+            --terracotta-glow: rgba(204, 120, 92, 0.15);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, 0.15);
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.15);
+            --sky: #38bdf8;
+            --sky-soft: rgba(56, 189, 248, 0.15);
+            --rose: #f43f5e;
+            --rose-soft: rgba(244, 63, 94, 0.15);
+            --indigo: #6366f1;
+            --indigo-soft: rgba(99, 102, 241, 0.15);
+            
+            /* Text hierarchy */
+            --text-primary: #f5f5f4;
+            --text-secondary: #a8a29e;
+            --text-muted: #78716c;
+            --text-dim: #57534e;
+            
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(204, 120, 92, 0.08), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 90% 80%, rgba(16, 185, 129, 0.04), transparent 60%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── SIDEBAR ─────────────────────────────────────── */
+        .sidebar {
+            width: 270px;
+            flex-shrink: 0;
+            background: var(--bg-subtle);
+            border-right: 1px solid var(--border-subtle);
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+
+        .sidebar .logo {
+            text-align: center;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .sidebar .logo img {
+            max-width: 82%;
+            height: auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            display: inline-block;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            user-select: none;
+        }
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            transition: stroke 0.2s ease;
+        }
+        .nav-item:hover {
+            background: var(--surface-card);
+            color: var(--text-primary);
+            transform: translateX(2px);
+        }
+        .nav-item.active {
+            background: rgba(204, 120, 92, 0.12);
+            color: var(--terracotta);
+            font-weight: 600;
+            border: 1px solid rgba(204, 120, 92, 0.25);
+        }
+        .nav-item.active svg {
+            stroke: var(--terracotta);
+        }
+
+        /* ── MAIN CONTENT ─────────────────────────────────── */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            overflow-y: auto;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ── TOP HEADER ───────────────────────────────────── */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+        .header-title p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons & Badges */
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseRing 2s infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--border-card);
+            background: var(--surface-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn-action:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+        }
+        .btn-primary-action {
+            background: var(--terracotta);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .btn-primary-action:hover {
+            background: #b9694e;
+            color: #ffffff;
+        }
+
+        /* ── SECTION STRUCTURE ────────────────────────────── */
+        .section-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        /* ── KPI GRID & CARDS ─────────────────────────────── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+        }
+
+        .kpi-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.35rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero Highlight for Wallet */
+        .kpi-card.hero-card {
+            background: linear-gradient(145deg, rgba(204, 120, 92, 0.08) 0%, var(--surface-card) 100%);
+            border-color: rgba(204, 120, 92, 0.3);
+        }
+        .kpi-card.hero-card:hover {
+            border-color: rgba(204, 120, 92, 0.5);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .kpi-card:hover .card-icon {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-value-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .kpi-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum";
+        }
+        .val-emerald { color: #34d399; }
+        .val-terracotta { color: #e08b70; }
+        .val-sky { color: #38bdf8; }
+        .val-amber { color: #fbbf24; }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .card-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .pill-green {
+            background: var(--emerald-soft);
+            color: #34d399;
+        }
+        .pill-amber {
+            background: var(--amber-soft);
+            color: #fbbf24;
+        }
+        .pill-rose {
+            background: var(--rose-soft);
+            color: #fb7185;
+        }
+        .pill-sky {
+            background: var(--sky-soft);
+            color: #38bdf8;
+        }
+        .pill-neutral {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+
+        /* ── ACTION HUB CARDS ─────────────────────────────── */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+        }
+        .hub-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.35rem 1.4rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .hub-card:hover {
+            background: var(--surface-hover);
+            border-color: rgba(204, 120, 92, 0.4);
+            transform: translateY(-2px);
+        }
+        .hub-icon-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hub-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(204, 120, 92, 0.12);
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hub-arrow {
+            color: var(--text-dim);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .hub-card:hover .hub-arrow {
+            transform: translateX(3px);
+            color: var(--terracotta);
+        }
+        .hub-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .hub-card p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ── TOAST NOTIFICATION ──────────────────────────── */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1c1b1a;
+            border: 1px solid var(--border-hover);
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            pointer-events: none;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVENESS ──────────────────────────────── */
+        @media (max-width: 1200px) {
+            .kpi-grid, .hub-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: sticky;
+                top: 0;
+                padding: 0.75rem 1rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: row;
+                align-items: center;
+                overflow-x: auto;
+                gap: 1rem;
+            }
+            .sidebar .logo {
+                padding: 0;
+                border-bottom: none;
+            }
+            .sidebar .logo img {
+                max-width: 110px;
+                padding: 4px 6px;
+            }
+            .nav-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                flex: 1;
+                gap: 0.4rem;
+                scrollbar-width: none;
+            }
+            .nav-menu::-webkit-scrollbar { display: none; }
+            .nav-item {
+                white-space: nowrap;
+                padding: 0.55rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .main-content {
+                padding: 1.25rem 1rem;
+                gap: 1.75rem;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            .kpi-grid, .hub-grid {
+                grid-template-columns: 1fr;
+            }
+            .kpi-value {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── SIDEBAR NAVIGATION ── -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Asclepius Wellness">
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="window.location.href='/'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/inventory'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                <span>Inventory Stock</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/inventory_master'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Inventory Master</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/invoice'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Invoice Generator</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/invoice_history'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Recent Invoices</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/disease_guide'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span>Disease Guide</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/mizoram_bronze'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>Mizoram Bonanza</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/stock_point_order'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span>Stock Point Order</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/purchase_history'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Purchase History</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/ledger_report'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>Ledger Report</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/portal_sync'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <span>Portal Sync</span>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- ── MAIN EXECUTIVE DASHBOARD ── -->
+    <main class="main-content">
+        
+        <!-- Top Executive Header -->
+        <header class="header-top">
+            <div class="header-title">
+                <h1>Franchise Overview</h1>
+                <p>
+                    <span>Asclepius Wellness</span> • 
+                    <span id="reporting-period">{{ kpis.get('Reporting Period', 'Live Telemetry & Sync Active') }}</span>
+                </p>
+            </div>
+            <div class="header-actions">
+                <span class="badge-status">
+                    <span class="pulse-dot"></span>
+                    <span>Portal Online</span>
+                </span>
+                <button class="btn-action" id="walletRefreshActionBtn" onclick="refreshDashboardWallet(event)" title="Refresh live wallet from Asclepius portal">
+                    <svg id="wbSpinSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    <span id="wbActionText">Refresh Wallet</span>
+                </button>
+                <a href="/invoice" class="btn-action btn-primary-action">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>New Bill</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- ── SECTION 1: CAPITAL & LIQUIDITY ── -->
+        <section class="section-block">
+            <div class="section-header">
+                <span class="section-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+                    Capital & Liquidity Position
+                </span>
+                <span class="section-subtitle">Live portal wallet balance, initial seed capital, and sales reinvestment flow</span>
+            </div>
+
+            <div class="kpi-grid">
+                <!-- 1. Franchise Wallet Balance (Hero) -->
+                <div class="kpi-card hero-card">
+                    <div class="card-top">
+                        <span class="card-label">Wallet Balance</span>
+                        <div style="display: flex; align-items: center; gap: 0.4rem;">
+                            <button id="wbRefreshBtn" onclick="refreshDashboardWallet(event)" title="1-click live scrape" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='var(--text-muted)'">
+                                <svg id="wbRefreshIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                            </button>
+                            <div class="card-icon" style="color: var(--emerald);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value val-emerald" id="wallet-balance">
+                            ₹{{ kpis.get('Wallet Balance')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span id="wbSyncStatus">Available for orders</span>
+                        <span class="card-pill pill-green">Live Portal</span>
+                    </div>
+                </div>
+
+                <!-- 2. Initial Capital Deposit -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Initial Capital</span>
+                        <div class="card-icon" style="color: var(--terracotta);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value val-terracotta" id="initial-capital">
+                            ₹{{ kpis.get('Initial Capital')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Owner seed investment</span>
+                        <span class="card-pill pill-neutral">₹20 Lakhs</span>
+                    </div>
+                </div>
+
+                <!-- 3. Sales Money Recycled -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Sales Recycled</span>
+                        <div class="card-icon" style="color: var(--sky);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="18 4 23 10 17 10"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value val-sky" id="sales-recycled">
+                            ₹{{ kpis.get('Sales Recycled')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Recredited by AWPL</span>
+                        <span class="card-pill pill-sky">93.9% Cycled</span>
+                    </div>
+                </div>
+
+                <!-- 4. Total Stock Purchased -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Total Stock Purchased</span>
+                        <div class="card-icon" style="color: var(--amber);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value val-amber" id="gross-stock-value">
+                            ₹{{ kpis.get('Gross Stock Value')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Cumulative procurement</span>
+                        <span class="card-pill pill-amber">{{ kpis.get('Challan Count', '12') }} Challans</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECTION 2: SALES VELOCITY & BILLING ── -->
+        <section class="section-block">
+            <div class="section-header">
+                <span class="section-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    Sales & Retail Velocity
+                </span>
+                <span class="section-subtitle">Customer billing performance, current month turnover, and 7-day velocity</span>
+            </div>
+
+            <div class="kpi-grid">
+                <!-- 5. Monthly Sales Value -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Monthly Sales</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="monthly-sales">
+                            ₹{{ kpis.get('Monthly Sales Value')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Current calendar month</span>
+                        <span class="card-pill pill-neutral">September</span>
+                    </div>
+                </div>
+
+                <!-- 6. Weekly Sales Value -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Week Sales</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="week-sales">
+                            ₹{{ kpis.get('Week Sales Value')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Rolling 7 days</span>
+                        <span class="card-pill pill-green" id="wow-growth-pill">↑ 100% WoW</span>
+                    </div>
+                </div>
+
+                <!-- 7. Total Invoices Issued -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Total Invoices</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="total-invoices">
+                            {{ kpis.get('Total Invoices')|num }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Customer retail bills</span>
+                        <span class="card-pill pill-neutral">Active Orders</span>
+                    </div>
+                </div>
+
+                <!-- 8. Total Invoice Value -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Total Invoiced Value</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="total-invoice-val">
+                            ₹{{ kpis.get('Total Invoice Value')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Cumulative billing sum</span>
+                        <span class="card-pill pill-neutral">Retail Gross</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECTION 3: WAREHOUSE & STOCKPOINT HEALTH ── -->
+        <section class="section-block">
+            <div class="section-header">
+                <span class="section-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    Warehouse & Stockpoint Health
+                </span>
+                <span class="section-subtitle">Units on shelf, wholesale inventory asset valuation, and SKU alerts</span>
+            </div>
+
+            <div class="kpi-grid">
+                <!-- 9. Remaining Qty -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Remaining Units</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="remaining-qty">
+                            {{ kpis.get('Remaining Qty')|num }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Physical items in stock</span>
+                        <span class="card-pill pill-neutral">Shelf Count</span>
+                    </div>
+                </div>
+
+                <!-- 10. Remaining Stock Value -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Remaining Stock Value</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="remaining-val">
+                            ₹{{ kpis.get('Remaining Value')|inr }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Valued at Dealer Price (DP)</span>
+                        <span class="card-pill pill-neutral">Asset Value</span>
+                    </div>
+                </div>
+
+                <!-- 11. Total SKUs -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Catalog Active SKUs</span>
+                        <div class="card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="total-skus">
+                            {{ kpis.get('Total SKUs', '222') }}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Unique product catalog</span>
+                        <span class="card-pill pill-neutral">100% Priced</span>
+                    </div>
+                </div>
+
+                <!-- 12. Stock Alerts -->
+                <div class="kpi-card">
+                    <div class="card-top">
+                        <span class="card-label">Stock Reorder Alerts</span>
+                        <div class="card-icon" style="color: var(--rose);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        </div>
+                    </div>
+                    <div class="card-value-wrap">
+                        <div class="kpi-value" id="stock-alerts" style="color: var(--rose);">
+                            {{ kpis.get('Low Stock Count', '126') }} Low / {{ kpis.get('Out of Stock Count', '11') }} OOS
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Items below safe stock</span>
+                        <span class="card-pill pill-rose">Reorder Needed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECTION 4: QUICK OPERATIONS HUB ── -->
+        <section class="section-block" style="margin-top: 0.5rem;">
+            <div class="section-header">
+                <span class="section-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Quick Operations Hub
+                </span>
+                <span class="section-subtitle">Direct access to core stockpoint workflows</span>
+            </div>
+
+            <div class="hub-grid">
+                <a href="/invoice" class="hub-card">
+                    <div class="hub-icon-row">
+                        <div class="hub-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                        <svg class="hub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    <h3>POS Invoice Terminal</h3>
+                    <p>Bill distributors & retail clients with instant GST, SP points, and stock deductions.</p>
+                </a>
+
+                <div class="hub-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="hub-icon-row">
+                            <div class="hub-icon" style="background: rgba(56, 189, 248, 0.12); color: var(--sky);">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                            </div>
+                            <a href="/inventory" title="Open Inventory Stock" style="display: inline-flex; align-items: center; color: var(--text-muted); text-decoration: none;">
+                                <svg class="hub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                        <h3><a href="/inventory" style="color: inherit; text-decoration: none;">Inventory Stock</a></h3>
+                        <p>Live shelf stock across 11 authentic categories, dealer prices (DP), and SP points.</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+                        <a href="/inventory#cat-wellness" class="hub-mini-link" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(16, 185, 129, 0.1); color: var(--emerald); text-decoration: none; font-weight: 600;">🌿 Wellness</a>
+                        <a href="/inventory#cat-makeup-mantra" class="hub-mini-link" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(244, 63, 94, 0.1); color: #f43f5e; text-decoration: none; font-weight: 600;">💄 Makeup</a>
+                        <a href="/inventory#cat-skin-care" class="hub-mini-link" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(168, 85, 247, 0.1); color: #a855f7; text-decoration: none; font-weight: 600;">✨ Skin Care</a>
+                        <a href="/inventory#cat-food-spices" class="hub-mini-link" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(245, 158, 11, 0.1); color: var(--amber); text-decoration: none; font-weight: 600;">🍃 Food</a>
+                        <a href="/inventory" class="hub-mini-link" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); text-decoration: none; font-weight: 600;">+7 More →</a>
+                    </div>
+                </div>
+
+                <a href="/ledger_report" class="hub-card">
+                    <div class="hub-icon-row">
+                        <div class="hub-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--emerald);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <svg class="hub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    <h3>Franchise Ledger Report</h3>
+                    <p>Reconcile all 86 debits & credits, track AWPL purchase bills, and wallet balance.</p>
+                </a>
+
+                <a href="/stock_point_order" class="hub-card">
+                    <div class="hub-icon-row">
+                        <div class="hub-icon" style="background: rgba(217, 119, 6, 0.12); color: var(--amber);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        </div>
+                        <svg class="hub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    <h3>Stock Point Order</h3>
+                    <p>Direct stock requisition to AWPL warehouse with live available wallet debit.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast message container -->
+    <div id="toast">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span id="toastMsg">Wallet synchronized</span>
+    </div>
+
+    <script>
+        // Number Formatting Helpers (Indian format)
+        function formatINR(val) {
+            const num = parseFloat(val);
+            if (isNaN(num)) return '₹0.00';
+            return '₹' + num.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatNumber(val) {
+            const num = parseFloat(val);
+            if (isNaN(num)) return '0';
+            return num.toLocaleString('en-IN');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (toast && toastMsg) {
+                toastMsg.innerText = msg;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+        }
+
+        // Fetch KPI data asynchronously
+        async function fetchKPIs() {
+            try {
+                const res = await fetch('/api/kpi');
+                if (!res.ok) throw new Error('KPI network error: ' + res.status);
+                const data = await res.json();
+                
+                if (data['Wallet Balance'] !== undefined) {
+                    document.getElementById('wallet-balance').innerText = formatINR(data['Wallet Balance']);
+                }
+                if (data['Initial Capital'] !== undefined) {
+                    document.getElementById('initial-capital').innerText = formatINR(data['Initial Capital']);
+                }
+                if (data['Sales Recycled'] !== undefined) {
+                    document.getElementById('sales-recycled').innerText = formatINR(data['Sales Recycled']);
+                }
+                if (data['Gross Stock Value'] !== undefined) {
+                    document.getElementById('gross-stock-value').innerText = formatINR(data['Gross Stock Value']);
+                }
+                if (data['Monthly Sales Value'] !== undefined) {
+                    document.getElementById('monthly-sales').innerText = formatINR(data['Monthly Sales Value']);
+                }
+                if (data['Week Sales Value'] !== undefined) {
+                    document.getElementById('week-sales').innerText = formatINR(data['Week Sales Value']);
+                }
+                if (data['Low Stock Count'] !== undefined && data['Out of Stock Count'] !== undefined) {
+                    document.getElementById('stock-alerts').innerText = Math.round(data['Low Stock Count']) + ' Low / ' + Math.round(data['Out of Stock Count']) + ' OOS';
+                }
+                if (data['Remaining Qty'] !== undefined) {
+                    document.getElementById('remaining-qty').innerText = formatNumber(data['Remaining Qty']);
+                }
+                if (data['Remaining Value'] !== undefined) {
+                    document.getElementById('remaining-val').innerText = formatINR(data['Remaining Value']);
+                }
+                if (data['Total SKUs'] !== undefined) {
+                    document.getElementById('total-skus').innerText = data['Total SKUs'];
+                }
+                if (data['Total Invoices'] !== undefined) {
+                    document.getElementById('total-invoices').innerText = data['Total Invoices'];
+                }
+                if (data['Total Invoice Value'] !== undefined) {
+                    document.getElementById('total-invoice-val').innerText = formatINR(data['Total Invoice Value']);
+                }
+                
+                // Reporting period text
+                if (data['Reporting Period']) {
+                    const rp = document.getElementById('reporting-period');
+                    if (rp) rp.innerText = data['Reporting Period'];
+                }
+
+                // WoW Growth trend
+                const wow = data['WoW Growth %'];
+                const wowPill = document.getElementById('wow-growth-pill');
+                if (wowPill && wow !== undefined && wow !== null) {
+                    const wowPercent = (wow * 100).toFixed(1);
+                    if (wow >= 0) {
+                        wowPill.className = 'card-pill pill-green';
+                        wowPill.innerText = '↑ ' + wowPercent + '% WoW';
+                    } else {
+                        wowPill.className = 'card-pill pill-rose';
+                        wowPill.innerText = '↓ ' + Math.abs(wowPercent) + '% WoW';
+                    }
+                }
+            } catch (err) {
+                console.warn("KPI background refresh:", err.message);
+            }
+        }
+
+        // 1-Click Fast Wallet Refresh
+        async function refreshDashboardWallet(e) {
+            if (e) e.stopPropagation();
+            const icon = document.getElementById('wbRefreshIcon');
+            const spinSvg = document.getElementById('wbSpinSvg');
+            const status = document.getElementById('wbSyncStatus');
+            const actionText = document.getElementById('wbActionText');
+            const btn = document.getElementById('wbRefreshBtn');
+            const actionBtn = document.getElementById('walletRefreshActionBtn');
+
+            if (btn) btn.disabled = true;
+            if (actionBtn) actionBtn.disabled = true;
+            if (icon) icon.style.animation = 'spin 0.8s linear infinite';
+            if (spinSvg) spinSvg.style.animation = 'spin 0.8s linear infinite';
+            if (status) status.innerText = 'Connecting to portal...';
+            if (actionText) actionText.innerText = 'Syncing...';
+
+            try {
+                const res = await fetch('/api/refresh_wallet', { method: 'POST' });
+                const d = await res.json();
+                if (d.success && d.balance !== undefined) {
+                    document.getElementById('wallet-balance').innerText = formatINR(d.balance);
+                    if (status) status.innerText = 'Portal synced ✓';
+                    showToast('Live wallet balance updated: ' + formatINR(d.balance));
+                } else {
+                    if (status) status.innerText = 'Available for orders';
+                    showToast('Portal scrape complete');
+                }
+            } catch (err) {
+                if (status) status.innerText = 'Available for orders';
+                showToast('Failed to sync wallet');
+            } finally {
+                if (icon) icon.style.animation = 'none';
+                if (spinSvg) spinSvg.style.animation = 'none';
+                if (btn) btn.disabled = false;
+                if (actionBtn) actionBtn.disabled = false;
+                if (actionText) actionText.innerText = 'Refresh Wallet';
+                setTimeout(fetchKPIs, 1500);
+            }
+        }
+
+        // Initialize immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchKPIs();
+            // Refresh every 60 seconds automatically
+            setInterval(fetchKPIs, 60000);
+        });
+
+        // Keyframe animation for spinning
+        const style = document.createElement('style');
+        style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

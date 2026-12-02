@@ -1,0 +1,3577 @@
+{
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\add_fix_buckets_btn.py": {
+    "mtime": 1783770861.7890148,
+    "ast_hash": "058eca84d95d8cf51474a8d7da94385e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\add_mobile_css.py": {
+    "mtime": 1783142504.1326828,
+    "ast_hash": "eef54fb905f9d8f1efea16b0103645c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\add_new_product.py": {
+    "mtime": 1784112034.2715907,
+    "ast_hash": "7ef03dab73e9a1b5f7edce2a5e8e91f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\add_product.py": {
+    "mtime": 1784117549.113,
+    "ast_hash": "5941c9d0d89e122a8c6e7cf6ea0ffa34",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\add_sync_btn.py": {
+    "mtime": 1783770615.2670453,
+    "ast_hash": "c176f0c62810510d53547073767b7b68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\app.py": {
+    "mtime": 1790418407.7703495,
+    "ast_hash": "9f03bfc4c057408bfb2afb3de68f52b5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\backfill_sp.py": {
+    "mtime": 1783605804.3962808,
+    "ast_hash": "834d2b184c86a308e736c3963cefd99c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\bulk_push_to_portal.py": {
+    "mtime": 1789459684.0680819,
+    "ast_hash": "eb9ece55364c22866807e58ff7d2f361",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_234.py": {
+    "mtime": 1785068277.5314019,
+    "ast_hash": "4f7075f52443c0cef40eb8cc24df1412",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_25.py": {
+    "mtime": 1783760692.0448465,
+    "ast_hash": "5f319cd8e8354715372b09a22e0d2af1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_295.py": {
+    "mtime": 1789470663.1183314,
+    "ast_hash": "554a9d31c628e9603a7f6668b3c3f66b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_all_lists.py": {
+    "mtime": 1788944449.2404776,
+    "ast_hash": "57d6e294c1b110e80d9a58c3256169fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_all_lists_exhaustive.py": {
+    "mtime": 1788944449.2441626,
+    "ast_hash": "c74a1daf3bfef8ad685638d257ddc451",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_all_pages.py": {
+    "mtime": 1788944449.247829,
+    "ast_hash": "41ce27e64615641a451ead37dd3ec935",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_api.py": {
+    "mtime": 1785068429.3213425,
+    "ast_hash": "77d228fc66f16f1f52259e8e6da499e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_approve.py": {
+    "mtime": 1788944449.247829,
+    "ast_hash": "873fa838ef9143ff47527acf301c9066",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_approve_list.py": {
+    "mtime": 1788944449.2514882,
+    "ast_hash": "b43f811b1c7f8d30467e38a6663f863f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_approve_page.py": {
+    "mtime": 1788944449.255139,
+    "ast_hash": "28495650acc68aa39efd432a5ebf637e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_approve_repurchase.py": {
+    "mtime": 1789467916.9950945,
+    "ast_hash": "72827f810b841623ea4fc358f20ca658",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_approve_sale.py": {
+    "mtime": 1788944449.255139,
+    "ast_hash": "f021b9e151fc25f213a326cc54d4eaea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_bathveda.py": {
+    "mtime": 1784117516.5993462,
+    "ast_hash": "dfb602504a43930c89acf1b73d119d0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_c5106f62.py": {
+    "mtime": 1788944449.258791,
+    "ast_hash": "b1a0030b1185e2a49bb38bcab9eb895d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_c7.py": {
+    "mtime": 1785307715.1614065,
+    "ast_hash": "a32790f78c6b693d0129e5ed0baf1b74",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_db.py": {
+    "mtime": 1785069505.5094614,
+    "ast_hash": "6c2409fa45a534da6622227c946d3f88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_db2.py": {
+    "mtime": 1784117660.7840343,
+    "ast_hash": "de45edf3bef8d93b0d1937236f3e92ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_db_integrity.py": {
+    "mtime": 1784117312.898589,
+    "ast_hash": "2585099e4cc64aba6ec6d142297d1cde",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_db_tables.py": {
+    "mtime": 1785065985.2073877,
+    "ast_hash": "f99478015cfab196f7def5812066825f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_ds_portal.py": {
+    "mtime": 1789466294.1622152,
+    "ast_hash": "620d26eca890ef534df939182fe44ae3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_force2.py": {
+    "mtime": 1788944449.2624636,
+    "ast_hash": "12bfa24b744b455aad22eca4e1a36585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_force_sao.py": {
+    "mtime": 1788944449.2661195,
+    "ast_hash": "a1aa0ff7ddc4beb00f578cc496bb5e14",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_force_sgo.py": {
+    "mtime": 1788944449.2661195,
+    "ast_hash": "e7f619527802863d88ac2b6ced612187",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_fsales.py": {
+    "mtime": 1788944449.269783,
+    "ast_hash": "23f60398e70de5cfc201dbe66b675cae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_h.py": {
+    "mtime": 1783766338.945184,
+    "ast_hash": "7f3e89b82e61db06085e9503871905f6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_headers.py": {
+    "mtime": 1785067775.2596686,
+    "ast_hash": "c8562b0696176d855563d9c3ff1dd88e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv.py": {
+    "mtime": 1785135080.5486276,
+    "ast_hash": "c0afee15381a454e27e69cb68ee14721",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv2.py": {
+    "mtime": 1785135116.6933303,
+    "ast_hash": "3842d44cbc06c8b438b4b263aa4d0c58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv3.py": {
+    "mtime": 1785135212.9150953,
+    "ast_hash": "4ce97ab74b8b55b68a347ae10224f0c7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv4.py": {
+    "mtime": 1785135226.464066,
+    "ast_hash": "cb37a97d52b7bd50122307af2709a1b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv5.py": {
+    "mtime": 1785135292.7987602,
+    "ast_hash": "ad80107de18854e42b7f9d2e16cd014c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv6.py": {
+    "mtime": 1785135322.5058389,
+    "ast_hash": "6a79ee7a50a294f05f260a3187d243a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv7.py": {
+    "mtime": 1785135389.6842995,
+    "ast_hash": "561e073135cb77ca9406d5f523db7dc6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_invoices.py": {
+    "mtime": 1784112788.4912062,
+    "ast_hash": "fb950f6bed21a64268a52e1562625e6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_invoices_amount.py": {
+    "mtime": 1784112825.051235,
+    "ast_hash": "d5bec5129302c1541bc8b32a7bd6df17",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_invoices_schema.py": {
+    "mtime": 1784112810.4338348,
+    "ast_hash": "b5d19819c744ec89da40cf3af2f78fc1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv_70_date.py": {
+    "mtime": 1784115264.1600857,
+    "ast_hash": "ba7c74bdda8321754ad3c9ff361f58df",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv_amount.py": {
+    "mtime": 1784112890.0699482,
+    "ast_hash": "52e6504bf5afafca645373095fb23bb1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_inv_dates.py": {
+    "mtime": 1784112856.0800002,
+    "ast_hash": "9ad113e8115a7abae8af6fe8cd332d73",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_items.py": {
+    "mtime": 1784111889.3065631,
+    "ast_hash": "2ab53c2cba2d631f9739180c9860980d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_kpi_vals.py": {
+    "mtime": 1785125706.5082617,
+    "ast_hash": "25a2223966b1975df1b6e9ce5a201a68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_ledger_totals.py": {
+    "mtime": 1785125892.7911763,
+    "ast_hash": "9cf415a6eff905d21ff25954c8d58fda",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_lipstick.py": {
+    "mtime": 1784115161.7648416,
+    "ast_hash": "6dfe91b407aa13db6844f31f5f97dc35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_map.py": {
+    "mtime": 1784115372.9923759,
+    "ast_hash": "c9777667d6ec5bb8a4d9e230b2645890",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_menus.py": {
+    "mtime": 1788944449.273446,
+    "ast_hash": "f2a8d7807eb0ca3efe030f3f43025f57",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_menus2.py": {
+    "mtime": 1788944449.273446,
+    "ast_hash": "83ed51f26d4b8a5a9617850b7c9c2b53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_menu_links.py": {
+    "mtime": 1789466993.707959,
+    "ast_hash": "77af35f14335163e79341c33f485bca2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_monthly_sales.py": {
+    "mtime": 1785131694.0217597,
+    "ast_hash": "58c3904655ef54c159c2b65b4c834942",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_not_kyc.py": {
+    "mtime": 1788944449.2770941,
+    "ast_hash": "577f865b93f486a27628d436af32adb4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_pager.py": {
+    "mtime": 1789467081.4289875,
+    "ast_hash": "ad3599af738e69a99349d8c0de6cb9a3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_pdf_halen.py": {
+    "mtime": 1784115177.671402,
+    "ast_hash": "d21cdaf4f07acfe0a32ce367637576e5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_pending.py": {
+    "mtime": 1785135173.298787,
+    "ast_hash": "1fbc2cef9496d540e9848d5f9ee0878f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_po.py": {
+    "mtime": 1785135199.286712,
+    "ast_hash": "38ae4c6582aded892d7ffa47153f7567",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_portal.py": {
+    "mtime": 1788944449.2807267,
+    "ast_hash": "4df859c0054203d21f79750a7d9d3bd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_price.py": {
+    "mtime": 1783760651.091247,
+    "ast_hash": "23d2ede4385f4c34d130a8e2c98a2bab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_prices.py": {
+    "mtime": 1784112921.4441302,
+    "ast_hash": "602cb327307cdade864d1c4d87bd32ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_radios.py": {
+    "mtime": 1788944449.2807267,
+    "ast_hash": "3c000cf706d00e6a5cc966d519fbf88e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_recent_invoices.py": {
+    "mtime": 1789467299.7432327,
+    "ast_hash": "00428110a3c1f1030b07d23fafe2b7d9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_rem_val.py": {
+    "mtime": 1784113319.3757186,
+    "ast_hash": "b7828d3756dcebbf6af227be25496120",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_reports_search.py": {
+    "mtime": 1789466602.2523792,
+    "ast_hash": "ff22b26098f0de2ed388ad17f756e8be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_row.py": {
+    "mtime": 1785135254.1920784,
+    "ast_hash": "75ad0a410bfcbbbbf1795799527d3cfa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_save_behavior.py": {
+    "mtime": 1788944449.284393,
+    "ast_hash": "47c654c6c0a699ca255f84c188500209",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_save_button.py": {
+    "mtime": 1788944449.2880433,
+    "ast_hash": "d7c17a406a13762efbc5999799562dbb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_save_error.py": {
+    "mtime": 1788944449.2880433,
+    "ast_hash": "393580b6680ae4700bace25bfe76b68d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_save_screenshot.py": {
+    "mtime": 1788944449.2922273,
+    "ast_hash": "c9d3d99773e34dc8c3e144152ff027aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_snail.py": {
+    "mtime": 1785307666.0330646,
+    "ast_hash": "7a9c26f16a9654af86ee73b57708fbc5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_sold_halen.py": {
+    "mtime": 1784115224.0393312,
+    "ast_hash": "b9d491572816eded76daa54090459531",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_status_filter.py": {
+    "mtime": 1788944449.2958815,
+    "ast_hash": "279d60085fd2ea83909ea59276fed6b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_sums.py": {
+    "mtime": 1784112720.4143562,
+    "ast_hash": "3a0ebfab91c27de8b8a2b31d72913677",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_tables.py": {
+    "mtime": 1788943712.296299,
+    "ast_hash": "36969448242acf934747e873c26a8266",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_total_sold_halen.py": {
+    "mtime": 1784115280.1653764,
+    "ast_hash": "b36c0db36a781dca56f8f2c5ac94feaf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_values.py": {
+    "mtime": 1788944449.2958815,
+    "ast_hash": "5ea42c3acfa6d8fcec58655dfedda74e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_weeks.py": {
+    "mtime": 1784112760.099457,
+    "ast_hash": "ffa72d80d2159951a7ed02a76a6031b5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\clean_orders.py": {
+    "mtime": 1785065068.8102193,
+    "ast_hash": "9cb36d926e4298ffcf2545e75b7b8b0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\clean_temp_files.py": {
+    "mtime": 1785834094.6732516,
+    "ast_hash": "8d93e0179f902d7fa4ad64a769f26a1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\debug_ledger_page.py": {
+    "mtime": 1788943920.185018,
+    "ast_hash": "31a720db27e9e3398f56bfe73a3fd3f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\discover_sp_order.py": {
+    "mtime": 1788943712.2999978,
+    "ast_hash": "1e2c82a418494aa4de21fc3eabea5134",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\ds_lookup_api.py": {
+    "mtime": 1788946072.1815329,
+    "ast_hash": "5f98e526b54722e783a472fa93cf08fd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\ds_lookup_test.py": {
+    "mtime": 1788944449.3031833,
+    "ast_hash": "c437b3aaa09ca09cc06d588ebc81cddb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\dump_order_page.py": {
+    "mtime": 1788943712.2999978,
+    "ast_hash": "e9d50617a8995ce1cac273d19dcdd25c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\explore_ds.py": {
+    "mtime": 1788944449.3068452,
+    "ast_hash": "f9a7d5b9dc0e36106a6e9829db26178e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\explore_ds2.py": {
+    "mtime": 1788944449.3068452,
+    "ast_hash": "052d334f20e3efef79f6864f17291d38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\explore_ds_sale_order.py": {
+    "mtime": 1788944449.3105154,
+    "ast_hash": "20578aafac8b56168dfea9fc6d6445c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\extract_sgo_downline.py": {
+    "mtime": 1783151852.4202302,
+    "ast_hash": "2d27612f87b30580a94fcf6b35c9b86c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fast_bulk_push.py": {
+    "mtime": 1789470297.7976985,
+    "ast_hash": "94d2a2790c1ac89f1b5c3dc05e180b55",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fetch_ledger_report.py": {
+    "mtime": 1789123434.9268134,
+    "ast_hash": "0e386c4ed798b51812150f0cebbe1f9c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fetch_live_invoices.py": {
+    "mtime": 1785136269.6568797,
+    "ast_hash": "6735600c162b22a1d4e310b392b17321",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fetch_live_invoices2.py": {
+    "mtime": 1785136306.4894865,
+    "ast_hash": "de111dcace6352400ff1a9528b55833a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fetch_order_data.py": {
+    "mtime": 1785060109.4382365,
+    "ast_hash": "4e717662ecf819e15fd2e8a7e4a06cc5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fetch_wallet.py": {
+    "mtime": 1789123447.2101576,
+    "ast_hash": "e5077cb3854e740bba3e8ec2693ec604",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\find_cancel.py": {
+    "mtime": 1788944449.3141966,
+    "ast_hash": "a898dbbed619ee7a7a6704ee28368a6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\find_formulas_def.py": {
+    "mtime": 1785833923.2230318,
+    "ast_hash": "6f2a5e03a42341aef63b0195e34c4a49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\find_kpis.py": {
+    "mtime": 1784117396.1930666,
+    "ast_hash": "931e8996069d4c33b56488a1ce9437be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\find_snail.py": {
+    "mtime": 1785307704.7323892,
+    "ast_hash": "41a3fd1622661ee48f9707c203004063",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_api.py": {
+    "mtime": 1785307045.332667,
+    "ast_hash": "4aee41245b9dd07dc979647663e6ee6c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_buckets.py": {
+    "mtime": 1783770773.1126277,
+    "ast_hash": "25ecfa1e34e66ec8c3180c0a508dd047",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_encoding2.py": {
+    "mtime": 1783148633.614414,
+    "ast_hash": "9e88cf6186a17fad0dc804af902a03c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_final.py": {
+    "mtime": 1783149781.8884637,
+    "ast_hash": "8bae24d782ca377f8a097e536278499b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_indent.py": {
+    "mtime": 1785306934.8265493,
+    "ast_hash": "2c63efcd7fd41a14f2c7ac5133bf0f8c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_inventory.py": {
+    "mtime": 1783761185.6401112,
+    "ast_hash": "9b193a15225f4a7353f22b8b2dfcdd55",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_inventory_formulas.py": {
+    "mtime": 1783761246.4483707,
+    "ast_hash": "9826df9c9ed1b8752088bdf95e96e5bc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_invoice.py": {
+    "mtime": 1785136414.9389033,
+    "ast_hash": "b8449ab91ad266c5f19b2d75ae76d85f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_invoice2.py": {
+    "mtime": 1785136428.0142293,
+    "ast_hash": "7be7fbf5874163597595e0b409579ac3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_invoice3.py": {
+    "mtime": 1785136487.0364418,
+    "ast_hash": "566bf35e7b3f1b7e93b5e1d0b2c2fbf3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_invoices.py": {
+    "mtime": 1783765527.3795538,
+    "ast_hash": "4e283913485fe691cfb68469df075551",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_invoices_items.py": {
+    "mtime": 1788943712.307331,
+    "ast_hash": "50219798cc1718dbfb5e491d3657f56f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_logo.py": {
+    "mtime": 1783148421.9291043,
+    "ast_hash": "39e2fc65409db461b3c31c57a53221a1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_mizoram_achieved.py": {
+    "mtime": 1783943235.0551102,
+    "ast_hash": "1d6db7c212b235782450578d8cea8be4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_mizoram_page.py": {
+    "mtime": 1783770445.6738236,
+    "ast_hash": "babb2413311e1c21a1a1ba6fc1c2e2ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_mobile_ux.py": {
+    "mtime": 1783144622.2200775,
+    "ast_hash": "d0e3843fc9b9c5c055fe0618a221fd77",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_sidebars.py": {
+    "mtime": 1783770384.9882603,
+    "ast_hash": "099788d18ca03e6a5af8a147035c51cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_sidebars_v2.py": {
+    "mtime": 1783771188.790244,
+    "ast_hash": "349df80f364ed94e7ed7590245ea4626",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_sync.py": {
+    "mtime": 1785306873.561845,
+    "ast_hash": "68d54c5121a091abf2b5a917b3876611",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\fix_typo_dccb.py": {
+    "mtime": 1783774955.5828242,
+    "ast_hash": "39efcf813a0548f6d9c5d1365165fc4f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\format_mizoram_sheet.py": {
+    "mtime": 1783775202.5580244,
+    "ast_hash": "d7c27b266930b3bb9b852f263a0ee701",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\Full_Tree_Crawler.py": {
+    "mtime": 1783152706.4888449,
+    "ast_hash": "7cff1145610c0bcdf894b8fc630eab32",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\get_headers.py": {
+    "mtime": 1783139297.2696543,
+    "ast_hash": "1d825ea55f80432caffcd5a3867a320e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\hack_run.py": {
+    "mtime": 1785138989.3225734,
+    "ast_hash": "0e7485034a077a72a499624c1f486659",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\init_gsheets.py": {
+    "mtime": 1789123455.6968112,
+    "ast_hash": "cdba502aea3b93b8ff6b216d735add88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\init_ledger_table.py": {
+    "mtime": 1785124131.3460813,
+    "ast_hash": "564e7482bbc56106ae78079ab24a6aa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\insert_new_invoices.py": {
+    "mtime": 1783614342.6634612,
+    "ast_hash": "b08fa9a2ab3976b1270b2897bd2dc927",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_07b2e5f8_form.py": {
+    "mtime": 1789469628.0450022,
+    "ast_hash": "5897fbfef048f4ba1a6c52f4ef79237c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_invoice.py": {
+    "mtime": 1788944449.3141966,
+    "ast_hash": "08ff9615f1b7527816c0bb72d534754c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_invoices.py": {
+    "mtime": 1788943712.307331,
+    "ast_hash": "2fb7a9e27a2fc0114d538d2a71ae329c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_invoices2.py": {
+    "mtime": 1788943712.3110037,
+    "ast_hash": "a79afa826dba2696790b97c8a1bb9abc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_portal.py": {
+    "mtime": 1788943712.3110037,
+    "ast_hash": "02c4a45ed53ec1172e972313b2e3eded",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_purchase.py": {
+    "mtime": 1788943712.3110037,
+    "ast_hash": "1cbcc69d3e74d7b35e93000364925206",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_purchase2.py": {
+    "mtime": 1788943712.3110037,
+    "ast_hash": "c6e3aa158c1493105a2675e4fecf143a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inventory_engine.py": {
+    "mtime": 1789983922.7835357,
+    "ast_hash": "627cb5151444855440265b79bf5a7cad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\invoice_api.py": {
+    "mtime": 1790098552.5600615,
+    "ast_hash": "2dfe57608a8abfd208c3df569b725045",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\list_approve_inputs.py": {
+    "mtime": 1789468235.513446,
+    "ast_hash": "488f86d652cbb8b6ec3f685695a7524c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\local_fix_mizoram.py": {
+    "mtime": 1783774746.262461,
+    "ast_hash": "c3faaaef3e9f44e317e8d1db642b061e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\migrate_to_sqlite.py": {
+    "mtime": 1783136365.4191728,
+    "ast_hash": "3ea4d5d27b75683b38433364f49ee38d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\monthly_rollover.py": {
+    "mtime": 1785834822.886827,
+    "ast_hash": "4cc29b55efc88fdb1ee95a4de575a4fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\Parallel_Tree_Crawler.py": {
+    "mtime": 1783153988.8401327,
+    "ast_hash": "3a6d6b23d96b87a20687422ab7dc8f88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html.py": {
+    "mtime": 1783267661.021863,
+    "ast_hash": "629489ad3ac5d0eb85bcebb6665873f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html2.py": {
+    "mtime": 1783267675.66253,
+    "ast_hash": "74375740a2261631d518f4e2ceb8c79f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html3.py": {
+    "mtime": 1783267703.3862462,
+    "ast_hash": "6d3c4e89c78ddb147153d033a163a7a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html4.py": {
+    "mtime": 1783267725.8703456,
+    "ast_hash": "5e086eeb70d3afb8efb2f5b9a1d5fbfb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html5.py": {
+    "mtime": 1783267746.0199718,
+    "ast_hash": "6a8f867e8c87598a717bb692321b2e4b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_html6.py": {
+    "mtime": 1783267757.4467933,
+    "ast_hash": "3e7e97a4ceac59373dcc4be0172e3550",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\patch_mobile.py": {
+    "mtime": 1783268278.1774175,
+    "ast_hash": "2d212612fdea0c04b00d82b3b2a0ab50",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\portal_submit_order.py": {
+    "mtime": 1790097561.9953125,
+    "ast_hash": "ae565a379889613598b802729c6b7657",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\portal_sync.py": {
+    "mtime": 1788944449.3330455,
+    "ast_hash": "7cfad03e148b1616e7a330165597774e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\prep_invoice.py": {
+    "mtime": 1785308391.7134814,
+    "ast_hash": "ad2a1e0f89a97b63ee53f7a4ba65a7d8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\print_headers.py": {
+    "mtime": 1784117531.0806158,
+    "ast_hash": "e5c149fdd898c492a868ddbd12c922cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\print_inv.py": {
+    "mtime": 1785068334.3031788,
+    "ast_hash": "6c745e1a607e71192d2c1565cc1cf64f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\query.py": {
+    "mtime": 1783258868.364505,
+    "ast_hash": "c5ae40b3bb3e8239276f3df851ae367a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\read_grid.py": {
+    "mtime": 1788943712.314696,
+    "ast_hash": "d94ba71c9e680643cbdccdd91e4aa9a6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\read_pdf.py": {
+    "mtime": 1784115207.991151,
+    "ast_hash": "8279cb265af39cf208cfa8dc066fa168",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\restock_pdf.py": {
+    "mtime": 1784111909.9743173,
+    "ast_hash": "9dfdc06999d821d66bc7940928f0fdc8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\restore_gsheets.py": {
+    "mtime": 1789123467.5326972,
+    "ast_hash": "0fc5922ee87496802b59220e1e3bac39",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\resubmit_68C626F7.py": {
+    "mtime": 1788942231.029483,
+    "ast_hash": "5cc7d4dcfcb481aa6d79015360e6d5be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\resync_inventory.py": {
+    "mtime": 1783615115.9725785,
+    "ast_hash": "68faaef3c01e27d408f7995056338e99",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\robust_sync.py": {
+    "mtime": 1785225554.3113797,
+    "ast_hash": "ab42762340eeb6e94318ff6b739bcb00",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\safe_fix.py": {
+    "mtime": 1783149396.1767135,
+    "ast_hash": "7ec8174fc3088b7db198f70ea7963ed4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sanitize.py": {
+    "mtime": 1783149806.912279,
+    "ast_hash": "7377c35a12bef67ce40db2c0b388a2b9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scan_all_pages_for_order.py": {
+    "mtime": 1789467374.752393,
+    "ast_hash": "1817821f22f006409ed3f2d5c247d850",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\schema.sql": {
+    "mtime": 1782817547.2679641,
+    "ast_hash": "4763f39591445130a1912cc7fb86c8c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_all_products.py": {
+    "mtime": 1788943712.314696,
+    "ast_hash": "0b3c7ff9eed21ebbaef367c127fbf2a8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_direct.py": {
+    "mtime": 1783151657.3152642,
+    "ast_hash": "025b1d367e5d7eb6e27f5173e1065536",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_downline.py": {
+    "mtime": 1783151572.0770571,
+    "ast_hash": "6ef883623351950d3834dbe88bca901d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_fast_products.py": {
+    "mtime": 1788943712.314696,
+    "ast_hash": "3d50754492b749b99cae45d051ce5336",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_full_downline.py": {
+    "mtime": 1783151768.8399322,
+    "ast_hash": "ddaba9bb2b6932f8ded866ba818c9246",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_invoices.py": {
+    "mtime": 1788944449.336717,
+    "ast_hash": "1f345e343d66d4ff4023e6995295bb2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_printing.py": {
+    "mtime": 1783151704.6196582,
+    "ast_hash": "a5d08b697a45a7477a626439a4a8fb53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_purchase_orders.py": {
+    "mtime": 1788944449.3403678,
+    "ast_hash": "eaa42ae89aae6bae983fc048cb7b9905",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_sale_order_html.py": {
+    "mtime": 1788944449.3403678,
+    "ast_hash": "c50491934ee754919befecf03a77e23c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_test.py": {
+    "mtime": 1783151226.8112514,
+    "ast_hash": "8a917ff6ce0ec0eca705ed4d2fb4eddc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_tree.py": {
+    "mtime": 1783151319.2480464,
+    "ast_hash": "972714a3d58e14b0f66840f578590d7f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scrape_tree_js.py": {
+    "mtime": 1783151392.291277,
+    "ast_hash": "f775cd8f23a42d1845f8708f22b9c086",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_check_db_sp.py": {
+    "mtime": 1784285698.4420197,
+    "ast_hash": "8176bebde641c5c7a75b42b5d3a5682c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_check_sp.py": {
+    "mtime": 1784285652.1161072,
+    "ast_hash": "cf408b9eaa1144b5f200aeeae6f44d8f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_find_all_mismatches.py": {
+    "mtime": 1784285777.0743818,
+    "ast_hash": "a000537d51520918f01bf06d708c7477",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_fix_mismatches.py": {
+    "mtime": 1784285804.6735313,
+    "ast_hash": "700c860a7cae547ead17624f8bdaca23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_process_invoice.py": {
+    "mtime": 1784286352.3588681,
+    "ast_hash": "604623b5dcb6f5dbba17ff6664332d96",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch_scan_mismatches.py": {
+    "mtime": 1784285730.7273889,
+    "ast_hash": "d1e0420f9e2844665418ce640e11975c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\search_approve_repurchase.py": {
+    "mtime": 1789468064.9259667,
+    "ast_hash": "c39e2b7c0c36d93cf4f92d95ccfb71c0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\SGO_Tree_Crawler.py": {
+    "mtime": 1783152376.4282925,
+    "ast_hash": "81f34f58c1435a75af01d27f88166f68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_295_perfect.py": {
+    "mtime": 1789470888.158823,
+    "ast_hash": "ecf0039e0ba1fc882737abcfa0758df8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_301_perfect.py": {
+    "mtime": 1789469694.106433,
+    "ast_hash": "213a94b2a0127532d9f4e3281a6e61a7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_310_fixed.py": {
+    "mtime": 1789469051.7441251,
+    "ast_hash": "6b00a20fae5e326eea644213e5639844",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_inv_310.py": {
+    "mtime": 1789468854.4665983,
+    "ast_hash": "80afab1e9e998894c08bcce93a1b2059",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_render_invoice.py": {
+    "mtime": 1789461303.1571743,
+    "ast_hash": "c023bfe3d7c525c7d1704f6b3ed8b643",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_stock_order.py": {
+    "mtime": 1788944449.3440275,
+    "ast_hash": "a86b3363b3db02da34d36b92c1a42e75",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_stock_order_hack.py": {
+    "mtime": 1788943712.3226178,
+    "ast_hash": "b66c6be13c53f8e1a314f59a6450fc39",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_and_push_latest.py": {
+    "mtime": 1789463064.2831638,
+    "ast_hash": "6869e2e2d62d7ccea6f8b2ec94b1bbad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_full_inventory.py": {
+    "mtime": 1785222241.2207382,
+    "ast_hash": "0735d17ece9c20eb036f9ce025db4dbf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_mizoram.py": {
+    "mtime": 1789716324.0623643,
+    "ast_hash": "d4fac90144069863805c48010af68167",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_sales_to_inventory.py": {
+    "mtime": 1785306873.6661592,
+    "ast_hash": "b102f9204d248a6d0c16b8724cf4f00f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_to_excel.py": {
+    "mtime": 1783137149.4678369,
+    "ast_hash": "941e4abda28445fcc08578e7f395632c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_add_item.py": {
+    "mtime": 1788944449.347695,
+    "ast_hash": "8d2d16c36a065ccd1e62207797208e19",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_detail.py": {
+    "mtime": 1788943712.3226178,
+    "ast_hash": "040a7a475cecc8e7358f41dab20cd9bc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_dialog_scrape.py": {
+    "mtime": 1788943712.3263085,
+    "ast_hash": "1858a3b45db6070242b0c9d4a1d444a3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_fast_scrape.py": {
+    "mtime": 1783152114.3090496,
+    "ast_hash": "aba1d9d403aa6e61682f7e33f82e2253",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_fill_mobile.py": {
+    "mtime": 1788944449.347695,
+    "ast_hash": "bed21d3f25e743220a51e556606371ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_itemlist.py": {
+    "mtime": 1788944449.351359,
+    "ast_hash": "5278f0b205815f3225bb1ef6c619bfd3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_js.js": {
+    "mtime": 1785245740.952966,
+    "ast_hash": "0ef614f9b01cdcda8137062f7c68158a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_kpi.py": {
+    "mtime": 1783615058.6178875,
+    "ast_hash": "c2a05f5e8d25261d87bb63cb3f4f2a08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_match.py": {
+    "mtime": 1785307239.3806353,
+    "ast_hash": "fda570ffa5bbffb07a1900a17df04ce4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_nav.py": {
+    "mtime": 1788944449.35501,
+    "ast_hash": "f28414b69326586c2970c9346bbb0a23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_network.py": {
+    "mtime": 1788944449.35501,
+    "ast_hash": "e6d658faf2fe54b3cc60bd044c2b8d30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_no_chkaddr.py": {
+    "mtime": 1788944449.3592112,
+    "ast_hash": "b2acc111125df872989e3120400de2fa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_post.py": {
+    "mtime": 1788944449.3592112,
+    "ast_hash": "7d43a65c3eb5bc8327802afbd0f6e019",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_post2.py": {
+    "mtime": 1788944449.3628755,
+    "ast_hash": "b392f709794916d06e62e6539879505d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_pw.py": {
+    "mtime": 1783606156.177518,
+    "ast_hash": "b7cfd6731e7eb42ebb91cd741e35d65e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_red_html.py": {
+    "mtime": 1788944449.3665264,
+    "ast_hash": "f5cdedd032176d637822640bd6d68e21",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_red_id.py": {
+    "mtime": 1788944449.3665264,
+    "ast_hash": "31472bdf4d1a3b07e47dd6a361760420",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_requests.py": {
+    "mtime": 1788944449.3706975,
+    "ast_hash": "1fda87b3b6cccd8d2363455d97e55cb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_sao_approve.py": {
+    "mtime": 1783262256.0494442,
+    "ast_hash": "4ca8dd010cf731101e5cad751306efd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_scrape.py": {
+    "mtime": 1788943712.3373766,
+    "ast_hash": "93b0e9466ab5e2209737a6dbc3a14a9d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_screenshot.py": {
+    "mtime": 1788944449.3706975,
+    "ast_hash": "6159cd6187d9a66167d48e66059df49f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_submit.py": {
+    "mtime": 1783260048.3845885,
+    "ast_hash": "db9b9676dc8753539d0be58bf04eaae3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_submit_07b2e5f8.py": {
+    "mtime": 1789466415.3075867,
+    "ast_hash": "87f53755afd2eff383dbe457fb2314bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_submit_305.py": {
+    "mtime": 1789470125.4686222,
+    "ast_hash": "017ddb98430a2b142bc15b641de68485",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_submit_real.py": {
+    "mtime": 1783261647.1716602,
+    "ast_hash": "771b6678bc9968dee37f0e3125c570c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_submit_real2.py": {
+    "mtime": 1783262124.6609054,
+    "ast_hash": "a06e6ff6fe677e7f2803fd486e2d924a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_sync.py": {
+    "mtime": 1785225245.7754762,
+    "ast_hash": "d65dd8054bb2dcc965aba44280fdec66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_sync_debug.py": {
+    "mtime": 1785307270.5130646,
+    "ast_hash": "2532766bc3c21308617ad48dd7827fea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\tmp.py": {
+    "mtime": 1785304991.4446845,
+    "ast_hash": "929d6f55ccb40d05531afe17c8697752",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\trigger_sync.py": {
+    "mtime": 1785069015.0247316,
+    "ast_hash": "4fe6db8a6111e8d4f2793780bec91c0e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_app_route.py": {
+    "mtime": 1785068977.2542644,
+    "ast_hash": "c04b1554db20fb903ec582bf117600b7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_dashboard.py": {
+    "mtime": 1785126420.2360537,
+    "ast_hash": "cd71267ca5ae9530cd99b1f25be373f6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_mizoram.py": {
+    "mtime": 1783771534.7621114,
+    "ast_hash": "c5341b1866853359bbd9bd58c6ca8367",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_nav.py": {
+    "mtime": 1785060442.4758708,
+    "ast_hash": "23a0bdb9b17a50213463887d74969248",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_robust.py": {
+    "mtime": 1785068997.5147593,
+    "ast_hash": "d435591c3d20ccafe5f50e16baf30fd8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_sp.py": {
+    "mtime": 1783271207.6592321,
+    "ast_hash": "b99e6a251aafb3018906ba39b33bf341",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_all_sources_for_205.py": {
+    "mtime": 1787050800.602908,
+    "ast_hash": "66919704f0cbef831cdf005a1a660bbb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_lime_bar.py": {
+    "mtime": 1787050784.981428,
+    "ast_hash": "b0e171f9ae6014379c41a7799f0c6c58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_orders_and_inv.py": {
+    "mtime": 1787050609.3802354,
+    "ast_hash": "b45eebb6a02db6b83bc31c46f84efc34",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_orders_detail.py": {
+    "mtime": 1787050823.0990863,
+    "ast_hash": "2b406f2a03d8b715a13334d976fdfa06",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_portal_invoices.py": {
+    "mtime": 1788949085.7901485,
+    "ast_hash": "23d4135a276471dafbedbc46a8243370",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_scraped_prods.py": {
+    "mtime": 1787050813.5606155,
+    "ast_hash": "3ce82130954f4293d5a540d635c2a8fd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\compare_portal_invoices.py": {
+    "mtime": 1788949135.2589786,
+    "ast_hash": "278571432b345cb86f3607b72e9ffd35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\dedup_and_sync.py": {
+    "mtime": 1787051058.4486985,
+    "ast_hash": "8b67baec77da7c44030c57e07ca66a9a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\fix_205_final.py": {
+    "mtime": 1787051403.5260358,
+    "ast_hash": "533c6682f54643a8f1ec6770481a05ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\fix_and_sync_205.py": {
+    "mtime": 1787050988.604669,
+    "ast_hash": "516fbcac8beadce4c3ada1b995ad401d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\fix_totals.py": {
+    "mtime": 1787051686.5015268,
+    "ast_hash": "6f5c9d5afda8503396b3c06c6779534e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\insert_205_bulletproof.py": {
+    "mtime": 1787051474.2508018,
+    "ast_hash": "f9b21c90030f20731a1fe9ea48422abc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\insert_gsheet_205.py": {
+    "mtime": 1787051293.2969594,
+    "ast_hash": "2228207891644364e687f9cbae3f9234",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\match_pdf_inventory.py": {
+    "mtime": 1787050760.9259021,
+    "ast_hash": "a238cacaa66017f6be10babd1e34c0ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\permanent_insert_205.py": {
+    "mtime": 1787051220.3827443,
+    "ast_hash": "620125e62f3d6cd6257dd4e631a2cdbb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\portal_auth_state.json": {
+    "mtime": 1788945998.4360058,
+    "ast_hash": "4e336884568f3f1a9c6c0501a19b7df8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\test_fast_lookup.py": {
+    "mtime": 1788945824.070135,
+    "ast_hash": "fa59a98b80b375d9f392f737bf6daec8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\test_optimized_api.py": {
+    "mtime": 1788946021.4979525,
+    "ast_hash": "5bc6f7b38549d44328e05c1af77d02f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\test_session_reuse.py": {
+    "mtime": 1788945984.1188066,
+    "ast_hash": "03f3ac375df696b4fa918eeedb216353",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\update_stock_from_pdf.py": {
+    "mtime": 1787050888.4357157,
+    "ast_hash": "b38b46563760a31c49604ca9e33245be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\verify_stock_update.py": {
+    "mtime": 1787050933.2862005,
+    "ast_hash": "325652d1dc45b6b872c6b8a8260abce1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\static\\js\\inventory.js": {
+    "mtime": 1782817560.3551204,
+    "ast_hash": "86adc733e95f6ca55a4ff5163a1e3c5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\static\\js\\invoice.js": {
+    "mtime": 1782817570.8654318,
+    "ast_hash": "ba5cac07926c2e771fed90f55e16b9d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\tests\\e2e.py": {
+    "mtime": 1782817570.328421,
+    "ast_hash": "9361e48c0a30ddb56103b90c4bf3566e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\ARCHITECTURE.md": {
+    "mtime": 1787303165.671212,
+    "ast_hash": "694f92758561f705db63097de4f7039a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\PORTAL_SYNC.md": {
+    "mtime": 1783077880.421267,
+    "ast_hash": "ccfd35b48e2901621e3995a924a8ccb9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\README.md": {
+    "mtime": 1789721188.0913374,
+    "ast_hash": "2fb7da1bb14a0a18c5e28438948fc576",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\render.yaml": {
+    "mtime": 1785138309.3092675,
+    "ast_hash": "86aaaf73b780860fb9e353d9ebd6b2b9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\requirements.txt": {
+    "mtime": 1788944449.3330455,
+    "ast_hash": "746234d26a22929ebbffdbc1b0b16bbc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\dashboard.html": {
+    "mtime": 1789126930.7931175,
+    "ast_hash": "1d0945b074fc94db424f4e0ac9ed7c01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\disease_guide.html": {
+    "mtime": 1787308294.2837477,
+    "ast_hash": "cf0b0af66540ac33fdf2b94c30678f1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\index.html": {
+    "mtime": 1785125943.0092003,
+    "ast_hash": "2220a4d61e7d3875cc70b9c0e76a7808",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\inventory.html": {
+    "mtime": 1790007313.7270324,
+    "ast_hash": "065a2a547f269eff624d189086152b6a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\inventory_master.html": {
+    "mtime": 1789117373.762619,
+    "ast_hash": "610a0097a3e37a35a617bac21749181d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\invoice.html": {
+    "mtime": 1790095479.2774942,
+    "ast_hash": "daba8d38aa9ed1b9a0bb92509948c1cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\invoice_history.html": {
+    "mtime": 1790098541.327163,
+    "ast_hash": "7d442ccc8cca741d4aec1ec172663f60",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\ledger_report.html": {
+    "mtime": 1785761094.091967,
+    "ast_hash": "f54973d50d18979744d103203caaf34b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\mizoram_bronze.html": {
+    "mtime": 1785761639.333804,
+    "ast_hash": "ade0ecd14b3f48b4564289e56c8cc154",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\portal_sync.html": {
+    "mtime": 1785761639.333804,
+    "ast_hash": "4a51c8b6100648c006925128c1b8ebde",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\purchase_history.html": {
+    "mtime": 1790418445.2929015,
+    "ast_hash": "b351882ecb6806c38310bbca7f148aa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\templates\\stock_point_order.html": {
+    "mtime": 1785761094.0829897,
+    "ast_hash": "6a5616f6a53289320cf2414d507c0304",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_250_perfect.py": {
+    "mtime": 1789979124.8883123,
+    "ast_hash": "c2e905b7f40089fec51fa71e9beb3304",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\apply_separated_batches.py": {
+    "mtime": 1789803692.9053614,
+    "ast_hash": "60c06b5e62b434ceb34eaf6d7a88ff98",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\calculate_closing_batches.py": {
+    "mtime": 1789803642.5153925,
+    "ast_hash": "d98c9265b868c76dc67a3b2db6bb8b4f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_overlap.py": {
+    "mtime": 1789801397.592672,
+    "ast_hash": "4fdba4113862293f3ecc419ae15b2b38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_sao_dates.py": {
+    "mtime": 1789803368.7489076,
+    "ast_hash": "38edb82709a40fe35758ef10b3aad188",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\compare_detail.py": {
+    "mtime": 1789801461.5992608,
+    "ast_hash": "d8875591b5a6845dc7fa98d7c87c781b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\extracted_portal_invoices.json": {
+    "mtime": 1789801372.005887,
+    "ast_hash": "657b69fac2113869efd1ba0e6b2b7000",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\extract_table.py": {
+    "mtime": 1789801367.5917225,
+    "ast_hash": "319e5b1956954627afc1f781eeb2b2e3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\inspect_mizo_sheet.py": {
+    "mtime": 1789801380.7640836,
+    "ast_hash": "28aa9b6b0feac3921c691d4f958ffafd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\kimi_interact.py": {
+    "mtime": 1789801333.6027565,
+    "ast_hash": "1265cb78739fb0256e0362348955f2d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\portal_current_dropdown.json": {
+    "mtime": 1789979204.5684347,
+    "ast_hash": "69e61b6b14fb430e527328d3d63fe694",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\prepare_rows.py": {
+    "mtime": 1789801543.6253965,
+    "ast_hash": "9b86017dd917719f81fd73916523f295",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\print_extracted.py": {
+    "mtime": 1789801434.3529496,
+    "ast_hash": "9a5e0d3d85c1a2ad1efed2a5b6b08e65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\simulate_separated.py": {
+    "mtime": 1789803677.6377692,
+    "ast_hash": "1b6641cec75450c34dccd5f92b18179e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\submit_dates.py": {
+    "mtime": 1789801345.1682384,
+    "ast_hash": "e0e4f5a07daa57343fea23e72e2820a1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\test_escape.py": {
+    "mtime": 1789801581.2579682,
+    "ast_hash": "975f65ca585feec54553f94939d19ddf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\update_billing_dates.py": {
+    "mtime": 1789803381.95129,
+    "ast_hash": "6c5533556e2a92da63d22fc0a2d78a69",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\update_mizo_sheet.py": {
+    "mtime": 1789801607.4213946,
+    "ast_hash": "4e86dea0bec8c31cce92aeb9d7045a56",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_244_perfect.py": {
+    "mtime": 1789980181.0967703,
+    "ast_hash": "21b8312f992d4d366f7ee08945475f72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_285_and_276.py": {
+    "mtime": 1789980587.9587295,
+    "ast_hash": "10f2520ffdc87f81a077b70922700104",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_285_perfect.py": {
+    "mtime": 1789980725.1923468,
+    "ast_hash": "9c2f554d2d17da32748035ea5bae52bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_276_final.py": {
+    "mtime": 1789981345.7811415,
+    "ast_hash": "d54543a21244e1b2c01fd89d637fe413",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_276_perfect.py": {
+    "mtime": 1789981271.9313667,
+    "ast_hash": "12142fe5f6b07fd0922154a7172d1e24",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_286_perfect.py": {
+    "mtime": 1789982890.6848428,
+    "ast_hash": "8ed382df5f16c4c4b2cbe3c2a4841ef4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\do_restock.py": {
+    "mtime": 1789984044.5567734,
+    "ast_hash": "535ca99f7859e52e6f1661e95f02f6da",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\guw_268_products.json": {
+    "mtime": 1789983530.4818249,
+    "ast_hash": "e8eb5ae95f34387072b13897df2d645c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\poll_deploy.py": {
+    "mtime": 1789984228.2359118,
+    "ast_hash": "8dfa2f60bd8dbb6b0f6d26298e8da7e0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\analyze_kidgdoc.py": {
+    "mtime": 1790008437.254879,
+    "ast_hash": "6eb99709d2077e61edaf6077856a74f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\analyze_kidgdoc2.py": {
+    "mtime": 1790008591.831123,
+    "ast_hash": "275a69614bd08dc9926d837b73db0c7f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\check_all_dbs.py": {
+    "mtime": 1790008647.0962157,
+    "ast_hash": "6158bf810116470fe38031da51727741",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\inspect_headers.py": {
+    "mtime": 1790008701.1576881,
+    "ast_hash": "262d211d8371b6e0325dfef62bffeb32",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\scratch\\simulate_unticked.py": {
+    "mtime": 1790008785.2772253,
+    "ast_hash": "5db97e3611921d69c078ac1548267938",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\apply_bill_268.py": {
+    "mtime": 1790417358.1109831,
+    "ast_hash": "50ee0ac144a93b997b446ee2b0c2b99b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\build_sheets.py": {
+    "mtime": 1790143714.8570564,
+    "ast_hash": "8e0fddc18b9e2db526a80a6773bc28a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\check_recent_sales.py": {
+    "mtime": 1790094279.9894266,
+    "ast_hash": "8df309e5d15059a197f60fd4a9dc7c99",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\extract_full_structure.py": {
+    "mtime": 1790143543.5338361,
+    "ast_hash": "953d66c2df5b0731ee6f1a635b8a64f3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inspect_324.py": {
+    "mtime": 1790094088.7142727,
+    "ast_hash": "1d1f868891ee54a903ffa315cbc775cf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\inv_324.json": {
+    "mtime": 1790094095.2144878,
+    "ast_hash": "eb937559b0b60aa06154da54f00b565f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\parse_data.py": {
+    "mtime": 1790143388.4043398,
+    "ast_hash": "37f8f686b1827141042bae1e3c98ff9f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\reactivate_327.py": {
+    "mtime": 1790095916.9613628,
+    "ast_hash": "1025f6c5689cba8957aee48af600df01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\submit_324_perfect.py": {
+    "mtime": 1790094332.4154701,
+    "ast_hash": "eacb49f58c177b2ee8c947eedb85203e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\test_probe_324.py": {
+    "mtime": 1790094201.8808658,
+    "ast_hash": "fa51986a47c5de78036c12992edb785e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\update_leader_divider_style.py": {
+    "mtime": 1790147627.9117494,
+    "ast_hash": "1b573d3449c7527cae6d09c3d7022e31",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Downloads\\ledger_web\\sync_purchase_bill.py": {
+    "mtime": 1790418335.251277,
+    "ast_hash": "9ec359e29f5ed950e8d6dc6d81685f27",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\add_fix_buckets_btn.py": {
+    "mtime": 1790507730.2275279,
+    "ast_hash": "bc2f75ad926e6066844a18d28fc3142b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\add_mobile_css.py": {
+    "mtime": 1790507730.2275279,
+    "ast_hash": "76c08e88cf42aa7301e0c4bfd9ddadcc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\add_new_product.py": {
+    "mtime": 1790507730.2275279,
+    "ast_hash": "c64353471a094b5b117560dfae6e9809",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\add_product.py": {
+    "mtime": 1790507730.2275279,
+    "ast_hash": "ea14ad9e99de1385ee8ad85a6d757a96",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\add_sync_btn.py": {
+    "mtime": 1790507730.2275279,
+    "ast_hash": "da3d34a492b3ce7521ad05c8507c4585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\app.py": {
+    "mtime": 1794999770.0062153,
+    "ast_hash": "a14cc2ce05ed6ab1ece54195daea2f30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\apply_bill_268.py": {
+    "mtime": 1790507730.232203,
+    "ast_hash": "084123d7b2f86800741e06d92b8554f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\backfill_sp.py": {
+    "mtime": 1790507730.236967,
+    "ast_hash": "942534930d4631cd27a8fd4f32bf461f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_25.py": {
+    "mtime": 1790507730.236967,
+    "ast_hash": "238aa81ee4974e55f59df438f56e2e0f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_all_lists.py": {
+    "mtime": 1790507730.236967,
+    "ast_hash": "57d6e294c1b110e80d9a58c3256169fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_all_lists_exhaustive.py": {
+    "mtime": 1790507730.236967,
+    "ast_hash": "c74a1daf3bfef8ad685638d257ddc451",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_all_pages.py": {
+    "mtime": 1790507730.236967,
+    "ast_hash": "41ce27e64615641a451ead37dd3ec935",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_api.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "c4a68bc85bb89861a35dc1574bf87889",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_approve.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "873fa838ef9143ff47527acf301c9066",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_approve_list.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "b43f811b1c7f8d30467e38a6663f863f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_approve_page.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "28495650acc68aa39efd432a5ebf637e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_approve_sale.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "f021b9e151fc25f213a326cc54d4eaea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_bathveda.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "2494ae1f16eff31958309dc922852927",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_c5106f62.py": {
+    "mtime": 1790507730.2422404,
+    "ast_hash": "b1a0030b1185e2a49bb38bcab9eb895d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_db.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "20bb54dc33966b276a0ae032ab8bdb71",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_db2.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "7f98de48b4f02070a68df9b39b1b46bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_db_integrity.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "4548bc0b3663e687e2e8789399dcef34",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_force2.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "12bfa24b744b455aad22eca4e1a36585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_force_sao.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "a1aa0ff7ddc4beb00f578cc496bb5e14",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_force_sgo.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "e7f619527802863d88ac2b6ced612187",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_fsales.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "23f60398e70de5cfc201dbe66b675cae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_h.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "0ca64a4a2ab7745aa2c2b6342e9cbfd4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_headers.py": {
+    "mtime": 1790507730.2469566,
+    "ast_hash": "89d384e8dd942e22f87f78e72e17ecb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "cee9a0c504cd1f96add10d277b926251",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv2.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "19bbfaaf7960b123e84676818a0d319f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv3.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "1cc2f371db61ce044bbd47d1aceaffba",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv4.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "9f48d8090af0133cf3c641c92cb59123",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv5.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "e40171d616d6ae8610fd433714674fc6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv6.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "71aedf34876eb23bfd46744a4d2050cd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv7.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "19e41237005368dc41900817df5bfc1c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_invoices.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "5fc7606409d3cf40f172226d0cc59885",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_invoices_amount.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "9e184a25227622197a05332295b4ce6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_invoices_schema.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "00f478ad39a27a224a29293f9f8834de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv_70_date.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "56814e7594f66d7436fab1c296a7151e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv_amount.py": {
+    "mtime": 1790507730.2516463,
+    "ast_hash": "4cac676baef3a2a72d35bd3f23167550",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_inv_dates.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "8c386868dbffa7d452da533ece2cafa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_items.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "1bb1cff67f262093f254dbd86dcfd211",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_lipstick.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "c7910fad29b077b477d8270cc42ea3d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_map.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "80ab47d797c82690aec8b30993902c1d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_menus.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "f2a8d7807eb0ca3efe030f3f43025f57",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_menus2.py": {
+    "mtime": 1790507730.2563407,
+    "ast_hash": "83ed51f26d4b8a5a9617850b7c9c2b53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_not_kyc.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "577f865b93f486a27628d436af32adb4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_pdf_halen.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "3e24684daa2ea01797905ae8acac4492",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_pending.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "3578edf01fdea77306d9fd9fe9670ab2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_po.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "47f06e3bebdce5d09763e4fa2ef612d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_portal.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "4df859c0054203d21f79750a7d9d3bd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_price.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "b69632fee974516f94d7df97b7a67260",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_prices.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "2c41d2655154bd91283c272bf86c6f1f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_radios.py": {
+    "mtime": 1790507730.2610047,
+    "ast_hash": "3c000cf706d00e6a5cc966d519fbf88e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_recent_invoices.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "c655d01a917806fe4a1ef17abaf395e1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_rem_val.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "8fae174a6fbf03d846d56520e35fc50c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_row.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "c737dd1f35d64b2aac36e4e734753097",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_save_behavior.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "47c654c6c0a699ca255f84c188500209",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_save_button.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "d7c17a406a13762efbc5999799562dbb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_save_error.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "393580b6680ae4700bace25bfe76b68d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_save_screenshot.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "c9d3d99773e34dc8c3e144152ff027aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_sold_halen.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "289464749342fc7cac9a3a39cdee5bf9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_status_filter.py": {
+    "mtime": 1790507730.265663,
+    "ast_hash": "279d60085fd2ea83909ea59276fed6b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_sums.py": {
+    "mtime": 1790507730.270346,
+    "ast_hash": "8bc9c6ef9021822f7eeb9fbf1fec70b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_total_sold_halen.py": {
+    "mtime": 1790507730.270346,
+    "ast_hash": "0d481615d52b5669716bbb83f7f54cd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_values.py": {
+    "mtime": 1790507730.270346,
+    "ast_hash": "5ea42c3acfa6d8fcec58655dfedda74e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\check_weeks.py": {
+    "mtime": 1790507730.270346,
+    "ast_hash": "a03506e27bb75e33803b6f68f557a273",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\ds_lookup_api.py": {
+    "mtime": 1790507730.3079727,
+    "ast_hash": "59212661947fca6c01c046e5ef63bce8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\ds_lookup_test.py": {
+    "mtime": 1790507730.3079727,
+    "ast_hash": "c437b3aaa09ca09cc06d588ebc81cddb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\explore_ds.py": {
+    "mtime": 1790507730.331654,
+    "ast_hash": "f9a7d5b9dc0e36106a6e9829db26178e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\explore_ds2.py": {
+    "mtime": 1790507730.331654,
+    "ast_hash": "052d334f20e3efef79f6864f17291d38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\explore_ds_sale_order.py": {
+    "mtime": 1790507730.331654,
+    "ast_hash": "20578aafac8b56168dfea9fc6d6445c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\extract_sgo_downline.py": {
+    "mtime": 1790507730.331654,
+    "ast_hash": "0c93cd672e4e16f63622f7f72c48c9d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fast_bulk_push.py": {
+    "mtime": 1790703086.9822626,
+    "ast_hash": "015feff4a17ceb365405cc2be2c599e2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fetch_ledger_report.py": {
+    "mtime": 1791776173.092708,
+    "ast_hash": "5bc18b73620a79208b13df6b9b24af9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fetch_order_data.py": {
+    "mtime": 1790507730.331654,
+    "ast_hash": "43076820f6fd76c3a48d1dd93a3ceb35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fetch_wallet.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "b2f4f4d73f1ca55f802b17b70f504957",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\find_cancel.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "a898dbbed619ee7a7a6704ee28368a6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\find_kpis.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "c32508322d59adc56eaebd6e5fc37f42",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_buckets.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "f8f3654f7daef786f64fce18d870a7de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_encoding2.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "bb235aac43d819c6540559aef8f6e107",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_final.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "4ad9376adc88db961a9aa2c8ad5731eb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_inventory.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "63084e6bc70b1b0e1489555c29d39f69",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_inventory_formulas.py": {
+    "mtime": 1790507730.3363564,
+    "ast_hash": "8419f2e3dfbd2d5c1b12feb5535f0831",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_invoice.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "96801362a9a3f04fc9139c1b30f749f6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_invoices.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "3f691e19cde105e0b95e68cc1a103e65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_logo.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "553645ec66da7a6dbdbd9c9600645eb9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_mizoram_achieved.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "fc5fc4ffdecf1a105749495a95b2e3f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_mizoram_page.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "7b413dde3d0d34b63ec344376c978252",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_mobile_ux.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "614a6f1521322d749ff38334dbbba8d9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_sidebars.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "b515e695d0032bb0d2237aecef25e495",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_sidebars_v2.py": {
+    "mtime": 1790507730.341119,
+    "ast_hash": "f67d1a1c6701ddc2fe9bdd7813b3ec60",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\fix_typo_dccb.py": {
+    "mtime": 1790507730.3458326,
+    "ast_hash": "228be310d64b1d9f245ef42c919e25e6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\format_mizoram_sheet.py": {
+    "mtime": 1790507730.3458326,
+    "ast_hash": "52f882a91fc9178b5756efbd62e3b189",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\Full_Tree_Crawler.py": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "8a2919520867d9fb50ab8622edb10006",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\get_headers.py": {
+    "mtime": 1790507730.3458326,
+    "ast_hash": "4d8c432b3809af4a5e95fcd45826e052",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\init_gsheets.py": {
+    "mtime": 1790507730.5499322,
+    "ast_hash": "54b448dd032a892fa9ff8be4643a0ee7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\init_ledger_table.py": {
+    "mtime": 1790507730.5499322,
+    "ast_hash": "6515bd17f954bfa434c0eb8fa40c02cd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\insert_new_invoices.py": {
+    "mtime": 1790507730.5499322,
+    "ast_hash": "76b15d1b6052654fa22cde4b7f036216",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\inspect_invoice.py": {
+    "mtime": 1790507730.5499322,
+    "ast_hash": "08ff9615f1b7527816c0bb72d534754c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\inventory_engine.py": {
+    "mtime": 1790507730.5592873,
+    "ast_hash": "12498703c7ee52ba5fd30b7af826e5f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\invoice_api.py": {
+    "mtime": 1790703296.149105,
+    "ast_hash": "41b8d105a4ce3e6573c586e04d36d197",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\local_fix_mizoram.py": {
+    "mtime": 1790507730.598255,
+    "ast_hash": "808f68a709a59e96a3496c9d256756ca",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\migrate_to_sqlite.py": {
+    "mtime": 1790507730.602949,
+    "ast_hash": "ec8ccfe0185a7cd36b716392e289529a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\monthly_rollover.py": {
+    "mtime": 1790507730.602949,
+    "ast_hash": "8fee60d7eaefec17bdb335793049ad29",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\Parallel_Tree_Crawler.py": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "0b62339a86f38e620b7fc4e32d3e11a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html.py": {
+    "mtime": 1790507730.6081474,
+    "ast_hash": "066690d09456b9200798e80a67a51c9d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html2.py": {
+    "mtime": 1790507730.6081474,
+    "ast_hash": "0dee9b399abfcc51ab026067aa57d5df",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html3.py": {
+    "mtime": 1790507730.6081474,
+    "ast_hash": "cb61496cc4be2258ae8e43bba066b63c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html4.py": {
+    "mtime": 1790507730.612832,
+    "ast_hash": "dd4192543afc10a171d1a6c001be8cbd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html5.py": {
+    "mtime": 1790507730.612832,
+    "ast_hash": "40d0c7d4ebe4c32533f2101685ab9d3e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\parse_html6.py": {
+    "mtime": 1790507730.612832,
+    "ast_hash": "9f195f80b209c0277377161af1153f84",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\patch_mobile.py": {
+    "mtime": 1790507730.612832,
+    "ast_hash": "0900bfe63e20b35027cb758bf0d5f369",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\portal_submit_order.py": {
+    "mtime": 1794999770.0442765,
+    "ast_hash": "3936a6880ecbcc2783f971a3c14a9b7c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\portal_sync.py": {
+    "mtime": 1790507730.6273952,
+    "ast_hash": "7cfad03e148b1616e7a330165597774e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\query.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "ee32831414e766b3644a9cdfe02041ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\read_pdf.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "7c6d72255dcbf57fef98fcb04301dcc3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\restock_pdf.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "70fcc356107e79fa79a5150830cb47d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\restore_gsheets.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "1edf2a49ad03e1e074f1dc34f372eeda",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\resync_inventory.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "82ea68549923f8ddf649f779277576f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\robust_sync.py": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "ab42762340eeb6e94318ff6b739bcb00",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\safe_fix.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "5ba28c9390a4086ea38d2500c3258706",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sanitize.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "08b6c85630e645392fd1d55a296eee08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\schema.sql": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "5c54fcdf0141ee3927b22dcb6af9a1c7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_direct.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "91d9efd64b72b57da4ee6375fa32e86e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_downline.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "fb17ce33b72174d1a27e0234bf9e53de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_full_downline.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "105eb0f46ab682f37352f2c3bbe70a5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_invoices.py": {
+    "mtime": 1790507730.6420352,
+    "ast_hash": "1f345e343d66d4ff4023e6995295bb2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_printing.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "a2e9e81eb0193bc3ea43ce37545bcda4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_purchase_orders.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "eaa42ae89aae6bae983fc048cb7b9905",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_sale_order_html.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "c50491934ee754919befecf03a77e23c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_test.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "0ec5b1cf654e65237cc040acd538bbff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_tree.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "6b0ad85f52ce466a77f5b158145d0885",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\scrape_tree_js.py": {
+    "mtime": 1790507730.6467214,
+    "ast_hash": "ff33c22a7a7015676a28899ad684ba03",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\SGO_Tree_Crawler.py": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "5a9d26ee7d49d79de9bc1d25e473619b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\submit_stock_order.py": {
+    "mtime": 1790507730.6607924,
+    "ast_hash": "a86b3363b3db02da34d36b92c1a42e75",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_and_push_latest.py": {
+    "mtime": 1790507730.6607924,
+    "ast_hash": "1b9fa2f73e395795f13285eff2c9e02f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_full_inventory.py": {
+    "mtime": 1791776064.4326544,
+    "ast_hash": "80be6c0a681564401887f2ddfdef556e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_mizoram.py": {
+    "mtime": 1794999770.0442765,
+    "ast_hash": "9c263609cd2c0886bf6f9d81a681c1f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_purchase_bill.py": {
+    "mtime": 1794999770.0479243,
+    "ast_hash": "38818933a24fea9aabe10170d6f0659f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_sales_to_inventory.py": {
+    "mtime": 1790507730.6607924,
+    "ast_hash": "b102f9204d248a6d0c16b8724cf4f00f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\sync_to_excel.py": {
+    "mtime": 1790507730.6607924,
+    "ast_hash": "37c546458d1ccdd09d89539272dd91aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_add_item.py": {
+    "mtime": 1790507730.6801572,
+    "ast_hash": "8d2d16c36a065ccd1e62207797208e19",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_fast_scrape.py": {
+    "mtime": 1790507730.6801572,
+    "ast_hash": "0788162a7323729f4c3be3cf8f794688",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_fill_mobile.py": {
+    "mtime": 1790507730.6801572,
+    "ast_hash": "bed21d3f25e743220a51e556606371ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_itemlist.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "5278f0b205815f3225bb1ef6c619bfd3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_kpi.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "098fb67fd682c71b9362a6ca98ae352e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_match.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "0938f31912d9c54dec5a5c211b0878c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_nav.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "f28414b69326586c2970c9346bbb0a23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_network.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "e6d658faf2fe54b3cc60bd044c2b8d30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_no_chkaddr.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "b2acc111125df872989e3120400de2fa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_post.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "7d43a65c3eb5bc8327802afbd0f6e019",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_post2.py": {
+    "mtime": 1790507730.6848533,
+    "ast_hash": "b392f709794916d06e62e6539879505d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_pw.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "d2d2e0bf4d1ff2d46beac4f34caca12c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_red_html.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "f5cdedd032176d637822640bd6d68e21",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_red_id.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "31472bdf4d1a3b07e47dd6a361760420",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_requests.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "1fda87b3b6cccd8d2363455d97e55cb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_sao_approve.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "5f4f5f5feeeeabf6aaf2aa3f35327288",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_screenshot.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "6159cd6187d9a66167d48e66059df49f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_submit.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "8f60dc7076aa2f53588e81777e1e4d35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_submit_real.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "5215e06ce3caddb3538d4a8b857ab39c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\test_submit_real2.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "e6843d576e3e0a56190c9305b64bc28e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\update_mizoram.py": {
+    "mtime": 1790507730.6947856,
+    "ast_hash": "24e2c49f2d971a078de3498ec070d754",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\update_nav.py": {
+    "mtime": 1790507730.6994617,
+    "ast_hash": "1d78a22668c797a24f896925a74f6a58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\update_sp.py": {
+    "mtime": 1790507730.6994617,
+    "ast_hash": "207a0ab1ff562c8a27bee169df9f97ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\static\\js\\inventory.js": {
+    "mtime": 1790507730.6514142,
+    "ast_hash": "7046e69f97bcf31911b5e78088e3cdf1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\static\\js\\invoice.js": {
+    "mtime": 1790507730.6514142,
+    "ast_hash": "419e722b3fd7a2a69c139d9cacefad88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\tests\\e2e.py": {
+    "mtime": 1790507730.6895766,
+    "ast_hash": "9afd5bc68c703fc61e3802eaef67e8db",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\ARCHITECTURE.md": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "694f92758561f705db63097de4f7039a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\PORTAL_SYNC.md": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "bdb8840505fdbf125141c09c0a588c44",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\README.md": {
+    "mtime": 1790507730.2228599,
+    "ast_hash": "2fb7da1bb14a0a18c5e28438948fc576",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\render.yaml": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "920a284d72ed3ec2376206d8c67d8762",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\requirements.txt": {
+    "mtime": 1790507730.6368344,
+    "ast_hash": "746234d26a22929ebbffdbc1b0b16bbc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\dashboard.html": {
+    "mtime": 1790507730.6659958,
+    "ast_hash": "1d0945b074fc94db424f4e0ac9ed7c01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\disease_guide.html": {
+    "mtime": 1790507730.6659958,
+    "ast_hash": "cf0b0af66540ac33fdf2b94c30678f1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\index.html": {
+    "mtime": 1790507730.670686,
+    "ast_hash": "2220a4d61e7d3875cc70b9c0e76a7808",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\inventory.html": {
+    "mtime": 1794999770.0479243,
+    "ast_hash": "cfe8d162309d939777eb8109966ac404",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\inventory_master.html": {
+    "mtime": 1790507730.670686,
+    "ast_hash": "610a0097a3e37a35a617bac21749181d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\invoice.html": {
+    "mtime": 1790507730.670686,
+    "ast_hash": "daba8d38aa9ed1b9a0bb92509948c1cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\invoice_history.html": {
+    "mtime": 1792755874.406472,
+    "ast_hash": "b807cdaf0a5bc4914d0ba291156a143b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\ledger_report.html": {
+    "mtime": 1790507730.6754465,
+    "ast_hash": "f54973d50d18979744d103203caaf34b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\mizoram_bronze.html": {
+    "mtime": 1794999770.0479243,
+    "ast_hash": "7e00f03c7ef4f77593d0940568e1065e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\portal_sync.html": {
+    "mtime": 1790507730.6754465,
+    "ast_hash": "4a51c8b6100648c006925128c1b8ebde",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\purchase_history.html": {
+    "mtime": 1790507730.6754465,
+    "ast_hash": "b351882ecb6806c38310bbca7f148aa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\templates\\stock_point_order.html": {
+    "mtime": 1790507730.6754465,
+    "ast_hash": "6a5616f6a53289320cf2414d507c0304",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\apply_bill_292.py": {
+    "mtime": 1791776099.719484,
+    "ast_hash": "7eb7e0107547b3f5d543ad9e3e277a49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\apply_bill_295.py": {
+    "mtime": 1792755874.4652743,
+    "ast_hash": "41cf2f2cba7de7a506c048300df4c1d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\apply_bill_314.py": {
+    "mtime": 1792756199.8484082,
+    "ast_hash": "7ea2fffbfb31353e60a4f26a6434cc8e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\print_headers.py": {
+    "mtime": 1792755839.5656314,
+    "ast_hash": "963374f040891548a50b49ac793aeeae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\add_fix_buckets_btn.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "bc2f75ad926e6066844a18d28fc3142b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\add_mobile_css.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "76c08e88cf42aa7301e0c4bfd9ddadcc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\add_new_product.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c64353471a094b5b117560dfae6e9809",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\add_product.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "ea14ad9e99de1385ee8ad85a6d757a96",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\add_sync_btn.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "da3d34a492b3ce7521ad05c8507c4585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\app.py": {
+    "mtime": 1795514555.6032243,
+    "ast_hash": "d0e8ee491deba39ba41150ed754b7c03",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_268.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "084123d7b2f86800741e06d92b8554f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_292.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "20dd1869a221b064e63aea9186f654ce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_295.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "41cf2f2cba7de7a506c048300df4c1d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_314.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f958b9e66134103b9d6c42be29b74c82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\backfill_sp.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "942534930d4631cd27a8fd4f32bf461f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_25.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "238aa81ee4974e55f59df438f56e2e0f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_all_lists.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "57d6e294c1b110e80d9a58c3256169fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_all_lists_exhaustive.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c74a1daf3bfef8ad685638d257ddc451",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_all_pages.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "41ce27e64615641a451ead37dd3ec935",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_api.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c4a68bc85bb89861a35dc1574bf87889",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_approve.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "873fa838ef9143ff47527acf301c9066",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_approve_list.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b43f811b1c7f8d30467e38a6663f863f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_approve_page.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "28495650acc68aa39efd432a5ebf637e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_approve_sale.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f021b9e151fc25f213a326cc54d4eaea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_bathveda.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "2494ae1f16eff31958309dc922852927",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_c5106f62.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b1a0030b1185e2a49bb38bcab9eb895d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_db.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "20bb54dc33966b276a0ae032ab8bdb71",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_db2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7f98de48b4f02070a68df9b39b1b46bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_db_integrity.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4548bc0b3663e687e2e8789399dcef34",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_force2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "12bfa24b744b455aad22eca4e1a36585",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_force_sao.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "a1aa0ff7ddc4beb00f578cc496bb5e14",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_force_sgo.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "e7f619527802863d88ac2b6ced612187",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_fsales.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "23f60398e70de5cfc201dbe66b675cae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_h.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0ca64a4a2ab7745aa2c2b6342e9cbfd4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_headers.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "89d384e8dd942e22f87f78e72e17ecb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "cee9a0c504cd1f96add10d277b926251",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "19bbfaaf7960b123e84676818a0d319f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv3.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1cc2f371db61ce044bbd47d1aceaffba",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv4.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "9f48d8090af0133cf3c641c92cb59123",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv5.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "e40171d616d6ae8610fd433714674fc6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv6.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "71aedf34876eb23bfd46744a4d2050cd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv7.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "19e41237005368dc41900817df5bfc1c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_invoices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5fc7606409d3cf40f172226d0cc59885",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_invoices_amount.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "9e184a25227622197a05332295b4ce6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_invoices_schema.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "00f478ad39a27a224a29293f9f8834de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv_70_date.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "56814e7594f66d7436fab1c296a7151e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv_amount.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4cac676baef3a2a72d35bd3f23167550",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_inv_dates.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8c386868dbffa7d452da533ece2cafa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_items.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1bb1cff67f262093f254dbd86dcfd211",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_lipstick.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c7910fad29b077b477d8270cc42ea3d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_map.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "80ab47d797c82690aec8b30993902c1d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_menus.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f2a8d7807eb0ca3efe030f3f43025f57",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_menus2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "83ed51f26d4b8a5a9617850b7c9c2b53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_not_kyc.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "577f865b93f486a27628d436af32adb4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_pdf_halen.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "3e24684daa2ea01797905ae8acac4492",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_pending.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "3578edf01fdea77306d9fd9fe9670ab2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_po.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "47f06e3bebdce5d09763e4fa2ef612d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_portal.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4df859c0054203d21f79750a7d9d3bd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_price.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b69632fee974516f94d7df97b7a67260",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_prices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "2c41d2655154bd91283c272bf86c6f1f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_radios.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "3c000cf706d00e6a5cc966d519fbf88e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_recent_invoices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c655d01a917806fe4a1ef17abaf395e1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_rem_val.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8fae174a6fbf03d846d56520e35fc50c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_row.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c737dd1f35d64b2aac36e4e734753097",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_save_behavior.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "47c654c6c0a699ca255f84c188500209",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_save_button.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "d7c17a406a13762efbc5999799562dbb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_save_error.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "393580b6680ae4700bace25bfe76b68d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_save_screenshot.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c9d3d99773e34dc8c3e144152ff027aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_sold_halen.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "289464749342fc7cac9a3a39cdee5bf9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_status_filter.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "279d60085fd2ea83909ea59276fed6b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_sums.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8bc9c6ef9021822f7eeb9fbf1fec70b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_total_sold_halen.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0d481615d52b5669716bbb83f7f54cd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_values.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5ea42c3acfa6d8fcec58655dfedda74e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\check_weeks.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "a03506e27bb75e33803b6f68f557a273",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\ds_lookup_api.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "59212661947fca6c01c046e5ef63bce8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\ds_lookup_test.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c437b3aaa09ca09cc06d588ebc81cddb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\explore_ds.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f9a7d5b9dc0e36106a6e9829db26178e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\explore_ds2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "052d334f20e3efef79f6864f17291d38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\explore_ds_sale_order.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "20578aafac8b56168dfea9fc6d6445c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\extract_sgo_downline.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0c93cd672e4e16f63622f7f72c48c9d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fast_bulk_push.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "015feff4a17ceb365405cc2be2c599e2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fetch_ledger_report.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5bc18b73620a79208b13df6b9b24af9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fetch_order_data.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "43076820f6fd76c3a48d1dd93a3ceb35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fetch_wallet.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b2f4f4d73f1ca55f802b17b70f504957",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\find_cancel.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "a898dbbed619ee7a7a6704ee28368a6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\find_kpis.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c32508322d59adc56eaebd6e5fc37f42",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_buckets.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f8f3654f7daef786f64fce18d870a7de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_encoding2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "bb235aac43d819c6540559aef8f6e107",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_final.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4ad9376adc88db961a9aa2c8ad5731eb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_inventory.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "63084e6bc70b1b0e1489555c29d39f69",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_inventory_formulas.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8419f2e3dfbd2d5c1b12feb5535f0831",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_invoice.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "96801362a9a3f04fc9139c1b30f749f6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_invoices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "3f691e19cde105e0b95e68cc1a103e65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_logo.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "553645ec66da7a6dbdbd9c9600645eb9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_mizoram_achieved.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "fc5fc4ffdecf1a105749495a95b2e3f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_mizoram_page.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7b413dde3d0d34b63ec344376c978252",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_mobile_ux.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "614a6f1521322d749ff38334dbbba8d9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_sidebars.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b515e695d0032bb0d2237aecef25e495",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_sidebars_v2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f67d1a1c6701ddc2fe9bdd7813b3ec60",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\fix_typo_dccb.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "228be310d64b1d9f245ef42c919e25e6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\format_mizoram_sheet.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "52f882a91fc9178b5756efbd62e3b189",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\Full_Tree_Crawler.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8a2919520867d9fb50ab8622edb10006",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\get_headers.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4d8c432b3809af4a5e95fcd45826e052",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\init_gsheets.py": {
+    "mtime": 1795514555.6376562,
+    "ast_hash": "642a942040415020ce51be1383562399",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\init_ledger_table.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "6515bd17f954bfa434c0eb8fa40c02cd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\insert_new_invoices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "76b15d1b6052654fa22cde4b7f036216",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\inspect_invoice.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "08ff9615f1b7527816c0bb72d534754c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\inventory_engine.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "12498703c7ee52ba5fd30b7af826e5f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\invoice_api.py": {
+    "mtime": 1795514555.6376562,
+    "ast_hash": "fca906f0e9eaff42aa10c1b40132d0f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\local_fix_mizoram.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "808f68a709a59e96a3496c9d256756ca",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\migrate_to_sqlite.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "ec8ccfe0185a7cd36b716392e289529a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\monthly_rollover.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8fee60d7eaefec17bdb335793049ad29",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\Parallel_Tree_Crawler.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0b62339a86f38e620b7fc4e32d3e11a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "066690d09456b9200798e80a67a51c9d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0dee9b399abfcc51ab026067aa57d5df",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html3.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "cb61496cc4be2258ae8e43bba066b63c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html4.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "dd4192543afc10a171d1a6c001be8cbd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html5.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "40d0c7d4ebe4c32533f2101685ab9d3e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\parse_html6.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "9f195f80b209c0277377161af1153f84",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\patch_mobile.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0900bfe63e20b35027cb758bf0d5f369",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\portal_submit_order.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "3936a6880ecbcc2783f971a3c14a9b7c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\portal_sync.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7cfad03e148b1616e7a330165597774e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\print_headers.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "963374f040891548a50b49ac793aeeae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\query.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "ee32831414e766b3644a9cdfe02041ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\read_pdf.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7c6d72255dcbf57fef98fcb04301dcc3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\restock_pdf.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "70fcc356107e79fa79a5150830cb47d6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\restore_gsheets.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1edf2a49ad03e1e074f1dc34f372eeda",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\resync_inventory.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "82ea68549923f8ddf649f779277576f0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\robust_sync.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "ab42762340eeb6e94318ff6b739bcb00",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\safe_fix.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5ba28c9390a4086ea38d2500c3258706",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sanitize.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "08b6c85630e645392fd1d55a296eee08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\schema.sql": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5c54fcdf0141ee3927b22dcb6af9a1c7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_direct.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "91d9efd64b72b57da4ee6375fa32e86e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_downline.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "fb17ce33b72174d1a27e0234bf9e53de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_full_downline.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "105eb0f46ab682f37352f2c3bbe70a5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_invoices.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1f345e343d66d4ff4023e6995295bb2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_printing.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "a2e9e81eb0193bc3ea43ce37545bcda4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_purchase_orders.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "eaa42ae89aae6bae983fc048cb7b9905",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_sale_order_html.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "c50491934ee754919befecf03a77e23c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_test.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0ec5b1cf654e65237cc040acd538bbff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_tree.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "6b0ad85f52ce466a77f5b158145d0885",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\scrape_tree_js.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "ff33c22a7a7015676a28899ad684ba03",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\SGO_Tree_Crawler.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5a9d26ee7d49d79de9bc1d25e473619b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\submit_stock_order.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "a86b3363b3db02da34d36b92c1a42e75",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_and_push_latest.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1b9fa2f73e395795f13285eff2c9e02f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_full_inventory.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "80be6c0a681564401887f2ddfdef556e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_mizoram.py": {
+    "mtime": 1795514555.6465244,
+    "ast_hash": "9c263609cd2c0886bf6f9d81a681c1f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_purchase_bill.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "38818933a24fea9aabe10170d6f0659f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_sales_to_inventory.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b102f9204d248a6d0c16b8724cf4f00f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\sync_to_excel.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "37c546458d1ccdd09d89539272dd91aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_add_item.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8d2d16c36a065ccd1e62207797208e19",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_fast_scrape.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0788162a7323729f4c3be3cf8f794688",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_fill_mobile.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "bed21d3f25e743220a51e556606371ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_itemlist.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5278f0b205815f3225bb1ef6c619bfd3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_kpi.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "098fb67fd682c71b9362a6ca98ae352e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_match.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "0938f31912d9c54dec5a5c211b0878c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_nav.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f28414b69326586c2970c9346bbb0a23",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_network.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "e6d658faf2fe54b3cc60bd044c2b8d30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_no_chkaddr.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b2acc111125df872989e3120400de2fa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_post.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7d43a65c3eb5bc8327802afbd0f6e019",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_post2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b392f709794916d06e62e6539879505d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_pw.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "d2d2e0bf4d1ff2d46beac4f34caca12c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_red_html.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f5cdedd032176d637822640bd6d68e21",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_red_id.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "31472bdf4d1a3b07e47dd6a361760420",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_requests.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1fda87b3b6cccd8d2363455d97e55cb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_sao_approve.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5f4f5f5feeeeabf6aaf2aa3f35327288",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_screenshot.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "6159cd6187d9a66167d48e66059df49f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_submit.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "8f60dc7076aa2f53588e81777e1e4d35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_submit_real.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "5215e06ce3caddb3538d4a8b857ab39c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\test_submit_real2.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "e6843d576e3e0a56190c9305b64bc28e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\update_mizoram.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "24e2c49f2d971a078de3498ec070d754",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\update_nav.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1d78a22668c797a24f896925a74f6a58",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\update_sp.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "207a0ab1ff562c8a27bee169df9f97ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\static\\js\\inventory.js": {
+    "mtime": 1795005658.0,
+    "ast_hash": "7046e69f97bcf31911b5e78088e3cdf1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\static\\js\\invoice.js": {
+    "mtime": 1795005658.0,
+    "ast_hash": "419e722b3fd7a2a69c139d9cacefad88",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\tests\\e2e.py": {
+    "mtime": 1795005658.0,
+    "ast_hash": "9afd5bc68c703fc61e3802eaef67e8db",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\ARCHITECTURE.md": {
+    "mtime": 1795005658.0,
+    "ast_hash": "694f92758561f705db63097de4f7039a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\graph.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4ad5f68c2688c609566ea6683b5542ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\GRAPH_REPORT.md": {
+    "mtime": 1793782397.055323,
+    "ast_hash": "72261c12e78c952ca1bb9930fed4b64b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\GRAPH_TREE.html": {
+    "mtime": 1793782397.055323,
+    "ast_hash": "644aea318551fe4e39d7af36aab422f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\ledger_web-callflow.html": {
+    "mtime": 1793782397.4951181,
+    "ast_hash": "450940ba4d2cddc3103baf8478bb1425",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\PORTAL_SYNC.md": {
+    "mtime": 1795005658.0,
+    "ast_hash": "bdb8840505fdbf125141c09c0a588c44",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\README.md": {
+    "mtime": 1795005658.0,
+    "ast_hash": "2fb7da1bb14a0a18c5e28438948fc576",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\render.yaml": {
+    "mtime": 1795005658.0,
+    "ast_hash": "920a284d72ed3ec2376206d8c67d8762",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\requirements.txt": {
+    "mtime": 1795005658.0,
+    "ast_hash": "746234d26a22929ebbffdbc1b0b16bbc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\dashboard.html": {
+    "mtime": 1795514555.6465244,
+    "ast_hash": "84c7dcd1bc9ae2d06fa99e6b6beec6c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\disease_guide.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "cf0b0af66540ac33fdf2b94c30678f1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\index.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "2220a4d61e7d3875cc70b9c0e76a7808",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\inventory.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "cfe8d162309d939777eb8109966ac404",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\inventory_master.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "610a0097a3e37a35a617bac21749181d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\invoice.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "daba8d38aa9ed1b9a0bb92509948c1cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\invoice_history.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b807cdaf0a5bc4914d0ba291156a143b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\ledger_report.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "f54973d50d18979744d103203caaf34b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\mizoram_bronze.html": {
+    "mtime": 1795514555.6496487,
+    "ast_hash": "7e00f03c7ef4f77593d0940568e1065e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\portal_sync.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "4a51c8b6100648c006925128c1b8ebde",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\purchase_history.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "b351882ecb6806c38310bbca7f148aa5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\templates\\stock_point_order.html": {
+    "mtime": 1795005658.0,
+    "ast_hash": "6a5616f6a53289320cf2414d507c0304",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\graphify-out\\memory\\query_20261105_080113_what_stock_was_added_for_bill_guw_000341_26_27_and.md": {
+    "mtime": 1795005658.0,
+    "ast_hash": "1e26d712a6eeb51cf5694cea8287bc56",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\graphify-out\\memory\\query_20261105_080124_why_does_the_live_ledger_web_app_onrender_com_show.md": {
+    "mtime": 1795005658.0,
+    "ast_hash": "e380812a6f0684cd882133c474099dea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\apply_bill_350.py": {
+    "mtime": 1794999774.6228468,
+    "ast_hash": "bce0a797bf629ef96cab38907790033a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\data\\mizoram_overrides.json": {
+    "mtime": 1794999770.0062153,
+    "ast_hash": "0b784e3045001db63f83d85340e9eca2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\graph.html": {
+    "mtime": 1794999770.010907,
+    "ast_hash": "4ad5f68c2688c609566ea6683b5542ef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\graphify-out\\memory\\query_20261105_080113_what_stock_was_added_for_bill_guw_000341_26_27_and.md": {
+    "mtime": 1794999770.0354054,
+    "ast_hash": "1e26d712a6eeb51cf5694cea8287bc56",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\ledger_web\\graphify-out\\memory\\query_20261105_080124_why_does_the_live_ledger_web_app_onrender_com_show.md": {
+    "mtime": 1794999770.0354054,
+    "ast_hash": "e380812a6f0684cd882133c474099dea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\access_hissab_kitab.py": {
+    "mtime": 1794897599.4237585,
+    "ast_hash": "82ad58e7a5b0818f542c265f652e65c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_350.py": {
+    "mtime": 1795514555.6063502,
+    "ast_hash": "bce0a797bf629ef96cab38907790033a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\apply_bill_370.py": {
+    "mtime": 1795514555.705993,
+    "ast_hash": "ae3b39bdf0577c6894b54d406215c097",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\data\\mizoram_overrides.json": {
+    "mtime": 1795514555.6063502,
+    "ast_hash": "0b784e3045001db63f83d85340e9eca2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\LATEST_COMMIT.txt": {
+    "mtime": 1795005672.7060325,
+    "ast_hash": "ed06ab3646d001c587840fd470ed092f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\sgarm\\Desktop\\LEDGER WEB\\OBJECTIVES.md": {
+    "mtime": 1795514555.6032243,
+    "ast_hash": "488ef2133305bf3da92b77af615594fc",
+    "semantic_hash": ""
+  }
+}

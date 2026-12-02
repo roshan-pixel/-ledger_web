@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inventory Master — Nexus Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>@keyframes fadeInSPA { from{opacity:0} to{opacity:1} }@keyframes shimmer { 0%{background-position:-400px 0} 100%{background-position:400px 0} }@keyframes spin { to{transform:rotate(360deg)} }@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }*, *::before, *::after { box-sizing:border-box; }:root {
+            --bg:       #0b0f19;
+            --surface:  rgba(255,255,255,0.04);
+            --surface2: rgba(255,255,255,0.07);
+            --border:   rgba(255,255,255,0.09);
+            --primary:  #6366f1;
+            --pglow:    rgba(99,102,241,0.3);
+            --green:    #10b981;
+            --yellow:   #f59e0b;
+            --red:      #ef4444;
+            --text:     #ffffff;
+            --muted:    #94a3b8;
+            --blur:     blur(16px);
+        }body {
+            margin:0; padding:0;
+            font-family:'Outfit',sans-serif;
+            background-color:var(--bg);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(99,102,241,.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236,72,153,.15),  transparent 25%);
+            background-attachment:fixed;
+            color:var(--text); min-height:100vh;
+            display:flex;
+            animation:fadeInSPA .3s ease-out forwards;
+        }/* ── MAIN ────────────────────────── */
+        .main { flex:1; padding:2rem; overflow:hidden; display:flex; flex-direction:column; gap:1.5rem; }/* ── HEADER ──────────────────────── */
+        .page-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }.page-header h1 { margin:0; font-size:1.9rem; font-weight:700; letter-spacing:-.5px; }.page-header p { margin:.25rem 0 0; color:var(--muted); font-size:.9rem; }.header-actions { display:flex; align-items:center; gap:.75rem; }/* ── SEARCH + FILTER BAR ─────────── */
+        .toolbar {
+            display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:16px; padding:.85rem 1.25rem;
+            backdrop-filter:var(--blur);
+        }.search-wrap { position:relative; flex:1; min-width:220px; }.search-wrap svg { position:absolute; left:.9rem; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }.search-input {
+            width:100%; padding:.6rem .9rem .6rem 2.5rem;
+            background:rgba(255,255,255,.06); border:1px solid var(--border);
+            border-radius:10px; color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.9rem; outline:none; transition:border-color .2s, box-shadow .2s;
+        }.search-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--pglow); }.search-input::placeholder { color:var(--muted); }.filter-btn {
+            padding:.55rem 1.1rem; border-radius:10px; font-family:'Outfit',sans-serif;
+            font-size:.82rem; font-weight:600; cursor:pointer; border:1px solid var(--border);
+            background:var(--surface2); color:var(--muted); transition:all .2s; white-space:nowrap;
+        }.filter-btn:hover, .filter-btn.active { border-color:var(--primary); color:var(--primary); background:rgba(99,102,241,.1); }.stat-chip {
+            padding:.4rem .9rem; border-radius:20px; font-size:.8rem; font-weight:600;
+            white-space:nowrap;
+        }.chip-total { background:rgba(99,102,241,.15); color:var(--primary); }.chip-low { background:rgba(245,158,11,.15);  color:var(--yellow); }.chip-out { background:rgba(239,68,68,.15);   color:var(--red); }/* ── TABLE ───────────────────────── */
+        .table-container {
+            flex:1; overflow:auto; border-radius:16px;
+            border:1px solid var(--border); background:var(--surface);
+            backdrop-filter:var(--blur);
+        }table { width:100%; border-collapse:collapse; min-width:1100px; }thead { position:sticky; top:0; z-index:10; }thead th {
+            background:#0d1220; border-bottom:1px solid var(--border);
+            padding:.8rem 1rem; text-align:left;
+            font-size:.75rem; font-weight:600; text-transform:uppercase;
+            letter-spacing:.8px; color:var(--muted); white-space:nowrap;
+        }thead th.sortable { cursor:pointer; user-select:none; }thead th.sortable:hover { color:var(--text); }thead th .sort-icon { margin-left:4px; opacity:.4; font-size:.65rem; }thead th.asc  .sort-icon { opacity:1; }thead th.desc .sort-icon { opacity:1; }tbody tr {
+            border-bottom:1px solid rgba(255,255,255,.04);
+            transition:background .15s;
+        }tbody tr:hover { background:rgba(255,255,255,.04); }tbody tr.editing { background:rgba(99,102,241,.06); }tbody td {
+            padding:.55rem 1rem; font-size:.88rem;
+            white-space:nowrap; vertical-align:middle;
+        }td.sno { color:var(--muted); font-size:.8rem; width:48px; }td.product { font-weight:600; max-width:220px; white-space:normal; line-height:1.3; }td.numeric { text-align:right; font-variant-numeric:tabular-nums; }td.editable-cell { cursor:pointer; }td.editable-cell:hover { color:var(--primary); }/* inline editor */
+        .cell-editor {
+            background:rgba(99,102,241,.12); border:1.5px solid var(--primary);
+            border-radius:6px; color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.88rem; padding:.25rem .5rem; width:100%; outline:none;
+            box-shadow:0 0 0 3px var(--pglow);
+            text-align:right;
+        }/* stock status badge */
+        .badge {
+            padding:.2rem .65rem; border-radius:20px;
+            font-size:.75rem; font-weight:700; letter-spacing:.3px; display:inline-block;
+        }.badge-in { background:rgba(16,185,129,.15); color:var(--green); }.badge-low { background:rgba(245,158,11,.15);  color:var(--yellow); }.badge-out { background:rgba(239,68,68,.15);   color:var(--red); }/* skeleton */
+        .skeleton-row td {
+            height:40px; padding:.4rem 1rem;
+        }.skeleton-bar {
+            height:14px; border-radius:6px;
+            background:linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.04) 75%);
+            background-size:400px 100%;
+            animation:shimmer 1.4s infinite linear;
+        }/* ── SAVE INDICATOR ──────────────── */
+        #saveIndicator {
+            position:fixed; bottom:2rem; right:2rem;
+            padding:.9rem 1.5rem; border-radius:12px;
+            font-weight:600; font-size:.9rem; color:#fff;
+            display:flex; align-items:center; gap:.6rem;
+            opacity:0; transform:translateY(10px);
+            transition:all .3s; pointer-events:none; z-index:999;
+        }#saveIndicator.saving { opacity:1; transform:translateY(0); background:rgba(99,102,241,.9); }#saveIndicator.saved { opacity:1; transform:translateY(0); background:rgba(16,185,129,.9); }#saveIndicator.error { opacity:1; transform:translateY(0); background:rgba(239,68,68,.9); }.spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }/* refresh btn */
+        .refresh-btn {
+            padding:.6rem 1.2rem; border-radius:10px; border:1px solid var(--border);
+            background:var(--surface2); color:var(--text); font-family:'Outfit',sans-serif;
+            font-size:.88rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:.5rem;
+            transition:all .2s;
+        }.refresh-btn:hover { border-color:var(--primary); color:var(--primary); }.refresh-btn svg { transition:transform .4s; }.refresh-btn:hover svg { transform:rotate(180deg); }/* rows count */
+        #rowCount { font-size:.85rem; color:var(--muted); }/* ── MOBILE OPTIMIZATION ───────────────── */
+        @media(max-width: 768px) {
+            /* Structural Fixes */
+            body { flex-direction: column !important; }
+            .sidebar { width: 100% !important; height: auto !important; position: relative !important; padding: 1rem !important; border-right: none !important; border-bottom: 1px solid var(--border) !important; flex-shrink: 0; gap: 1rem !important; }
+            
+            /* Top Navigation Conversion */
+            .nav-menu { flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; padding-bottom: 0.5rem; -webkit-overflow-scrolling: touch; }
+            .nav-item { padding: 0.8rem 1.2rem !important; font-size: 1rem !important; gap: 0.5rem !important; min-height: 44px; flex-shrink: 0; }
+            
+            /* Container Padding Fixes (covers all classes) */
+            .main, .main-content { padding: 1rem !important; width: 100% !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+            .card, .glass-panel, .sync-card, .results-card, .auto-card, .kpi-card { padding: 1rem !important; border-radius: 16px !important; box-sizing: border-box !important; width: 100% !important; }
+            
+            /* Header & Layout Fixes */
+            .inv-header, .header-actions, .header { flex-direction: column !important; align-items: flex-start !important; gap: 1rem !important; }
+            .inv-title h1, h1 { font-size: 2rem !important; }
+            
+            /* Forms, Inputs & iOS Zoom Fix */
+            .ds-lookup-row, .filters { flex-direction: column !important; align-items: stretch !important; gap: 1rem !important; }
+            .ds-lookup-row .glass-input, .filter-input, .filter-select, .glass-input { flex: 1 !important; width: 100% !important; box-sizing: border-box !important; }
+            input, select, textarea { font-size: 16px !important; } /* Prevents iOS Keyboard Zoom */
+            
+            /* Toolbar Filter Buttons wrapping */
+            .toolbar { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 0.5rem; }
+            .toolbar::-webkit-scrollbar { display: none; }
+            
+            /* Table & Layout Breakpoints */
+            .table-wrap, .table-container { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; padding-bottom: 1rem; }
+            table { white-space: nowrap !important; }
+            thead th { font-size: 0.85rem !important; }
+            
+            /* Make Product Name sticky on mobile too */
+            .table-container td:nth-child(2), .table-container th:nth-child(2) { position: sticky; left: 48px; z-index: 2; background: rgba(15, 23, 42, 0.95); }
+            
+            /* Touch Target Accessibility (Min 44px) */
+            .btn, .lookup-btn, .sync-btn { min-height: 44px; padding: 0.8rem 1.5rem !important; width: 100%; text-align: center; justify-content: center; }
+            .btn-cancel, .remove-btn, .preset-btn, .filter-btn, .refresh-btn { min-height: 44px; padding: 0.8rem 1.2rem !important; font-size: 1rem !important; flex-shrink: 0; }
+            thead th, tbody td.editable-cell { padding: 1rem !important; }
+            
+            /* Fixed Elements */
+            #saveIndicator { bottom: 1.5rem !important; left: 1rem !important; right: 1rem !important; justify-content: center !important; }
+            
+            /* Contrast Fixes */
+            .log-card { overflow-x: auto; color: #cbd5e1 !important; background: rgba(0,0,0,0.6) !important; }
+            label, thead th { color: #cbd5e1 !important; }
+            .glass-input { border-color: rgba(255,255,255,0.2) !important; }
+        }.table-container td:first-child { font-weight:700; color:var(--text); position: sticky; left: 0; background: rgba(15, 23, 42, 0.95); z-index: 2; box-shadow: 2px 0 5px rgba(0,0,0,0.15); }.table-container th:first-child { position: sticky; left: 0; background: rgba(15, 23, 42, 0.98); z-index: 3; box-shadow: 2px 0 5px rgba(0,0,0,0.15); }
+
+
+        /* Unified Premium Sidebar Styles */
+        .sidebar {
+            width: 280px !important;
+            flex-shrink: 0 !important;
+            background: #0b0f19 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 2rem 1.5rem !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(255,255,255,0.1) transparent !important;
+            z-index: 100 !important;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-radius: 4px !important;
+        }
+
+        .sidebar .logo {
+            text-align: center !important;
+            padding: 0.5rem 0 1.5rem 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .sidebar .logo img {
+            max-width: 85% !important;
+            height: auto !important;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(220,225,235,1) 100%) !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15), inset 0 0 0 1px rgba(255,255,255,0.5) !important;
+            display: inline-block !important;
+        }
+
+        .nav-menu {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.4rem !important;
+        }
+
+        .nav-item {
+            padding: 0.85rem 1.1rem !important;
+            border-radius: 12px !important;
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.85rem !important;
+            font-size: 0.92rem !important;
+            text-decoration: none !important;
+            user-select: none !important;
+        }
+
+        .nav-item svg {
+            flex-shrink: 0 !important;
+            width: 20px !important;
+            height: 20px !important;
+            transition: stroke 0.25s ease !important;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+            transform: translateX(4px) !important;
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #818cf8 !important;
+            font-weight: 600 !important;
+            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.25) !important;
+        }
+
+        .nav-item.active svg {
+            stroke: #818cf8 !important;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column !important;
+            }
+            .sidebar {
+                width: 100% !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0 !important;
+                padding: 0.75rem 1rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                gap: 0.75rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                overflow-y: visible !important;
+                overflow-x: visible !important;
+                background: #0b0f19 !important;
+            }
+            .sidebar .logo {
+                padding: 0 !important;
+                margin: 0 !important;
+                border-bottom: none !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .sidebar .logo img {
+                max-width: 120px !important;
+                padding: 6px 8px !important;
+                border-radius: 8px !important;
+            }
+            .nav-menu {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                gap: 0.5rem !important;
+                flex: 1 !important;
+                padding-bottom: 0.2rem !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+            }
+            .nav-menu::-webkit-scrollbar {
+                display: none !important;
+            }
+            .nav-item {
+                padding: 0.6rem 0.9rem !important;
+                font-size: 0.88rem !important;
+                gap: 0.5rem !important;
+                min-height: 38px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            .nav-item svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+            .nav-item:hover {
+                transform: none !important;
+            }
+        }
+
+        /* ── HISTORY MODAL STYLES ──────────────── */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(11, 15, 25, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+            padding: 1.5rem;
+        }
+        .modal-content {
+            background: rgba(20, 25, 40, 0.95) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 20px !important;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+            animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+        }
+        @keyframes modalSlideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+            transition: color 0.15s, transform 0.15s;
+            line-height: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+            scrollbar-width: thin;
+        }
+        .modal-spinner-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 4rem 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        /* Clickable headers and values */
+        td.clickable-qty {
+            cursor: pointer !important;
+            color: #60a5fa !important;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+            font-weight: 600 !important;
+            transition: all 0.2s ease;
+        }
+        td.clickable-qty:hover {
+            color: #93c5fd !important;
+            background: rgba(99, 102, 241, 0.15) !important;
+            text-decoration: underline;
+        }
+        .modal-table-container {
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(0, 0, 0, 0.2);
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .modal-table th {
+            background: rgba(255, 255, 255, 0.03) !important;
+            color: var(--muted) !important;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 0.75rem 1rem !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            text-align: left;
+        }
+        .modal-table td {
+            padding: 0.75rem 1rem !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+            color: #e2e8f0;
+        }
+        .modal-table tr:last-child td {
+            border-bottom: none !important;
+        }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────────── -->
+<aside class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Asclepius Wellness">
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/') : window.location.href='/'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Dashboard</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory') : window.location.href='/inventory'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            <span>Inventory Stock</span>
+        </li>
+        <li class="nav-item active" onclick="typeof navigateTo === 'function' ? navigateTo('/inventory_master') : window.location.href='/inventory_master'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Inventory Master</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice') : window.location.href='/invoice'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Invoice Generator</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/invoice_history') : window.location.href='/invoice_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Recent Invoices</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/disease_guide') : window.location.href='/disease_guide'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Disease Guide</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/mizoram_bronze') : window.location.href='/mizoram_bronze'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Mizoram Bonanza</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/stock_point_order') : window.location.href='/stock_point_order'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Stock Point Order</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/purchase_history') : window.location.href='/purchase_history'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Purchase History</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/ledger_report') : window.location.href='/ledger_report'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Ledger Report</span>
+        </li>
+        <li class="nav-item" onclick="typeof navigateTo === 'function' ? navigateTo('/portal_sync') : window.location.href='/portal_sync'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Portal Sync</span>
+        </li>
+    </ul>
+</aside>
+
+<!-- ── MAIN ────────────────────────────────── -->
+<main class="main">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <h1>Inventory Master</h1>
+            <p id="lastRefreshed">Fetching live data from Excel...</p>
+        </div>
+        <div class="header-actions">
+            <select class="glass-input" id="monthSelector" onchange="changeMonth()" style="padding: 0.5rem 1rem; border-radius: 10px; font-weight: 600; background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); outline: none;"></select>
+            <span id="rowCount"></span>
+            <button class="refresh-btn" onclick="loadData()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search product name, HSN, remarks..." oninput="filterTable()">
+        </div>
+        <button class="filter-btn active" id="f-all"    onclick="setFilter('all')">All</button>
+        <button class="filter-btn"        id="f-in"     onclick="setFilter('in')">In Stock</button>
+        <button class="filter-btn"        id="f-low"    onclick="setFilter('low')">Low Stock</button>
+        <button class="filter-btn"        id="f-out"    onclick="setFilter('out')">Out of Stock</button>
+        <span class="stat-chip chip-total" id="chipTotal">—</span>
+        <span class="stat-chip chip-low"   id="chipLow">—</span>
+        <span class="stat-chip chip-out"   id="chipOut">—</span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<!-- Save Indicator -->
+<div id="saveIndicator">
+    <div class="spinner" id="saveSpinner" style="display:none"></div>
+    <span id="saveText">Saving...</span>
+</div>
+
+<!-- Stock History Modal Overlay -->
+<div id="historyModal" class="modal-backdrop" style="display:none;" onclick="closeHistoryModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h2 id="modalTitle">Stock History</h2>
+            <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="modalLoading" class="modal-spinner-wrap">
+                <div class="spinner"></div>
+                <span>Fetching history from database...</span>
+            </div>
+            <div id="modalError" style="display:none; color:var(--red); padding:2rem; text-align:center; font-weight:500;"></div>
+            <div id="modalTableWrap" class="modal-table-container" style="display:none;">
+                <table class="modal-table">
+                    <thead id="modalTableHead"></thead>
+                    <tbody id="modalTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────
+let allRows    = [];
+let allHeaders = [];
+let filterMode = 'all';
+let sortCol    = null;
+let sortDir    = 1;
+let monthsLoaded = false;
+
+// Helper to check if a column is editable
+function isEditable(colName) {
+    const staticEditable = new Set([
+        'Product Name', 'HSN Code', 'Price/Pc (Rs.)', 'Box', 'Remarks', 'SP/Pc'
+    ]);
+    return staticEditable.has(colName);
+}
+
+// Helper to check if a column is numeric (right-aligned)
+function isNumeric(colName) {
+    const staticNumeric = new Set([
+        'HSN Code','Price/Pc (Rs.)','Box','Total Qty','Gross Value (Rs.)',
+        'Remaining Qty','Remaining Value (Rs.)','Sales %',
+        'Tie-Breaker Sold Qty','Tie-Breaker Sale Value',
+        'SP/Pc', 'Total SP'
+    ]);
+    if (staticNumeric.has(colName)) return true;
+    if (colName && (colName.startsWith('Sold Qty') || colName.startsWith('Sale Value'))) return true;
+    return false;
+}
+
+// Load available months
+async function loadMonths() {
+    if (monthsLoaded) return;
+    try {
+        const res = await fetch('/api/inventory_master/months');
+        const json = await res.json();
+        if (json.months) {
+            const select = document.getElementById('monthSelector');
+            select.innerHTML = json.months.map(m => `<option value="${m.value}">${m.label}</option>`).join('');
+            if (json.months.length > 0) {
+                select.value = json.months[0].value;
+            }
+            monthsLoaded = true;
+        }
+    } catch(e) {
+        console.error("Error loading months:", e);
+    }
+}
+
+async function changeMonth() {
+    await loadData();
+}
+
+// ── Load data ────────────────────────────────────
+async function loadData() {
+    showSkeletons();
+    await loadMonths();
+    const selectedMonth = document.getElementById('monthSelector').value;
+    try {
+        const res  = await fetch('/api/inventory_master?month=' + selectedMonth);
+        const json = await res.json();
+        if (json.error) { alert('Error: ' + json.error); return; }
+        allHeaders = json.headers;
+        allRows    = json.data;
+        buildHeader();
+        renderTable();
+        updateChips();
+        document.getElementById('lastRefreshed').textContent =
+            'Last refreshed: ' + new Date().toLocaleTimeString('en-IN');
+    } catch(e) {
+        document.getElementById('lastRefreshed').textContent = 'Error loading data — is Flask running?';
+    }
+}
+
+// ── Build table header ────────────────────────────
+function buildHeader() {
+    const thead = document.getElementById('tableHead');
+    // Fixed columns: S.No + columns we want to show
+    const displayCols = ['S.No', ...allHeaders];
+    thead.innerHTML = '<tr>' + displayCols.map((h, i) => {
+        const isSortable = i > 0;
+        return `<th class="${isSortable ? 'sortable' : ''}" data-col="${h}"
+            onclick="${isSortable ? `sortBy('${h}')` : ''}" title="${h}">
+            ${h} ${isSortable ? '<span class="sort-icon">▲</span>' : ''}
+        </th>`;
+    }).join('') + '</tr>';
+}
+
+// ── Render rows ───────────────────────────────────
+function renderTable() {
+    const q   = document.getElementById('searchInput').value.toLowerCase().trim();
+    const qNorm = q.replace(/hight/g, 'height');
+    let rows  = allRows.filter(r => {
+        // Status filter
+        const status = (r['Stock Status'] || '').toLowerCase();
+        if (filterMode === 'in'  && !status.includes('in stock')) return false;
+        if (filterMode === 'low' && !status.includes('low'))       return false;
+        if (filterMode === 'out' && !status.includes('out'))       return false;
+        // Search filter
+        if (q) {
+            const name    = (r['Product Name'] || '').toLowerCase();
+            const hsn     = String(r['HSN Code'] || '').toLowerCase();
+            const remarks = (r['Remarks'] || '').toLowerCase();
+            if (!name.includes(q) && !name.includes(qNorm) && !hsn.includes(q) && !remarks.includes(q)) return false;
+        }
+        return true;
+    });
+
+    // Sort
+    if (sortCol) {
+        rows.sort((a, b) => {
+            let av = a[sortCol] ?? '', bv = b[sortCol] ?? '';
+            const an = parseFloat(av), bn = parseFloat(bv);
+            if (!isNaN(an) && !isNaN(bn)) return (an - bn) * sortDir;
+            return String(av).localeCompare(String(bv)) * sortDir;
+        });
+    }
+
+    document.getElementById('rowCount').textContent = `${rows.length} / ${allRows.length} items`;
+
+    const tbody = document.getElementById('tableBody');
+    if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${allHeaders.length + 1}" style="text-align:center; padding:3rem; color:var(--muted);">No matching rows</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = rows.map(r => {
+        const status  = (r['Stock Status'] || '').toLowerCase();
+        const badgeCls = status.includes('out') ? 'badge-out' : status.includes('low') ? 'badge-low' : 'badge-in';
+        const badgeTxt = r['Stock Status'] || '—';
+
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const isTotalRow = String(r['Product Name']).toUpperCase() === 'TOTAL';
+        const cells = allHeaders.map(h => {
+            if (h === 'Stock Status') {
+                return `<td><span class="badge ${badgeCls}">${badgeTxt}</span></td>`;
+            }
+            const val   = r[h] ?? '';
+            const isNum = isNumeric(h);
+            const isEdit= isEditable(h);
+            const disp  = formatVal(val, h);
+            
+            let tdAttrs = `data-row="${r.__row}" data-col="${escQ(h)}"`;
+            let classes = [
+                isNum   ? 'numeric'       : '',
+                isEdit  ? 'editable-cell' : '',
+                h === 'Product Name' ? 'product' : '',
+            ].filter(Boolean);
+
+            // Use data-product attribute to safely pass product names that may contain quotes
+            const safeProd = (r['Product Name'] || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+            if (!isTotalRow) {
+                if (h === 'Total Qty') {
+                    classes.push('clickable-qty');
+                    tdAttrs += ` data-product="${safeProd}" data-col="${escQ(h)}" onclick="showPurchasesHistory(this.dataset.product, this.dataset.col)"`;
+                    tdAttrs += ` title="Click to view Stock IN (Purchases) History"`;
+                } else if (h.startsWith('Sold Qty') || h === 'Tie-Breaker Sold Qty') {
+                    const qtyVal = parseFloat(val) || 0;
+                    if (qtyVal > 0) {
+                        classes.push('clickable-qty');
+                        tdAttrs += ` data-product="${safeProd}" data-col="${escQ(h)}" onclick="showSalesHistory(this.dataset.product, this.dataset.col)"`;
+                        tdAttrs += ` title="Click to view Stock OUT (Sales) History"`;
+                    }
+                }
+            }
+
+            if (isEdit && !classes.includes('clickable-qty')) {
+                if (isMobile) {
+                    tdAttrs += ` onclick="startEdit(this, ${r.__row}, '${escQ(h)}')"`;
+                } else {
+                    tdAttrs += ` ondblclick="startEdit(this, ${r.__row}, '${escQ(h)}')" title="Double-click to edit"`;
+                }
+            }
+            return `<td class="${classes.join(' ')}" ${tdAttrs}>${disp}</td>`;
+        });
+
+        return `<tr data-row="${r.__row}">${'<td class="sno">' + (r['S.No'] || '') + '</td>'}${cells.join('')}</tr>`;
+    }).join('');
+}
+
+// ── Format cell value ─────────────────────────────
+function formatVal(val, col) {
+    if (val === '' || val === null || val === undefined) return '<span style="color:var(--muted)">—</span>';
+    if (isNumeric(col)) {
+        const n = parseFloat(val);
+        if (!isNaN(n)) {
+            if (col.includes('Value') || col.includes('Rs.') || col.includes('Price')) {
+                return '₹' + n.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+            }
+            if (col === 'Sales %') return (n * 100).toFixed(1) + '%';
+            if (col === 'HSN Code') return Math.round(n).toString();
+            return n.toLocaleString('en-IN', {maximumFractionDigits:2});
+        }
+    }
+    return String(val);
+}
+
+function escQ(s) { return s.replace(/'/g, "\\'"); }
+
+// ── Inline editing ────────────────────────────────
+function startEdit(td, rowNum, colName) {
+    if (td.querySelector('input')) return; // already editing
+    const rawVal = allRows.find(r => r.__row === rowNum)?.[colName] ?? '';
+    const numVal = isNumeric(colName) ? (parseFloat(rawVal) || 0) : rawVal;
+
+    const input = document.createElement('input');
+    input.className = 'cell-editor';
+    input.value     = numVal;
+    input.type      = isNumeric(colName) && colName !== 'Product Name' && colName !== 'Remarks' ? 'number' : 'text';
+
+    td.innerHTML = '';
+    td.appendChild(input);
+    td.closest('tr').classList.add('editing');
+    input.focus();
+    input.select();
+
+    function commit() {
+        const newVal = input.value.trim();
+        td.closest('tr').classList.remove('editing');
+        saveCell(rowNum, colName, newVal, td);
+    }
+    input.addEventListener('blur',  commit);
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter')  { e.preventDefault(); input.blur(); }
+        if (e.key === 'Escape') { input.removeEventListener('blur', commit); renderTable(); }
+        if (e.key === 'Tab')    { e.preventDefault(); input.blur(); }
+    });
+}
+
+// ── Save cell to Excel ────────────────────────────
+async function saveCell(rowNum, colName, value, td) {
+    showSave('saving');
+    try {
+        const res  = await fetch('/api/inventory_master/update', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({row: rowNum, col: colName, value: value})
+        });
+        const json = await res.json();
+        if (json.success) {
+            // Update local cache
+            const localRow = allRows.find(r => r.__row === rowNum);
+            if (localRow) localRow[colName] = value;
+            renderTable();
+            updateChips();
+            showSave('saved');
+        } else {
+            showSave('error', json.error || 'Save failed');
+            renderTable();
+        }
+    } catch(e) {
+        showSave('error', 'Network error');
+        renderTable();
+    }
+}
+
+// ── Save indicator ────────────────────────────────
+let saveTimer;
+function showSave(state, msg) {
+    const el  = document.getElementById('saveIndicator');
+    const txt = document.getElementById('saveText');
+    const sp  = document.getElementById('saveSpinner');
+    el.className = state;
+    if (state === 'saving') { txt.textContent = 'Saving to Excel...'; sp.style.display = 'block'; }
+    if (state === 'saved')  { txt.textContent = '✓ Saved to Excel'; sp.style.display = 'none'; }
+    if (state === 'error')  { txt.textContent = '❌ ' + (msg || 'Error'); sp.style.display = 'none'; }
+    clearTimeout(saveTimer);
+    if (state !== 'saving') saveTimer = setTimeout(() => { el.className = ''; }, 2500);
+}
+
+// ── Sort ──────────────────────────────────────────
+function sortBy(col) {
+    if (sortCol === col) sortDir *= -1;
+    else { sortCol = col; sortDir = 1; }
+    // Update icons
+    document.querySelectorAll('thead th .sort-icon').forEach(el => el.textContent = '▲');
+    document.querySelectorAll('thead th').forEach(th => {
+        th.classList.remove('asc','desc');
+        if (th.dataset.col === col) {
+            th.classList.add(sortDir === 1 ? 'asc' : 'desc');
+            th.querySelector('.sort-icon').textContent = sortDir === 1 ? '▲' : '▼';
+        }
+    });
+    renderTable();
+}
+
+// ── Filter ────────────────────────────────────────
+function setFilter(mode) {
+    filterMode = mode;
+    ['all','in','low','out'].forEach(f => {
+        document.getElementById('f-' + f).classList.toggle('active', f === mode);
+    });
+    renderTable();
+}
+
+function filterTable() { renderTable(); }
+
+// ── Chips ─────────────────────────────────────────
+function updateChips() {
+    const total = allRows.length;
+    const low   = allRows.filter(r => (r['Stock Status']||'').toLowerCase().includes('low')).length;
+    const out   = allRows.filter(r => (r['Stock Status']||'').toLowerCase().includes('out')).length;
+    document.getElementById('chipTotal').textContent = `${total} SKUs`;
+    document.getElementById('chipLow').textContent   = `${low} Low`;
+    document.getElementById('chipOut').textContent   = `${out} Out`;
+}
+
+// ── Skeletons ─────────────────────────────────────
+function showSkeletons() {
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = Array.from({length:12}, () =>
+        `<tr class="skeleton-row">${Array.from({length:8}, () =>
+            `<td><div class="skeleton-bar" style="width:${40+Math.random()*50}%"></div></td>`
+        ).join('')}</tr>`
+    ).join('');
+}
+
+// ── Stock History Modal Control ───────────────────
+function showPurchasesHistory(productName, columnHeader) {
+    const modal = document.getElementById('historyModal');
+    const title = document.getElementById('modalTitle');
+    const loading = document.getElementById('modalLoading');
+    const error = document.getElementById('modalError');
+    const tableWrap = document.getElementById('modalTableWrap');
+    const selectedMonth = document.getElementById('monthSelector').value;
+    
+    title.textContent = `Stock IN (Purchases) — ${productName}`;
+    modal.style.display = 'flex';
+    loading.style.display = 'flex';
+    error.style.display = 'none';
+    tableWrap.style.display = 'none';
+    
+    fetch(`/api/product/purchases?product_name=${encodeURIComponent(productName)}&month=${selectedMonth}`)
+        .then(res => res.json())
+        .then(data => {
+            loading.style.display = 'none';
+            if (data.error) {
+                error.textContent = data.error;
+                error.style.display = 'block';
+                return;
+            }
+            
+            const list = data.purchases || [];
+            if (list.length === 0) {
+                error.textContent = "No purchase history found for this product up to this month.";
+                error.style.display = 'block';
+                return;
+            }
+            
+            const head = document.getElementById('modalTableHead');
+            const body = document.getElementById('modalTableBody');
+            
+            head.innerHTML = `
+                <tr>
+                    <th>Date</th>
+                    <th>Bill / Ref No</th>
+                    <th>Warehouse / Supplier</th>
+                    <th style="text-align:right">Qty</th>
+                    <th style="text-align:right">Rate</th>
+                    <th style="text-align:right">Total</th>
+                </tr>
+            `;
+            
+            body.innerHTML = list.map(item => `
+                <tr>
+                    <td style="white-space:nowrap">${item.date || '—'}</td>
+                    <td style="font-family:monospace; font-weight:600; color:#818cf8; white-space:nowrap">${item.bill_no || '—'}</td>
+                    <td style="white-space:normal; max-width:280px">${item.party || '—'}</td>
+                    <td style="text-align:right; font-weight:600">${item.qty}</td>
+                    <td style="text-align:right">₹${parseFloat(item.rate).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>
+                    <td style="text-align:right; font-weight:600; color:#10b981">₹${parseFloat(item.total).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>
+                </tr>
+            `).join('');
+            
+            tableWrap.style.display = 'block';
+        })
+        .catch(err => {
+            loading.style.display = 'none';
+            error.textContent = "Failed to fetch stock-in history: " + err;
+            error.style.display = 'block';
+        });
+}
+
+function showSalesHistory(productName, columnHeader) {
+    const modal = document.getElementById('historyModal');
+    const title = document.getElementById('modalTitle');
+    const loading = document.getElementById('modalLoading');
+    const error = document.getElementById('modalError');
+    const tableWrap = document.getElementById('modalTableWrap');
+    const selectedMonth = document.getElementById('monthSelector').value;
+    
+    // Display cleaner header indicating the clicked column week/period
+    let periodName = columnHeader;
+    if (columnHeader.startsWith('Sold Qty (')) {
+        periodName = columnHeader.replace('Sold Qty (', '').replace(')', '');
+    } else if (columnHeader === 'Tie-Breaker Sold Qty') {
+        periodName = "Full Month";
+    }
+    
+    title.textContent = `Stock OUT (Sales: ${periodName}) — ${productName}`;
+    modal.style.display = 'flex';
+    loading.style.display = 'flex';
+    error.style.display = 'none';
+    tableWrap.style.display = 'none';
+    
+    fetch(`/api/product/sales?product_name=${encodeURIComponent(productName)}&column_header=${encodeURIComponent(columnHeader)}&month=${selectedMonth}`)
+        .then(res => res.json())
+        .then(data => {
+            loading.style.display = 'none';
+            if (data.error) {
+                error.textContent = data.error;
+                error.style.display = 'block';
+                return;
+            }
+            
+            const list = data.sales || [];
+            if (list.length === 0) {
+                error.textContent = `No sales history found for this product during ${periodName}.`;
+                error.style.display = 'block';
+                return;
+            }
+            
+            const head = document.getElementById('modalTableHead');
+            const body = document.getElementById('modalTableBody');
+            
+            head.innerHTML = `
+                <tr>
+                    <th>Date</th>
+                    <th>Invoice No</th>
+                    <th>DS ID</th>
+                    <th>Customer Name</th>
+                    <th style="text-align:right">Qty</th>
+                    <th style="text-align:right">Price</th>
+                    <th style="text-align:right">Total</th>
+                </tr>
+            `;
+            
+            body.innerHTML = list.map(item => `
+                <tr>
+                    <td style="white-space:nowrap">${item.date || '—'}</td>
+                    <td style="font-family:monospace; font-weight:600; color:#818cf8; white-space:nowrap">${item.invoice_no || '—'}</td>
+                    <td style="font-family:monospace; font-weight:600; color:#e2e8f0; white-space:nowrap">${item.ds_code || '—'}</td>
+                    <td style="white-space:normal; max-width:200px">${item.customer_name || '—'}</td>
+                    <td style="text-align:right; font-weight:600">${item.qty}</td>
+                    <td style="text-align:right">₹${parseFloat(item.rate).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>
+                    <td style="text-align:right; font-weight:600; color:#f59e0b">₹${parseFloat(item.total).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>
+                </tr>
+            `).join('');
+            
+            tableWrap.style.display = 'block';
+        })
+        .catch(err => {
+            loading.style.display = 'none';
+            error.textContent = "Failed to fetch stock-out history: " + err;
+            error.style.display = 'block';
+        });
+}
+
+function closeHistoryModal(event) {
+    document.getElementById('historyModal').style.display = 'none';
+}
+
+// Escape key listener to close modal — only fires when modal is actually open
+window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('historyModal').style.display !== 'none') {
+        closeHistoryModal();
+    }
+});
+
+// ── SPA nav ───────────────────────────────────────
+function navigateTo(url) {
+    document.body.style.opacity    = '0';
+    document.body.style.transition = 'opacity .25s ease-out';
+    setTimeout(() => { window.location.href = url; }, 260);
+}
+
+// ── Boot ──────────────────────────────────────────
+loadData();
+</script>
+</body>
+</html>
+
+

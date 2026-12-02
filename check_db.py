@@ -1,0 +1,1 @@
+import sqlite3; conn = sqlite3.connect('ledger.db'); c = conn.cursor(); c.execute("SELECT SUM(CAST(REPLACE(c19, ',', '') AS REAL)) FROM inventory WHERE c19 != '' AND UPPER(c3) != 'TOTAL'"); print('Qty:', c.fetchone()[0])

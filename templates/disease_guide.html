@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asclepius Health & Disease Guide — English & Mizo ṭawng</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --green: #10b981;
+            --green-glow: rgba(16, 185, 129, 0.25);
+            --amber: #f59e0b;
+            --red: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 30%, rgba(99, 102, 241, 0.15), transparent 30%),
+                radial-gradient(circle at 85% 70%, rgba(16, 185, 129, 0.12), transparent 30%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            animation: fadeInSPA 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeInSPA { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Main Layout */
+        .main-content {
+            flex: 1;
+            padding: 2.2rem 2.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            height: 100vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Top Header Bar with Language Switcher */
+        .top-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Language Switcher Button Group */
+        .lang-switch-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+        .lang-icon { font-size: 1.15rem; }
+        .lang-title-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .lang-toggle-btn-group {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3px;
+            border-radius: 20px;
+            gap: 3px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 0.45rem 1.1rem;
+            border-radius: 16px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+        .lang-btn:hover {
+            color: white;
+        }
+        .lang-btn.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc, #c084fc, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .hero p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* Quick Symptom Chips Carousel */
+        .quick-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.2rem;
+        }
+        .quick-chips-wrapper {
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding-bottom: 0.4rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-chips-wrapper::-webkit-scrollbar { height: 4px; }
+        .quick-chips-wrapper::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+        .symptom-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.55rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+        .symptom-chip:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+        }
+        .symptom-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 14px var(--accent-glow);
+            font-weight: 600;
+        }
+
+        /* Search & Filter Toolbar */
+        .tools-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 5;
+        }
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(99, 102, 241, 0.8);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.12);
+            border-radius: 16px;
+            padding: 1.1rem 1.2rem 1.1rem 3.4rem;
+            color: white;
+            font-size: 1.05rem;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .search-wrapper:focus-within .search-input {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow), 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        .sort-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 1rem 1.4rem;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            min-width: 170px;
+        }
+        .sort-select option { background: #0f172a; color: white; }
+
+        /* Category Nav */
+        .category-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        .cat-arrow {
+            flex-shrink: 0;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: white;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .cat-arrow:hover { background: rgba(99,102,241,0.3); border-color: rgba(99,102,241,0.5); }
+        .category-scroll {
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            flex: 1;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+            padding: 4px 2px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .cat-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            padding: 0.55rem 1.1rem;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+        .cat-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .cat-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        /* Result Meta */
+        .result-meta {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin-top: 0.2rem;
+        }
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .disease-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardFadeUp 0.35s ease-out forwards;
+            backdrop-filter: blur(8px);
+        }
+        .disease-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--card-accent, var(--accent));
+        }
+        .disease-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.18);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.4), 0 0 24px rgba(var(--card-accent-rgb, 99, 102, 241), 0.18);
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .card-simple-title {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #ffffff;
+        }
+        .card-cat-badge {
+            background: rgba(255,255,255,0.08);
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--card-accent, #a5b4fc);
+            white-space: nowrap;
+        }
+        .card-medical-tag {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.25rem 0.55rem;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        /* Layman explanation box */
+        .card-layman-box {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            color: #e0e7ff;
+            line-height: 1.5;
+        }
+        .card-layman-box strong { color: #818cf8; }
+
+        /* Symptoms Pills */
+        .symptoms-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .symptoms-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .symptom-pills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .sym-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        /* Products Preview */
+        .products-preview {
+            background: rgba(0,0,0,0.25);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .section-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .product-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.92rem;
+        }
+        .p-icon { font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
+        .p-details { display: flex; flex-direction: column; }
+        .p-name { color: #34d399; font-weight: 600; }
+        .p-dose { color: #94a3b8; font-size: 0.8rem; font-style: italic; }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .click-hint {
+            font-size: 0.86rem;
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .action-btns { display: flex; gap: 0.5rem; }
+        .icon-btn {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        .icon-btn:hover { background: rgba(99, 102, 241, 0.25); border-color: var(--accent); color: white; transform: scale(1.06); }
+        .btn-whatsapp { color: #25d366; }
+        .btn-whatsapp:hover { background: rgba(37, 211, 102, 0.2); border-color: #25d366; color: #25d366; }
+
+        /* Full Screen Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: #10172a;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        .modal-header {
+            padding: 2rem 2.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: sticky;
+            top: 0;
+            background: rgba(16, 23, 42, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: white;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        .modal-close:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
+        .modal-title { font-size: 1.9rem; font-weight: 700; margin: 0.4rem 0 0.3rem; color: white; }
+        .modal-subtitle { font-size: 0.95rem; color: #94a3b8; }
+        .modal-body { padding: 2rem 2.2rem; display: flex; flex-direction: column; gap: 1.8rem; }
+
+        /* Modal Info Sections */
+        .modal-card-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .modal-card-box h3 {
+            margin: 0 0 0.9rem 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .modal-list {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        .modal-list li {
+            display: flex; gap: 0.8rem; align-items: flex-start;
+            color: #cbd5e1; line-height: 1.55; font-size: 0.95rem;
+        }
+        .modal-list.diet li::before { content: '🥗'; font-size: 1.1rem; }
+        .modal-list.avoid li::before { content: '❌'; font-size: 1.1rem; }
+        .modal-list.exercise li::before { content: '🧘'; font-size: 1.1rem; }
+        .modal-list.symptoms li::before { content: '🔍'; font-size: 1.1rem; }
+
+        .tip-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 1.2rem 1.4rem;
+            border-radius: 0 14px 14px 0;
+            color: #a7f3d0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .tip-box strong { color: #34d399; font-size: 1.05rem; }
+
+        .disclaimer-box {
+            background: rgba(244, 63, 94, 0.08);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            color: #fda4af;
+            font-size: 0.88rem;
+            display: flex; gap: 0.75rem; align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            background: #10b981;
+            color: white;
+            padding: 1rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 9999;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Unified Sidebar */
+        .sidebar {
+            width: 280px !important;
+            flex-shrink: 0 !important;
+            background: #0b0f19 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 2rem 1.5rem !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+            z-index: 100 !important;
+        }
+        .sidebar .logo {
+            text-align: center !important;
+            padding: 0.5rem 0 1.5rem 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        }
+        .sidebar .logo img {
+            max-width: 85% !important;
+            height: auto !important;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(220,225,235,1) 100%) !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+        }
+        .nav-menu {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.4rem !important;
+        }
+        .nav-item {
+            padding: 0.85rem 1.1rem !important;
+            border-radius: 12px !important;
+            color: #94a3b8 !important;
+            font-weight: 500 !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.85rem !important;
+            font-size: 0.92rem !important;
+            text-decoration: none !important;
+            transition: all 0.2s ease !important;
+        }
+        .nav-item:hover { background: rgba(255, 255, 255, 0.06) !important; color: #ffffff !important; }
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.15) !important;
+            color: #818cf8 !important;
+            font-weight: 600 !important;
+            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.25) !important;
+        }
+
+        /* Mobile specific responsiveness */
+        @media (max-width: 768px) {
+            body { flex-direction: column !important; }
+            .sidebar {
+                width: 100% !important;
+                height: auto !important;
+                position: sticky !important;
+                top: 0 !important;
+                padding: 0.75rem 1rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                gap: 0.75rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+            }
+            .sidebar .logo { padding: 0 !important; margin: 0 !important; border-bottom: none !important; }
+            .sidebar .logo img { max-width: 110px !important; padding: 4px 6px !important; }
+            .nav-menu {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                gap: 0.4rem !important;
+                flex: 1 !important;
+                scrollbar-width: none !important;
+            }
+            .nav-menu::-webkit-scrollbar { display: none !important; }
+            .nav-item { padding: 0.5rem 0.8rem !important; font-size: 0.82rem !important; white-space: nowrap !important; }
+            
+            .main-content {
+                padding: 1.2rem 1rem !important;
+                height: auto !important;
+                min-height: calc(100vh - 65px) !important;
+            }
+            .hero h1 { font-size: 1.9rem !important; }
+            .hero p { font-size: 0.95rem !important; }
+            .top-header-row {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+            }
+            .lang-switch-container {
+                padding: 0.25rem 0.4rem 0.25rem 0.6rem !important;
+            }
+            .lang-btn {
+                padding: 0.35rem 0.75rem !important;
+                font-size: 0.8rem !important;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.1rem !important;
+            }
+            .modal-overlay { padding: 0 !important; align-items: flex-end !important; }
+            .modal-content { max-height: 88vh !important; border-radius: 24px 24px 0 0 !important; }
+            .modal-header { padding: 1.5rem 1.4rem 1.2rem !important; }
+            .modal-body { padding: 1.4rem 1.2rem !important; gap: 1.4rem !important; }
+            .modal-title { font-size: 1.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Asclepius Wellness">
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item" onclick="window.location.href='/'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/inventory'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                <span>Inventory Stock</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/inventory_master'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Inventory Master</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/invoice'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Invoice Generator</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/invoice_history'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Recent Invoices</span>
+            </li>
+            <li class="nav-item active" onclick="window.location.href='/disease_guide'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span>Disease Guide</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/mizoram_bronze'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>Mizoram Bonanza</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/stock_point_order'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span>Stock Point Order</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/purchase_history'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Purchase History</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/ledger_report'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>Ledger Report</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='/portal_sync'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <span>Portal Sync</span>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content" id="mainScroll">
+        <!-- Top Row with Language Switcher -->
+        <div class="top-header-row">
+            <div class="hero-badge" id="heroBadge">🌿 100% Ayurvedic Natural Solutions</div>
+            <div class="lang-switch-container">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-title-text" id="langLabel">Language:</span>
+                <div class="lang-toggle-btn-group">
+                    <button class="lang-btn active" id="btnLangEn" onclick="switchLanguage('en')">English</button>
+                    <button class="lang-btn" id="btnLangMizo" onclick="switchLanguage('mizo')">Mizo ṭawng</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h1 id="heroTitle">Simple Health & Disease Guide</h1>
+            <p id="heroSubtitle">Understand any health condition in plain everyday English & find the exact Asclepius products, diet, and dosage instructions.</p>
+        </div>
+
+        <!-- Quick Problem Filter Chips -->
+        <div class="quick-section-title" id="quickTitle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span id="quickTitleText">Quick Symptom & Problem Search (Click to filter):</span>
+        </div>
+        <div class="quick-chips-wrapper" id="quickChips">
+            <!-- Dynamic Chips Injected Here -->
+        </div>
+
+        <!-- Search & Sort Tools -->
+        <div class="tools-row">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by symptoms or disease (e.g. 'knee pain', 'sugar', 'hair fall', 'stone')..." oninput="handleSearch()">
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="handleSearch()">
+                <option value="az" id="optSortAz">Sort: A to Z</option>
+                <option value="za" id="optSortZa">Sort: Z to A</option>
+                <option value="products" id="optSortProds">Most Products First</option>
+            </select>
+        </div>
+
+        <!-- Category Horizontal Nav -->
+        <div class="category-nav">
+            <button class="cat-arrow" id="catPrev" onclick="scrollCats(-1)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="category-scroll" id="catScroll">
+                <!-- Injected via JS -->
+            </div>
+            <button class="cat-arrow" id="catNext" onclick="scrollCats(1)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+
+        <div class="result-meta" id="resultMeta">
+            <span id="resultsCount">Loading health solutions...</span>
+            <span id="activeFilterBadge" style="display:none; color:#818cf8; font-weight:600; cursor:pointer;" onclick="clearAllFilters()">✖ Clear Filter</span>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="cardsGrid">
+            <!-- Dynamic Cards Injected Here -->
+        </div>
+    </main>
+
+    <!-- Modal Popup for Deep Breakdown -->
+    <div class="modal-overlay" id="diseaseModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal(true)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <span class="card-cat-badge" id="modalCat">Category</span>
+                    <span class="card-medical-tag" id="modalMedTag">🩺 Medical Term</span>
+                </div>
+                <h2 class="modal-title" id="modalTitle">Disease Name</h2>
+                <div class="modal-subtitle" id="modalSubtitle">Simple explanation will appear here</div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg">Copied to clipboard!</div>
+
+    <!-- Server-Side Pre-Hydration Data (Instant Mobile Loading) -->
+    <script id="serverDataDiseases" type="application/json">
+        {{ initial_diseases | tojson | safe }}
+    </script>
+    <script id="serverDataCategories" type="application/json">
+        {{ initial_categories | tojson | safe }}
+    </script>
+
+    <script>
+        const CAT_COLORS = {
+            'General': '139, 92, 246',
+            'Respiratory': '6, 182, 212',
+            'Gastrointestinal': '245, 158, 11',
+            'NEUROLOGICAL': '168, 85, 247',
+            'PSYCHIATRIC': '236, 72, 153',
+            'Musculoskeletal': '249, 115, 22',
+            'Autoimmune': '239, 68, 68',
+            'Renal & Genitourinary Diseases': '59, 130, 246',
+            'HEMATOLOGICAL': '220, 38, 38',
+            'DERMATOLOGICAL': '132, 204, 22',
+            'ONCOLOGICAL (supportive/complementary care)': '124, 58, 237',
+            'INFECTIOUS (CHRONIC)': '22, 163, 74',
+            'OPHTHALMOLOGICAL': '8, 145, 178',
+            'OTOLARYNGOLOGICAL': '217, 119, 6',
+            'default': '99, 102, 241'
+        };
+
+        const I18N = {
+            en: {
+                badge: '🌿 100% Ayurvedic Natural Solutions',
+                heroTitle: 'Simple Health & Disease Guide',
+                heroSubtitle: 'Understand any health condition in plain everyday English & find the exact Asclepius products, diet, and dosage instructions.',
+                langLabel: 'Language:',
+                quickTitle: 'Quick Symptom & Problem Search (Click to filter):',
+                searchPlaceholder: "Search by symptoms or disease (e.g. 'knee pain', 'sugar', 'hair fall', 'stone')...",
+                sortAz: 'Sort: A to Z',
+                sortZa: 'Sort: Z to A',
+                sortProds: 'Most Products First',
+                allCategories: 'All Categories',
+                showingCount: (count, total) => `Showing ${count} matching health solutions`,
+                showingAll: (total) => `Showing all ${total} conditions`,
+                noMatchTitle: 'No exact match found',
+                noMatchDesc: "Try searching common terms like 'knee pain', 'sugar', 'gas', 'hair fall', or select from the quick problem buttons above.",
+                showAllBtn: 'Show All Conditions',
+                clearFilter: '✖ Clear Filter',
+                inSimpleWords: 'In Simple Words:',
+                commonSigns: 'Common Signs & Symptoms:',
+                suggestedProducts: 'Suggested Ayurvedic Products:',
+                moreProducts: (n) => `+ ${n} more recommended products (click card)`,
+                noProducts: 'Consult Ayurvedic specialist for exact products.',
+                viewProtocol: 'View Complete Protocol & Diet →',
+                modalAbout: '💡 Understanding This Condition (In Simple Words)',
+                modalSymptoms: '🔍 Common Signs & Symptoms Checklist',
+                modalProducts: '🌿 Recommended Ayurvedic Products & Dosage Schedule',
+                dayNightProtocol: '🌅 Daytime / 🌙 Night Protocol',
+                dosageLabel: '🥄 Recommended Dosage:',
+                keyHerbs: 'Key Herbs:',
+                homeTip: '🍵 Natural Home Remedy Tip:',
+                diet: '🥗 Recommended Diet (What to Eat & Drink)',
+                avoid: '⚠️ Foods to Avoid (Strict Precautions)',
+                exercise: '🧘 Daily Exercise & Yoga Protocol',
+                disclaimer: 'Advisory Disclaimer:',
+                whatsappBtn: 'Share Protocol on WhatsApp',
+                toastCopied: 'Copied to clipboard!',
+                quickChips: [
+                    { term: 'joint pain', label: '🦴 Knee & Joint Pain' },
+                    { term: 'acidity', label: '🍽️ Acidity, Gas & Bloating' },
+                    { term: 'sugar', label: '🍬 High Sugar & Diabetes' },
+                    { term: 'high bp', label: '🫀 High BP & Heart Care' },
+                    { term: 'constipation', label: '🚽 Constipation, Piles & Fissure' },
+                    { term: 'hair loss', label: '💇 Hair Fall & Baldness' },
+                    { term: 'skin allergy', label: '🌿 Skin Allergy & Itching' },
+                    { term: 'asthma', label: '🫁 Asthma, Wheezing & Cough' },
+                    { term: 'stone', label: '🪨 Kidney & Gallbladder Stones' },
+                    { term: 'pcos', label: "🌸 Women's Health & PCOS" },
+                    { term: 'fatty liver', label: '🛡️ Fatty Liver & Digestion' },
+                    { term: 'low blood', label: '🩸 Low Blood & Weakness' },
+                    { term: 'weight loss', label: '🏃 Weight Loss & Belly Fat' },
+                    { term: 'insomnia', label: '🧠 Stress, Headaches & Insomnia' },
+                    { term: 'cataract', label: '👁️ Eyesight & Cataract Support' }
+                ]
+            },
+            mizo: {
+                badge: '🌿 100% Ayurvedic Damdawi Tha',
+                heroTitle: 'Hriselna & Natna Inenkawlna Guide',
+                heroSubtitle: 'I natna hriatfiahna awlsam leh Asclepius damdawi, chaw ei dan leh a ei zat tur chiang taka hriatna.',
+                langLabel: 'Ṭawng:',
+                quickTitle: 'Natna & A Lanna Hmeh Chhuahna (Hmet la zawng rawh):',
+                searchPlaceholder: "Natna emaw a lanna zawng rawh (e.g. 'ruhseg na', 'zunthlum', 'pum na', 'thisen sang', 'kal lung', 'sam tla')...",
+                sortAz: 'A atanga Z',
+                sortZa: 'Z atanga A',
+                sortProds: 'Damdawi Tam Danin',
+                allCategories: 'Category Zawng Zawng',
+                showingCount: (count, total) => `Natna ${count} zawn hmuh a ni`,
+                showingAll: (total) => `Natna zawng zawng ${total} hmuh a ni`,
+                noMatchTitle: 'Zawn hmuh a awm rih lo',
+                noMatchDesc: "Khawngaihin thumal awlsam zawk hmang rawh (e.g. 'ruhseg na', 'zunthlum', 'pum na', 'thisen sang') emaw chunga button hi hmet rawh.",
+                showAllBtn: 'Natna Zawng Zawng En Rawh',
+                clearFilter: '✖ Filter Tithi rawh',
+                inSimpleWords: 'Hriatfiahna Awlsam:',
+                commonSigns: 'A Lanna Tlangpui:',
+                suggestedProducts: 'Asclepius Damdawi Rawttute:',
+                moreProducts: (n) => `+ Damdawi ${n} dang a awm (hmet rawh)`,
+                noProducts: 'Ayurvedic Doctor rawn rawh.',
+                viewProtocol: 'Chipchiar zawk enna →',
+                modalAbout: '💡 He Natna Hriatfiahna (Awlsam Takin)',
+                modalSymptoms: '🔍 Natna Lanna Tlangpui (Signs & Symptoms)',
+                modalProducts: '🌿 Asclepius Damdawi & Ei Dan Tur (Recommended Products)',
+                dayNightProtocol: '🌅 Chhun / 🌙 Zan Protocol',
+                dosageLabel: '🥄 Ei Zat Tur (Dosage):',
+                keyHerbs: 'Damdawi Hnahthlak (Key Herbs):',
+                homeTip: '🍵 In Lama Inenkawlna Tha (Home Remedy Tip):',
+                diet: '🥗 Chaw Ei Tur (Recommended Diet):',
+                avoid: '⚠️ Ei Loh Tur / Insum Tur (Foods to Avoid):',
+                exercise: '🧘 Taksa Sawizawina & Yoga (Exercise):',
+                disclaimer: 'Hriattirna / Disclaimer:',
+                whatsappBtn: 'WhatsApp-ah Thawn Rawh',
+                toastCopied: 'Clipboard-ah copy a ni ta!',
+                quickChips: [
+                    { term: 'ruhseg na', label: '🦴 Ruhseg & Khup Na' },
+                    { term: 'pum thip', label: '🍽️ Pum Na, Thip & Acidity' },
+                    { term: 'zunthlum', label: '🍬 Zunthlum (Diabetes)' },
+                    { term: 'thisen sang', label: '🫀 Thisen Sang & Thinlung' },
+                    { term: 'ek khal', label: '🚽 Ek Khal, Piles & Mawng Na' },
+                    { term: 'sam tla', label: '💇 Sam Tla & Lu Kawlh' },
+                    { term: 'vun thak', label: '🌿 Vun Thak, Ro & Phun' },
+                    { term: 'thawkchham', label: '🫁 Thawkchham & Khuh (Asthma)' },
+                    { term: 'lung', label: '🪨 Mit Lung & Kal Lung (Stones)' },
+                    { term: 'periods', label: "🌸 Hmeichhe Natna & Periods" },
+                    { term: 'thin thau', label: '🛡️ Thin Thau (Fatty Liver)' },
+                    { term: 'thisen tlem', label: '🩸 Thisen Tlem & Chau' },
+                    { term: 'thau', label: '🏃 Thau Tihhniam (Weight Loss)' },
+                    { term: 'muttheihloh', label: '🧠 Rilru Hah & Muttheihloh' },
+                    { term: 'mit', label: '👁️ Mit Fiahlo & Mit Del' }
+                ]
+            }
+        };
+
+        // Safe localStorage reader for Mobile Safari Private Mode
+        function getSavedLang() {
+            try {
+                return localStorage.getItem('disease_guide_lang') || 'en';
+            } catch (e) {
+                return 'en';
+            }
+        }
+        function saveLang(lang) {
+            try {
+                localStorage.setItem('disease_guide_lang', lang);
+            } catch (e) {}
+        }
+
+        let currentLang = getSavedLang();
+        let allDiseases = [];
+        let currentFilter = '';
+        let categoriesList = [];
+
+        function init() {
+            try {
+                // 1. First check pre-hydrated server data (Instant, 0ms render)
+                let preDiseases = [];
+                let preCats = [];
+                try {
+                    const dEl = document.getElementById('serverDataDiseases');
+                    const cEl = document.getElementById('serverDataCategories');
+                    if (dEl && dEl.textContent.trim()) preDiseases = JSON.parse(dEl.textContent.trim());
+                    if (cEl && cEl.textContent.trim()) preCats = JSON.parse(cEl.textContent.trim());
+                } catch (pe) {
+                    console.warn("Pre-hydration parse notice:", pe);
+                }
+
+                if (preDiseases && preDiseases.length > 0) {
+                    allDiseases = preDiseases;
+                    categoriesList = preCats || [];
+                    applyLanguage(currentLang);
+                    checkUrlParamAndSearch();
+                }
+
+                // 2. Fetch asynchronously in background (for updates / fallback)
+                fetch('/api/disease_guide')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data && data.diseases && data.diseases.length > 0) {
+                            allDiseases = data.diseases;
+                            categoriesList = data.categories || [];
+                            applyLanguage(currentLang);
+                            checkUrlParamAndSearch();
+                        }
+                    })
+                    .catch(err => {
+                        console.warn("Async fetch notice:", err);
+                        // If pre-hydrated data exists, we are already rendering!
+                        if (!allDiseases || allDiseases.length === 0) {
+                            document.getElementById('cardsGrid').innerHTML = '<p style="color:#ef4444; padding:2rem;">Could not connect to server. Please check internet connection.</p>';
+                        }
+                    });
+
+            } catch (err) {
+                console.error("Init Error:", err);
+            }
+        }
+
+        function checkUrlParamAndSearch() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const q = urlParams.get('q');
+                if (q) {
+                    const input = document.getElementById('searchInput');
+                    if (input) input.value = q;
+                }
+            } catch (e) {}
+            handleSearch();
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            saveLang(lang);
+            applyLanguage(lang);
+            handleSearch();
+        }
+
+        function applyLanguage(lang) {
+            const t = I18N[lang] || I18N.en;
+
+            // Update Header Switcher active states
+            const btnEn = document.getElementById('btnLangEn');
+            const btnMizo = document.getElementById('btnLangMizo');
+            if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+            if (btnMizo) btnMizo.classList.toggle('active', lang === 'mizo');
+
+            // Update static strings
+            const badge = document.getElementById('heroBadge');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSub = document.getElementById('heroSubtitle');
+            const langLbl = document.getElementById('langLabel');
+            const qTitle = document.getElementById('quickTitleText');
+            const sInput = document.getElementById('searchInput');
+            const sAz = document.getElementById('optSortAz');
+            const sZa = document.getElementById('optSortZa');
+            const sProds = document.getElementById('optSortProds');
+            const aBadge = document.getElementById('activeFilterBadge');
+
+            if (badge) badge.textContent = t.badge;
+            if (heroTitle) heroTitle.textContent = t.heroTitle;
+            if (heroSub) heroSub.textContent = t.heroSubtitle;
+            if (langLbl) langLbl.textContent = t.langLabel;
+            if (qTitle) qTitle.textContent = t.quickTitle;
+            if (sInput) sInput.placeholder = t.searchPlaceholder;
+            if (sAz) sAz.textContent = t.sortAz;
+            if (sZa) sZa.textContent = t.sortZa;
+            if (sProds) sProds.textContent = t.sortProds;
+            if (aBadge) aBadge.textContent = t.clearFilter;
+
+            // Render Quick Chips
+            const chipsWrapper = document.getElementById('quickChips');
+            if (chipsWrapper) {
+                let chipsHtml = '';
+                t.quickChips.forEach(c => {
+                    chipsHtml += `<button class="symptom-chip" onclick="quickFilter('${c.term}', this)">${c.label}</button>`;
+                });
+                chipsWrapper.innerHTML = chipsHtml;
+            }
+
+            // Render Category Pills
+            renderCategoryPills(categoriesList);
+        }
+
+        function renderCategoryPills(cats) {
+            const t = I18N[currentLang] || I18N.en;
+            const container = document.getElementById('catScroll');
+            if (!container) return;
+            let html = `<button class="cat-btn ${currentFilter === '' ? 'active' : ''}" onclick="setCategory('', this)">${t.allCategories}</button>`;
+            cats.forEach(c => {
+                const isActive = (currentFilter === c) ? 'active' : '';
+                html += `<button class="cat-btn ${isActive}" onclick="setCategory('${c.replace(/'/g,"\\'")}', this)">${c}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function setCategory(cat, btnElem) {
+            currentFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            if (btnElem) btnElem.classList.add('active');
+            handleSearch();
+        }
+
+        function quickFilter(term, chipElem) {
+            const input = document.getElementById('searchInput');
+            if (chipElem.classList.contains('active')) {
+                chipElem.classList.remove('active');
+                if (input) input.value = '';
+            } else {
+                document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('active'));
+                chipElem.classList.add('active');
+                if (input) input.value = term;
+            }
+            handleSearch();
+        }
+
+        function clearAllFilters() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            currentFilter = '';
+            document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            const firstCat = document.querySelector('.cat-btn');
+            if (firstCat) firstCat.classList.add('active');
+            handleSearch();
+        }
+
+        function handleSearch() {
+            const t = I18N[currentLang] || I18N.en;
+            const input = document.getElementById('searchInput');
+            const query = input ? input.value.toLowerCase().trim() : '';
+            const sortEl = document.getElementById('sortSelect');
+            const sortVal = sortEl ? sortEl.value : 'az';
+
+            let filtered = [...allDiseases];
+
+            if (currentFilter) {
+                filtered = filtered.filter(d => d.category_name === currentFilter);
+            }
+
+            if (query) {
+                const searchWords = query.split(' ').filter(w => w.length > 0);
+                filtered = filtered.filter(d => {
+                    const simpleNameEn = String(d.simple_name_en || d.simple_name || '').toLowerCase();
+                    const simpleNameMizo = String(d.simple_name_mizo || '').toLowerCase();
+                    const medName = String(d.disease_name || '').toLowerCase();
+                    const expEn = String(d.layman_explanation_en || d.layman_explanation || '').toLowerCase();
+                    const expMizo = String(d.layman_explanation_mizo || '').toLowerCase();
+                    const tagsEn = String(d.search_tags_en || d.search_tags || '').toLowerCase();
+                    const tagsMizo = String(d.search_tags_mizo || '').toLowerCase();
+                    const category = String(d.category_name || '').toLowerCase();
+                    const symptomsEn = (d.symptoms_en || d.symptoms || []).join(' ').toLowerCase();
+                    const symptomsMizo = (d.symptoms_mizo || []).join(' ').toLowerCase();
+
+                    const combined = `${simpleNameEn} ${simpleNameMizo} ${medName} ${expEn} ${expMizo} ${tagsEn} ${tagsMizo} ${category} ${symptomsEn} ${symptomsMizo}`;
+                    return searchWords.every(word => combined.includes(word));
+                });
+            }
+
+            // Sort
+            filtered.sort((a, b) => {
+                const isMizo = currentLang === 'mizo';
+                const nameA = (isMizo ? a.simple_name_mizo : a.simple_name_en) || a.simple_name || a.disease_name || '';
+                const nameB = (isMizo ? b.simple_name_mizo : b.simple_name_en) || b.simple_name || b.disease_name || '';
+                if (sortVal === 'az') return nameA.localeCompare(nameB);
+                if (sortVal === 'za') return nameB.localeCompare(nameA);
+                if (sortVal === 'products') {
+                    const lenA = (a.final_recommended_products || a.recommended_wellness_products || []).length;
+                    const lenB = (b.final_recommended_products || b.recommended_wellness_products || []).length;
+                    return lenB - lenA;
+                }
+                return 0;
+            });
+
+            renderCards(filtered, query);
+        }
+
+        function renderCards(list, query) {
+            const t = I18N[currentLang] || I18N.en;
+            const isMizo = currentLang === 'mizo';
+            const grid = document.getElementById('cardsGrid');
+            const countLabel = document.getElementById('resultsCount');
+            const activeFilter = document.getElementById('activeFilterBadge');
+
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (activeFilter) {
+                activeFilter.style.display = (query || currentFilter) ? 'inline-block' : 'none';
+            }
+
+            if (list.length === 0) {
+                if (countLabel) countLabel.textContent = query ? `${t.noMatchTitle} "${query}"` : t.noMatchTitle;
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; padding: 4rem 2rem; text-align: center; color: #94a3b8;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                        <h3 style="color:white; font-size:1.4rem; margin:0 0 0.5rem;">${t.noMatchTitle}</h3>
+                        <p>${t.noMatchDesc}</p>
+                        <button class="symptom-chip" onclick="clearAllFilters()" style="margin: 1.5rem auto 0; background: var(--accent);">${t.showAllBtn}</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (countLabel) {
+                countLabel.textContent = query || currentFilter ? t.showingCount(list.length, allDiseases.length) : t.showingAll(list.length);
+            }
+
+            list.forEach((d, idx) => {
+                const simpleTitle = (isMizo ? d.simple_name_mizo : d.simple_name_en) || d.simple_name || d.disease_name || 'Health Condition';
+                const medName = d.disease_name || '';
+                const cat = d.category_name || 'General';
+                const colorRGB = CAT_COLORS[cat] || CAT_COLORS['default'];
+                const explanation = (isMizo ? d.layman_explanation_mizo : d.layman_explanation_en) || d.layman_explanation || 'Natural Ayurvedic protocol.';
+                const symptoms = (isMizo ? d.symptoms_mizo : d.symptoms_en) || d.symptoms || [];
+
+                const prods = d.final_recommended_products || d.recommended_wellness_products || [];
+                let prodsHtml = prods.slice(0, 3).map(p => {
+                    const pName = typeof p === 'string' ? p : (p.product || p.name || p.product_name);
+                    const pDose = p.specific_dosage || p.dosage || p.how_to_take || 'As directed';
+                    return `
+                        <div class="product-item">
+                            <span class="p-icon">🌿</span>
+                            <div class="p-details">
+                                <span class="p-name">${pName}</span>
+                                <span class="p-dose">${pDose.length > 70 ? pDose.slice(0, 70) + '…' : pDose}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                if (prods.length > 3) {
+                    prodsHtml += `<div style="color:#818cf8; font-size:0.82rem; font-weight:600; margin-top:0.4rem; text-align:center;">${t.moreProducts(prods.length - 3)}</div>`;
+                }
+                if (!prodsHtml) prodsHtml = `<div style="color:#94a3b8; font-size:0.85rem;">${t.noProducts}</div>`;
+
+                let symptomsHtml = '';
+                if (symptoms.length > 0) {
+                    const pills = symptoms.slice(0, 3).map(s => `<span class="sym-pill">${s}</span>`).join('');
+                    symptomsHtml = `
+                        <div class="symptoms-box">
+                            <div class="symptoms-title">🔍 ${t.commonSigns}</div>
+                            <div class="symptom-pills-list">${pills}</div>
+                        </div>
+                    `;
+                }
+
+                const delay = Math.min(idx * 0.02, 0.8).toFixed(2);
+                const globalIdx = d.id !== undefined ? d.id : idx;
+
+                const cardHtml = `
+                    <div class="disease-card" style="animation-delay: ${delay}s; --card-accent: rgb(${colorRGB}); --card-accent-rgb: ${colorRGB};" onclick="openModal(${globalIdx})">
+                        <div class="card-header">
+                            <div class="card-top-row">
+                                <h3 class="card-simple-title">${simpleTitle}</h3>
+                                <span class="card-cat-badge" style="background: rgba(${colorRGB}, 0.15); color: rgb(${colorRGB}); border: 1px solid rgba(${colorRGB},0.35);">${cat}</span>
+                            </div>
+                            <div class="card-medical-tag">🩺 Medical Term: <strong>${medName}</strong></div>
+                        </div>
+
+                        <div class="card-layman-box">
+                            <strong>💡 ${t.inSimpleWords}</strong> ${explanation}
+                        </div>
+
+                        ${symptomsHtml}
+
+                        <div class="products-preview">
+                            <div class="section-label">🌿 ${t.suggestedProducts}</div>
+                            ${prodsHtml}
+                        </div>
+
+                        <div class="card-footer">
+                            <span class="click-hint">${t.viewProtocol}</span>
+                            <div class="action-btns" onclick="event.stopPropagation()">
+                                <button class="icon-btn btn-whatsapp" onclick="shareWhatsApp(${globalIdx})" title="WhatsApp">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                                </button>
+                                <button class="icon-btn" onclick="copyProtocol(${globalIdx})" title="Copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        async function openModal(globalIdx) {
+            const t = I18N[currentLang] || I18N.en;
+            const isMizo = currentLang === 'mizo';
+            const d = allDiseases.find(x => x.id === globalIdx) || allDiseases[globalIdx];
+            if (!d) return;
+
+            let fullData = d;
+            try {
+                const res = await fetch('/api/disease_guide/' + globalIdx);
+                if (res.ok) fullData = await res.json();
+            } catch (e) {
+                console.warn("Could not fetch full details, using cached.");
+            }
+
+            const simpleTitle = (isMizo ? fullData.simple_name_mizo : fullData.simple_name_en) || fullData.simple_name || fullData.disease_name || 'Health Condition';
+            const medName = fullData.disease_name || '';
+            const cat = fullData.category_name || 'General';
+            const colorRGB = CAT_COLORS[cat] || CAT_COLORS['default'];
+            const explanation = (isMizo ? fullData.layman_explanation_mizo : fullData.layman_explanation_en) || fullData.layman_explanation || 'Natural Ayurvedic protocol.';
+            const symptoms = (isMizo ? fullData.symptoms_mizo : fullData.symptoms_en) || fullData.symptoms || [];
+
+            document.getElementById('modalTitle').textContent = simpleTitle;
+            document.getElementById('modalSubtitle').textContent = explanation;
+            
+            const catBadge = document.getElementById('modalCat');
+            catBadge.textContent = cat;
+            catBadge.style.background = `rgba(${colorRGB}, 0.2)`;
+            catBadge.style.color = `rgb(${colorRGB})`;
+            catBadge.style.borderColor = `rgba(${colorRGB}, 0.5)`;
+
+            document.getElementById('modalMedTag').innerHTML = `🩺 Medical Term: <strong>${medName}</strong>`;
+
+            // Build Products Section
+            const prods = fullData.final_recommended_products || fullData.recommended_wellness_products || [];
+            let prodsHtml = prods.map((p, i) => {
+                const pName = typeof p === 'string' ? p : (p.product || p.name || p.product_name);
+                const pDose = p.specific_dosage || p.dosage || p.how_to_take || 'Take as advised';
+                const pIngs = (p.ingredients || p.key_ingredients) ? `<div style="color:#94a3b8; font-size:0.85rem; margin-top:0.5rem; line-height:1.4;"><strong>${t.keyHerbs}</strong> ${typeof p.ingredients === 'string' ? p.ingredients : (p.ingredients || p.key_ingredients).join(', ')}</div>` : '';
+                return `
+                    <div style="background: rgba(0,0,0,0.35); padding: 1.2rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+                            <div style="color: #34d399; font-weight: 700; font-size: 1.15rem;">${i+1}. ${pName}</div>
+                            <span style="background:rgba(16,185,129,0.15); color:#10b981; font-size:0.78rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:6px;">${t.dayNightProtocol}</span>
+                        </div>
+                        <div style="color: #e2e8f0; font-size: 0.95rem; line-height: 1.5; background: rgba(255,255,255,0.03); padding: 0.6rem 0.8rem; border-radius: 8px; margin-top: 0.4rem;">
+                            <strong>${t.dosageLabel}</strong> ${pDose}
+                        </div>
+                        ${pIngs}
+                    </div>
+                `;
+            }).join('');
+            if (!prodsHtml) prodsHtml = `<p>${t.noProducts}</p>`;
+
+            let html = `
+                <div class="modal-card-box" style="background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.25);">
+                    <h3 style="color:#818cf8;">${t.modalAbout}</h3>
+                    <p style="margin:0; color:#e0e7ff; line-height:1.6; font-size:1rem;">${explanation}</p>
+                </div>
+            `;
+
+            if (symptoms.length > 0) {
+                const symLi = symptoms.map(s => `<li>${s}</li>`).join('');
+                html += `
+                    <div class="modal-card-box">
+                        <h3>${t.modalSymptoms}</h3>
+                        <ul class="modal-list symptoms">${symLi}</ul>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="modal-card-box">
+                    <h3 style="color:#34d399;">${t.modalProducts}</h3>
+                    <div style="display:flex; flex-direction:column; gap:1rem;">${prodsHtml}</div>
+                </div>
+            `;
+
+            if (fullData.ayurvedic_tip) {
+                html += `
+                    <div class="tip-box">
+                        <strong>${t.homeTip}</strong><br>
+                        ${fullData.ayurvedic_tip}
+                    </div>
+                `;
+            }
+
+            if (fullData.diet && fullData.diet.length > 0) {
+                const dietArr = Array.isArray(fullData.diet) ? fullData.diet : [fullData.diet];
+                html += `
+                    <div class="modal-card-box">
+                        <h3 style="color:#34d399;">${t.diet}</h3>
+                        <ul class="modal-list diet">${dietArr.map(d => `<li>${d}</li>`).join('')}</ul>
+                    </div>
+                `;
+            }
+
+            if (fullData.things_to_avoid && fullData.things_to_avoid.length > 0) {
+                const avoidArr = Array.isArray(fullData.things_to_avoid) ? fullData.things_to_avoid : [fullData.things_to_avoid];
+                html += `
+                    <div class="modal-card-box" style="border-color: rgba(239, 68, 68, 0.3);">
+                        <h3 style="color:#f87171;">${t.avoid}</h3>
+                        <ul class="modal-list avoid">${avoidArr.map(a => `<li>${a}</li>`).join('')}</ul>
+                    </div>
+                `;
+            }
+
+            if (fullData.exercise && fullData.exercise.length > 0) {
+                const exArr = Array.isArray(fullData.exercise) ? fullData.exercise : [fullData.exercise];
+                html += `
+                    <div class="modal-card-box">
+                        <h3 style="color:#a78bfa;">${t.exercise}</h3>
+                        <ul class="modal-list exercise">${exArr.map(e => `<li>${e}</li>`).join('')}</ul>
+                    </div>
+                `;
+            }
+
+            if (fullData.disclaimer) {
+                html += `
+                    <div class="disclaimer-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <div><strong>${t.disclaimer}</strong> ${fullData.disclaimer}</div>
+                    </div>
+                `;
+            }
+
+            // WhatsApp Share Footer in Modal
+            html += `
+                <div style="display:flex; justify-content:center; margin-top:1rem;">
+                    <button onclick="shareWhatsApp(${globalIdx})" style="background:#25d366; color:white; border:none; padding:0.9rem 2rem; border-radius:14px; font-weight:700; font-size:1.05rem; cursor:pointer; display:flex; align-items:center; gap:0.6rem; font-family:inherit; box-shadow:0 8px 20px rgba(37,211,102,0.3);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        ${t.whatsappBtn}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('diseaseModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(force=false) {
+            if (force === true || (event && event.target.id === 'diseaseModal')) {
+                document.getElementById('diseaseModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal(true);
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function copyProtocol(globalIdx) {
+            const t = I18N[currentLang] || I18N.en;
+            const isMizo = currentLang === 'mizo';
+            const d = allDiseases.find(x => x.id === globalIdx) || allDiseases[globalIdx];
+            if (!d) return;
+            const prods = d.final_recommended_products || d.recommended_wellness_products || [];
+            
+            const simpleTitle = (isMizo ? d.simple_name_mizo : d.simple_name_en) || d.simple_name || d.disease_name;
+            const explanation = (isMizo ? d.layman_explanation_mizo : d.layman_explanation_en) || d.layman_explanation || '';
+
+            let txt = isMizo ? `🌿 *Asclepius Inenkawlna Tha*\n` : `🌿 *Asclepius Wellness Solution*\n`;
+            txt += isMizo ? `📌 *Natna:* ${simpleTitle}\n` : `📌 *Condition:* ${simpleTitle}\n`;
+            txt += `🩺 *Medical Term:* ${d.disease_name}\n`;
+            txt += isMizo ? `💡 *Hriatfiahna:* ${explanation}\n\n` : `💡 *Explanation:* ${explanation}\n\n`;
+            txt += isMizo ? `💊 *Asclepius Damdawi & Ei Zat Tur:*\n` : `💊 *Recommended Ayurvedic Products & Dosage:*\n`;
+            prods.forEach((p, i) => {
+                const pName = typeof p === 'string' ? p : (p.product || p.name || p.product_name);
+                const pDose = p.specific_dosage || p.dosage || p.how_to_take || 'As directed';
+                txt += `${i+1}. *${pName}* — ${pDose}\n`;
+            });
+            if (d.ayurvedic_tip) {
+                txt += isMizo ? `\n🍵 *In Lama Tih Tur:* ${d.ayurvedic_tip}\n` : `\n🍵 *Natural Home Tip:* ${d.ayurvedic_tip}\n`;
+            }
+            navigator.clipboard.writeText(txt).then(() => showToast(t.toastCopied));
+        }
+
+        function shareWhatsApp(globalIdx) {
+            const isMizo = currentLang === 'mizo';
+            const d = allDiseases.find(x => x.id === globalIdx) || allDiseases[globalIdx];
+            if (!d) return;
+            const prods = d.final_recommended_products || d.recommended_wellness_products || [];
+            
+            const simpleTitle = (isMizo ? d.simple_name_mizo : d.simple_name_en) || d.simple_name || d.disease_name;
+            const explanation = (isMizo ? d.layman_explanation_mizo : d.layman_explanation_en) || d.layman_explanation || '';
+
+            let txt = isMizo ? `🌿 *Asclepius Inenkawlna Tha*\n` : `🌿 *Asclepius Wellness Solution*\n`;
+            txt += isMizo ? `📌 *Natna:* ${simpleTitle}\n` : `📌 *Health Condition:* ${simpleTitle}\n`;
+            txt += `🩺 *Medical Term:* ${d.disease_name}\n`;
+            txt += isMizo ? `💡 *Hriatfiahna Awlsam:* ${explanation}\n\n` : `💡 *In Simple Words:* ${explanation}\n\n`;
+            txt += isMizo ? `💊 *Asclepius Damdawi & Ei Zat Tur:*\n` : `💊 *Recommended Ayurvedic Products & Dosage:*\n`;
+            prods.forEach((p, i) => {
+                const pName = typeof p === 'string' ? p : (p.product || p.name || p.product_name);
+                const pDose = p.specific_dosage || p.dosage || p.how_to_take || 'As directed';
+                txt += `• *${pName}*:\n  ↳ ${pDose}\n`;
+            });
+            if (d.ayurvedic_tip) {
+                txt += isMizo ? `\n🍵 *In Lama Inenkawlna Tip:* ${d.ayurvedic_tip}\n` : `\n🍵 *Natural Home Tip:* ${d.ayurvedic_tip}\n`;
+            }
+            if (d.diet && d.diet.length > 0) {
+                const dietArr = Array.isArray(d.diet) ? d.diet : [d.diet];
+                txt += isMizo ? `\n🥗 *Chaw Ei Tur:* ${dietArr.slice(0, 3).join(', ')}\n` : `\n🥗 *Recommended Diet:* ${dietArr.slice(0, 3).join(', ')}\n`;
+            }
+            if (d.things_to_avoid && d.things_to_avoid.length > 0) {
+                const avoidArr = Array.isArray(d.things_to_avoid) ? d.things_to_avoid : [d.things_to_avoid];
+                txt += isMizo ? `\n⚠️ *Ei Loh Tur (Insum Tur):* ${avoidArr.slice(0, 3).join(', ')}\n` : `\n⚠️ *Foods to Avoid:* ${avoidArr.slice(0, 3).join(', ')}\n`;
+            }
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        const catScrollEl = document.getElementById('catScroll');
+        function scrollCats(direction) {
+            if (!catScrollEl) return;
+            catScrollEl.scrollBy({ left: direction * 280, behavior: 'smooth' });
+        }
+
+        // Run instantly when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
