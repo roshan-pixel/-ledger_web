@@ -1025,7 +1025,7 @@
                         <th style="text-align:center; width:95px;">Status</th>
                         <th style="text-align:center; width:140px;">Dispatched</th>
                         <th style="width:150px;">Remark</th>
-                        <th style="text-align:center; width:110px;">Action</th>
+                        <th style="text-align:center; width:110px; position:sticky; right:0; z-index:2; background:var(--surface);">Action</th>
                     </tr>
                 </thead>
                 <tbody id="historyBody">
@@ -1319,7 +1319,7 @@
                         ${remarkBtnContent}
                     </button>
                 </td>
-                <td style="text-align:center;">
+                <td style="text-align:center; position:sticky; right:0; z-index:1; background:var(--surface);">
                     <div style="display:inline-flex; gap:0.4rem; justify-content:center; align-items:center;">
                         ${!isDispatched && inv.status !== 'cancelled' && (!inv.portal_saved || inv.portal_saved == 0) ? `
                             <button class="btn-action-table btn-resubmit-portal" id="resubmit-btn-${inv.id}" onclick="event.stopPropagation(); resubmitToPortal(${inv.id}, '${inv.invoice_no || ''}', this)" title="Push / Resubmit ${inv.invoice_no || ''} to AWPL Portal">
