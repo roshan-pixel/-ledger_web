@@ -25,6 +25,17 @@ def _norm_name(name):
     n = re.sub(r'\[\d+\]', '', str(name)).replace('-', '').strip().upper()
     return re.sub(r'\s+', ' ', n)
 
+def load_sp_map():
+    """{product_code: SP} from sp_data.txt (lines: S.No Code NAME DP SP RSP)."""
+    sp_map = {}
+    path = Path(__file__).parent / 'sp_data.txt'
+    if path.exists():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            m = re.match(r'^\s*\d+\s+(\d+)\s+.*?\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*$', line)
+            if m:
+                sp_map[m.group(1)] = m.group(3)
+    return sp_map
+
 def add_missing_purchased_products(c):
     """Insert an inventory row for any product on a purchase bill that has no
     inventory row yet (e.g. a brand-new product on a stock order). Without this,
@@ -60,10 +71,17 @@ def add_missing_purchased_products(c):
                 continue
             if code in known_codes or _norm_name(name) in known_names:
                 continue
+            # Price/Pc in inventory is the GST-inclusive DP: bill line total
+            # (col 7, incl. tax) / qty. Fall back to the pre-tax rate (col 3).
+            rate = 0.0
             try:
-                rate = float(str(prod[3]).replace(',', ''))
+                rate = round(float(str(prod[7]).replace(',', '')) / qty, 2)
             except Exception:
-                rate = 0.0
+                try:
+                    rate = float(str(prod[3]).replace(',', ''))
+                except Exception:
+                    pass
+            sp = load_sp_map().get(code, '')
 
             c.execute("SELECT MAX(CAST(c2 AS REAL)) FROM inventory WHERE c2 != '' AND UPPER(c3) != 'TOTAL'")
             sno = int(c.fetchone()[0] or 0) + 1
@@ -84,6 +102,7 @@ def add_missing_purchased_products(c):
             vals[3] = "30049011"
             vals[4] = str(rate)
             vals[6] = "0"
+            vals[26] = str(sp)
             cols = ",".join(["row_num"] + [f"c{i}" for i in range(1, 31)])
             c.execute(f"INSERT INTO inventory ({cols}) VALUES ({','.join(['?'] * 31)})", [new_row] + vals)
 
