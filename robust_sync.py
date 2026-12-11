@@ -21,6 +21,78 @@ def extract_code(text):
     
     return None
 
+def _norm_name(name):
+    n = re.sub(r'\[\d+\]', '', str(name)).replace('-', '').strip().upper()
+    return re.sub(r'\s+', ' ', n)
+
+def add_missing_purchased_products(c):
+    """Insert an inventory row for any product on a purchase bill that has no
+    inventory row yet (e.g. a brand-new product on a stock order). Without this,
+    its purchased qty is silently dropped and it never shows in the live ledger.
+    New rows go just above the TOTAL row, which is moved down to stay last."""
+    c.execute("SELECT c3 FROM inventory WHERE c3 IS NOT NULL AND UPPER(c3) != 'TOTAL'")
+    known_codes, known_names = set(), set()
+    for (name,) in c.fetchall():
+        code = extract_code(str(name))
+        if code:
+            known_codes.add(code)
+        known_names.add(_norm_name(name))
+
+    orders_path = Path(__file__).parent / 'purchase_orders.json'
+    if not orders_path.exists():
+        return []
+    with open(orders_path, 'r', encoding='utf-8') as f:
+        purchases = json.load(f)
+
+    added = []
+    for order in purchases:
+        for prod in order.get('products', []):
+            if len(prod) < 5:
+                continue
+            code = str(prod[1]).strip()
+            name = re.sub(r'\s+', ' ', str(prod[2]).replace('\n', ' ').strip().upper())
+            try:
+                qty = float(str(prod[4]).replace(',', ''))
+            except Exception:
+                qty = 0
+            # Only real product lines: numeric item code, a name, qty > 0
+            if qty <= 0 or not code.isdigit() or not name:
+                continue
+            if code in known_codes or _norm_name(name) in known_names:
+                continue
+            try:
+                rate = float(str(prod[3]).replace(',', ''))
+            except Exception:
+                rate = 0.0
+
+            c.execute("SELECT MAX(CAST(c2 AS REAL)) FROM inventory WHERE c2 != '' AND UPPER(c3) != 'TOTAL'")
+            sno = int(c.fetchone()[0] or 0) + 1
+
+            c.execute("SELECT row_num FROM inventory WHERE UPPER(c3) = 'TOTAL'")
+            total = c.fetchone()
+            c.execute("SELECT MAX(row_num) FROM inventory")
+            max_row = c.fetchone()[0] or 0
+            if total:
+                new_row = total[0]
+                c.execute("UPDATE inventory SET row_num=? WHERE row_num=?", (max_row + 1, new_row))
+            else:
+                new_row = max_row + 1
+
+            vals = [""] * 30
+            vals[1] = str(sno)
+            vals[2] = f"{name} [{code}] -"
+            vals[3] = "30049011"
+            vals[4] = str(rate)
+            vals[6] = "0"
+            cols = ",".join(["row_num"] + [f"c{i}" for i in range(1, 31)])
+            c.execute(f"INSERT INTO inventory ({cols}) VALUES ({','.join(['?'] * 31)})", [new_row] + vals)
+
+            known_codes.add(code)
+            known_names.add(_norm_name(name))
+            added.append(vals[2])
+            print(f"  + Added new product: {vals[2]} (rate {rate}) from bill {order.get('bill_no')}")
+    return added
+
 def sync_all_to_inventory():
     conn = sqlite3.connect('ledger.db')
     conn.row_factory = sqlite3.Row
@@ -36,6 +108,9 @@ def sync_all_to_inventory():
             sold_qty_cols.append(i + 1)
         if str(h).startswith("Sale Value"):
             sale_val_cols.append(i + 1)
+
+    print("Adding products that appear on purchase bills but not in inventory...")
+    add_missing_purchased_products(c)
 
     print("Zeroing out inventory data (Total Qty and all Sales)...")
     for idx in [7, 8] + sold_qty_cols + sale_val_cols:
