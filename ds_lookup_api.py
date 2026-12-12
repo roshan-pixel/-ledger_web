@@ -51,8 +51,10 @@ def fetch_ds_from_portal(ds_code):
                     page.goto('https://asclepiuswellness.com/login.aspx?webid=1', wait_until='domcontentloaded', timeout=15000)
                 page.fill('#ctl00_ContentPlaceHolder1_txtspUserid', username)
                 page.fill('#ctl00_ContentPlaceHolder1_txtsppassword', password)
-                with page.expect_navigation(wait_until='domcontentloaded', timeout=15000):
-                    page.click('#ctl00_ContentPlaceHolder1_btnfranlogin')
+                page.click('#ctl00_ContentPlaceHolder1_btnfranlogin')
+                # Login first posts back to login.aspx, then redirects via spvalidation.aspx
+                # to /shoppingpoint/Home.aspx. Wait for the final authenticated URL.
+                page.wait_for_url('**/shoppingpoint/**', wait_until='domcontentloaded', timeout=20000)
                 try:
                     ctx.storage_state(path=SESSION_STATE_FILE)
                 except Exception:
