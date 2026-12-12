@@ -1247,7 +1247,8 @@ def api_customer():
         row = c.fetchone()
         conn.close()
         
-        if row:
+        # Ignore cached rows with a junk name (e.g. '0.0' from a sheet import) so they get refreshed from the portal
+        if row and str(row['ds_name'] or '').strip() not in ('', '0', '0.0', 'nan', 'None'):
             return jsonify({
                 'ds_code':          row['ds_code'],
                 'ds_name':          row['ds_name'],
