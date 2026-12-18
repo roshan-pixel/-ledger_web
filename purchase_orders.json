@@ -7495,6 +7495,31 @@
     ]
   },
   {
+    "sr": 24,
+    "bill_no": "COMPLIMENTARY",
+    "party": "ASCLEPIUS WELLNESS PVT LTD",
+    "date": "18/12/2026",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "0.00",
+    "total": "0.00",
+    "lr_no": "",
+    "delivery_date": "",
+    "courier": "",
+    "products": [
+      [
+        "1",
+        "299",
+        "SUNSCREEN SPF50 PA++++ GEL (COMPLIMENTARY)",
+        "289.005",
+        "55",
+        "15895.28",
+        "0.00",
+        "15895.28"
+      ]
+    ]
+  },
+  {
     "sr": "",
     "bill_no": "",
     "party": "Total",
